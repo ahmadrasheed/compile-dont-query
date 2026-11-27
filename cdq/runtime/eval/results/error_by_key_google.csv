@@ -1,0 +1,4 @@
+judge,key_category,role,n_items,value_errors_per100,direction_errors_per100,unsupported_reasons_per100
+gemini-3.8-flash,degenerate,support,8,0.0,0.0,0.0
+gemini-3.8-flash,interval,oppose,240,0.0,0.4,0.0
+gemini-3.8-flash,interval,support,712,0.0,0.0,0.0

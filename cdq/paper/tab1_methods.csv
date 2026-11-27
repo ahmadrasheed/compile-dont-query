@@ -1,0 +1,9 @@
+method,source,llm_use,origin
+Ours,LLM-compiled phrase bank + deterministic decoders over TreeSHAP evidence,offline only,this work
+"Templates, raw","fixed template: feature name, raw value, contribution",none,SPLAIN-style
+"Templates, decoded",raw template + readable names + our decoders,none,ablation
+Runtime narrator (6b),LLM narrates the same evidence and rules per alert,per alert,"Explingo-style, matched input"
+"Runtime narrator, no reasoning",6b with reasoning disabled,per alert,ablation
+Explingo narrator,authors' narrator prompt over SHAP values,per alert,Zytek et al. 2024
+"eX-NIDS, basic",LLM explains the flagged NetFlow record,per alert,Houssel et al. 2026
+"eX-NIDS, augmented","+ feature specification, indicators, 3 preceding flows",per alert,Houssel et al. 2026

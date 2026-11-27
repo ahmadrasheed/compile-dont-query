@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Runtime cost of explanation on a real edge device and on a cloud reference (NF-ToN-IoT-v3 model, 572 trees; same harness and 20{,}000-flow sample).}
+\label{tab:edge}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+Measure & Raspberry Pi 4 (real device) & Google Colab (reference) \\
+\midrule
+Device & Raspberry Pi 4 Model B (real, remote-hosted) & Google Colab VM \\
+CPU & BCM2711, 4$\times$Cortex-A72 @ 1.5 GHz & Intel(R) Xeon(R) CPU @ 2.20GHz (12 vCPU) \\
+RAM / storage & 4.0 GB / NFS & 56.9 GB / local \\
+OS / Python / XGBoost & Raspberry Pi OS 12, 64-bit / 3.13.18 / 3.4.1 & Linux x86-64 / 3.13.16 / 3.4.1 \\
+\midrule
+Detection only, batch 1 (ms, p50) & 1.68 & 0.34 \\
+TreeSHAP, batch 1 (ms, p50) & 10.30 & 4.11 \\
+Ours, full text, batch 1 (ms, p50 / p95) & 10.78 / 10.88 & 4.31 / 12.03 \\
+Text layer over TreeSHAP (ms) & +0.47 & +0.19 \\
+Ours throughput, batch 10k, 1 / 4 threads (flows/s) & 149 / 525 & 485 / 1,718 \\
+Capacity at 1\% / 10\% / 100\% alerts (flows/s) & 558 / 362 / 80 & 2,628 / 1,302 / 215 \\
+Memory: libraries / model / bank (MB) & 50.0 / 34.3 / 0.5 & 53.7 / 127.0 / 0.6 \\
+Peak process memory (MB) & 102.2 & 193.5 \\
+Cold start total (s) & 1.86 & 0.64 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\footnotesize Raspberry Pi: 3 repetitions, no thermal throttling (45.7--51.1\,$^\circ$C); texts identical to Colab on 50/50 checked flows.
+\end{table*}

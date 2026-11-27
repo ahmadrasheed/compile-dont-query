@@ -1,0 +1,5 @@
+method,words_median,grounded_context_%,flesch_reading_ease,fk_grade
+ours,151.0,100.0,57.65,8.15
+ours (operator),129.0,100.0,57.55,7.68
+F5_decoded,80.5,0.0,33.88,10.24
+6b,116.5,95.83,45.65,11.74

@@ -1,0 +1,11 @@
+{
+ "created_utc": "20261116T125856Z",
+ "alerts": 120,
+ "model": "deepseek/deepseek-v4-pro-0813",
+ "provider_pinned": "DigitalOcean",
+ "workers": 4,
+ "soc_reconstruction_mismatches": 0,
+ "6b_cost_usd": 2.9370271039999998,
+ "6b_p50_s": 43.50364915949922,
+ "6b_p95_s": 85.48282249664996
+}

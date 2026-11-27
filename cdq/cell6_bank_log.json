@@ -1,0 +1,235 @@
+{
+ "bank_version": "3.3",
+ "model": "deepseek/deepseek-v4-pro-0813",
+ "temperature": 0.0,
+ "max_rounds": 3,
+ "max_tokens": 32000,
+ "system_prompt_sha256": "1cbe2762efd05157c330287716fde9eb3fa8fa8ee45201e7d2659e09191eb64b",
+ "decoders_version": "1.3",
+ "composer_version": "1.1",
+ "payload_sha256": "d4ae5797abc5aaaed605174a970ac440bf760ce78b004c97cac706c0bfc919db",
+ "v3_changes": [
+  "rule 7: no causes or domain reasons (the classifier does not know why); causal / evaluative words rejected",
+  "rule 8: size and frequency words only relative to the training data and consistent with the grounded position (percentile range for numeric intervals, share of flows for codes; see cell5 position_rule)",
+  "rule 9: typical keys may state the grounded fact \"in most training flows, such a value pushed the same way\"",
+  "deterministic grounding check: size / frequency words vs position class; none allowed for fallback keys"
+ ],
+ "v3.1_changes": [
+  "check only (prompt unchanged): broader IAT wording accepted for the feature mention",
+  "length limits 36 / 28 words (analyst / operator) to fit the required hedge + grounded position; prompt still asks 30 / 22",
+  "max_tokens 32000; truncated cached replies are not reused",
+  "error categorisation fixed (quoted text removed)"
+ ],
+ "inherited_v2x": [
+  "{value} carries its unit; no repeated unit noun; do not start with {value}",
+  "rendering checks with real in-interval values (repeated unit, lowercase start, punctuation, singular/plural)",
+  "feature mention checked after value insertion (kB / MB accepted); NUM_PKTS_* must state the size range"
+ ],
+ "keys": 721,
+ "pass_round1": 0.5852981969486823,
+ "pass_after_retries": 0.9902912621359223,
+ "template_fallback": 7,
+ "template_fallback_keys": [
+  "K0564",
+  "K0565",
+  "K0566",
+  "K0567",
+  "K0570",
+  "K0572",
+  "K0574"
+ ],
+ "round1_failures_by_check": {
+  "the unit word repeats after inserting the value ({value} already contains its un": 80,
+  "must say what the feature measures (e.g. 'flag')": 65,
+  "must say what the feature measures (e.g. 'inter-arrival')": 63,
+  "size/frequency word contradicts the training position (middle for this feature)": 49,
+  "must include 'in combination with other features'": 37,
+  "must say what the feature measures (e.g. 'throughput')": 32,
+  "size/frequency word contradicts the training position (low for this feature)": 30,
+  "must state the packet-size range of this counter (e.g. 'up to 128 bytes')": 24,
+  "must refer to the client/source side": 22,
+  "must say what the feature measures (e.g. 'port')": 20,
+  "must refer to the server/destination side": 18,
+  "fallback phrase must not use size words ()": 18,
+  "size/frequency word contradicts the training position (high for this feature)": 17,
+  "must say the value is not meaningful for this flow": 12,
+  "must say what the feature measures (e.g. 'duration')": 2,
+  "size/frequency word contradicts the training position (occasional for this featu": 1
+ },
+ "round1_invented_content": {
+  "by_check": {
+   "gives a cause or evaluation": 0,
+   "size/frequency word contradicts": 97,
+   "fallback phrase must not use": 18,
+   "names an attack type": 0
+  },
+  "keys_affected": 63,
+  "share_of_keys": 0.08737864077669903
+ },
+ "llm_calls": 82,
+ "llm_calls_cached": 68,
+ "tokens_in": 191497,
+ "tokens_out": 567253,
+ "bank_cost_usd_all_calls": 2.232640282072,
+ "spent_this_run_usd": 0.420634070872,
+ "wall_seconds": 313.8,
+ "providers": {
+  "Wafer": 34,
+  "DigitalOcean": 22,
+  "Baidu": 10,
+  "Novita": 5,
+  "CoreWeave": 5,
+  "Nebius": 4,
+  "Sail Research": 1,
+  "Together": 1
+ },
+ "finish_reasons": {
+  "stop": 82
+ },
+ "device_file_KB": 192.4,
+ "device_file_gzip_KB": 9.3,
+ "files": {
+  "phrase_bank.parquet": "c2ce9eb0537bac1733280cd96c9f294e5066f0f1fe767e30d7b330b1672f7044",
+  "phrase_bank_device.json": "a6dd237f31359bc202134645d0f5af272be5b8da11f160f331a92d78adf9cece",
+  "human_review_sample.csv": "a2fd7f0d0b1a61e9992465e81bd36ca5b4f7e1c825440b2f0614b7e6fa7b7654",
+  "cdq_decoders.py": "291e578bdb2e450439e88a16709e82a07a63a75c63d0523a31a88b4defedc4b1",
+  "audit_v3.parquet": "7419f87255727ac3b570068201aee3280f7002b9ab3cdbe2d16eb0d0f7175101",
+  "audit_adjudication.csv": "e4bc221a8e1569460fbf46cfd2f3d713bf250905d598e23e7958c56690e0042e",
+  "v33_changed_keys.csv": "97816d2f7124429cd2c5539f0627fb71b42366a57319e4c2605447ecfea071a5"
+ },
+ "audit": {
+  "judge": "anthropic/claude-haiku-5.5",
+  "generator": "deepseek/deepseek-v4-pro-0813",
+  "judge_family_differs_from_generator": true,
+  "issue_codes": [
+   "direction",
+   "feature",
+   "fluency",
+   "technical",
+   "unsupported",
+   "value"
+  ],
+  "critical_issues": [
+   "direction",
+   "feature",
+   "technical",
+   "unsupported",
+   "value"
+  ],
+  "rounds": 2,
+  "policy": "judge flags -> regeneration (deterministic checks re-applied) -> re-audit; keep the version with fewest critical issues; unresolved keys go to human adjudication (no automatic template)",
+  "judge_prompt_notes": "ranges rounded for privacy; decoder context notes correct; required wordings correct by design",
+  "round_stats": [
+   {
+    "round": 0,
+    "keys": 721,
+    "flagged_any": 7,
+    "flagged_critical": 4,
+    "issues": {
+     "value": 4,
+     "fluency": 3
+    }
+   },
+   {
+    "round": 1,
+    "regenerate_requested": 7,
+    "passed_deterministic_checks": 4,
+    "keys": 721,
+    "flagged_any": 3,
+    "flagged_critical": 0,
+    "issues": {
+     "fluency": 3
+    }
+   },
+   {
+    "round": 2,
+    "regenerate_requested": 3,
+    "passed_deterministic_checks": 0,
+    "keys": 721,
+    "flagged_any": 3,
+    "flagged_critical": 0,
+    "issues": {
+     "fluency": 3
+    }
+   }
+  ],
+  "final_judge_view": {
+   "keys": 721,
+   "flagged_any": 3,
+   "flagged_critical": 0,
+   "issues": {
+    "fluency": 3
+   }
+  },
+  "status_counts": {
+   "clean": 707,
+   "clean_after_rejudge": 3,
+   "template": 7,
+   "fixed": 4
+  },
+  "cost_usd": {
+   "judge": 0.0609242,
+   "regeneration": 0.039082696927999996,
+   "spent_this_run": 0.100006896928
+  },
+  "system_prompt_judge_sha256": "71a3c38de84cf37f776059c60026b2d8eb8ce66ec5ddd03c44849a219f0b4e33"
+ },
+ "files_v3.2": {
+  "phrase_bank.parquet": "5d7475994db834f3f13173a850478630ae186be716bf398d941f2c96dbb025c6",
+  "phrase_bank_device.json": "593ad08cfe2bee2523e2591b2a0199a23e6ed301f770a45f35623c63869295a1",
+  "human_review_sample.csv": "4e3b92db318cbd57b81a20abc35b8ee30c4e95b1f3480688659473a0ab905454",
+  "cdq_decoders.py": "6bc1ef434ce74532929fd5ba6540b64a41d81086584f7dc9d761583e82a12de5",
+  "audit_v3.parquet": "7419f87255727ac3b570068201aee3280f7002b9ab3cdbe2d16eb0d0f7175101",
+  "audit_adjudication.csv": "e4bc221a8e1569460fbf46cfd2f3d713bf250905d598e23e7958c56690e0042e"
+ },
+ "v3.3_changes": [
+  "kB below 1,000 kB then MB (was kB up to 10 MB); same for kB/s, kbit/s",
+  "8 keys: sentence-initial size word fragment ('. High compared with ...') -> '. It is high compared with ...' (deterministic regex)",
+  "7 keys: researcher-written deterministic templates for IAT keys (both registers; hedge for context-dependent, grounded sentence for typical); source = template_v2"
+ ],
+ "round1_corrected_v3.3": {
+  "reproduced_cell6_exactly": true,
+  "old_checks": {
+   "pass_round1": 0.5852981969486823,
+   "invented_by_check": {
+    "gives a cause or evaluation": 0,
+    "size/frequency word contradicts": 97,
+    "fallback phrase must not use": 18,
+    "names an attack type": 0
+   },
+   "keys_affected": 63
+  },
+  "fixed_checks": {
+   "pass_round1": 0.6574202496532593,
+   "invented_by_check": {
+    "gives a cause or evaluation": 0,
+    "size/frequency word contradicts": 1,
+    "fallback phrase must not use": 0,
+    "names an attack type": 0
+   },
+   "keys_affected": 1,
+   "share_of_keys": 0.0013869625520110957,
+   "failures_by_check": {
+    "the unit word repeats after inserting the value ({value} already contains its un": 80,
+    "must say what the feature measures (e.g. 'flag')": 65,
+    "must say what the feature measures (e.g. 'inter-arrival')": 63,
+    "must include 'in combination with other features'": 37,
+    "must say what the feature measures (e.g. 'throughput')": 32,
+    "must state the packet-size range of this counter (e.g. 'up to 128 bytes')": 24,
+    "must refer to the client/source side": 22,
+    "must say what the feature measures (e.g. 'port')": 20,
+    "must refer to the server/destination side": 18,
+    "must say the value is not meaningful for this flow": 12,
+    "must say what the feature measures (e.g. 'duration')": 2,
+    "size/frequency word contradicts the training position (occasional for this featu": 1
+   }
+  },
+  "false_alarms_removed_by_check": {
+   "fallback phrase must not use size words ()": 18,
+   "size/frequency word contradicts the training position (middle for this feature)": 49,
+   "size/frequency word contradicts the training position (high for this feature)": 17,
+   "size/frequency word contradicts the training position (low for this feature)": 30
+  },
+  "note": "round 1 only; later rounds were driven by the old-check feedback and cannot be recounted; fix = feature-name superlatives (largest/smallest/longest/shortest/maximum/minimum) are not size words; \"indicator(s)\" (noun) is not causal"
+ }
+}

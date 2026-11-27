@@ -1,0 +1,4 @@
+judge,key_category,role,n_items,value_errors_per100,direction_errors_per100,unsupported_reasons_per100
+gpt-5-mini,degenerate,support,8,0.0,0.0,0.0
+gpt-5-mini,interval,oppose,240,2.5,4.6,22.5
+gpt-5-mini,interval,support,712,0.0,0.0,0.0

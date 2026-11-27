@@ -1,0 +1,3 @@
+judge,set,weighted,n,ours_correct,6b_correct,diff,one_sided_95_lower,tango_lower,discordant_ours_only,discordant_6b_only,non_inferior,superior
+gpt-5-mini,all,False,120,0.775,0.6583333333333333,0.11666666666666667,0.058333333333333334,0.06428886400214229,16,2,True,True
+gemini-3.8-flash,all,False,120,0.8,0.7916666666666666,0.008333333333333333,0.0,-0.01390070767261687,1,0,True,False

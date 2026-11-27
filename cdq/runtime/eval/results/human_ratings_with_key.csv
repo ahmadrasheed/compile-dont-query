@@ -1,0 +1,133 @@
+item,alert,explanation,decision_correct,value_error,direction_error,unsupported_reason,unsupported_claim,fluency,note,eval_id,method,outcome,human_correct,human_fluency
+A01-1,A01,"ALERT: classified as attack (attack probability 0.78). Main evidence: destination port, client TCP window, packets from server. Main counter-evidence: bytes from client.
+The destination port 80 (HTTP) pushed this flow toward attack; in most training flows, such a value pushed the same way, and it is common among training flows.
+The TCP window advertised by the client was 29.2 kB, mid-range among training flows; in most training flows, such a value pushed toward attack.
+The server sent 5 packets back to the client; in most training flows, such a value pushed the flow toward attack.
+The client sent 3,137 bytes to the server, a high amount compared with most training flows; in most training flows, such a value pushed toward benign.
+Details: destination port = 80 (HTTP) (contribution +2.188); client TCP window = 29.2 kB (contribution +0.389); packets from server = 5 packets (contribution +0.108); bytes from client = 3,137 bytes (contribution -0.306)",Y,N,N,N,N,4,,E128,ours,FP,True,4
+A01-2,A01,"The flow was classified as attack, with evidence items supporting the attack label and an opposing item pushing toward benign.
+Destination port 80 (HTTP) supported the attack decision; this value is common in training flows and typically pushed the same way.
+The largest source-to-destination TCP window advertised, 29.2 kB, supported the attack decision; this value is mid-range among training flows and typically pushed the same way.
+The 5 packets sent from destination to source supported the attack decision; this value is mid-range among training flows and typically pushed the same way.
+The source-to-destination total of 3,137 bytes pushed toward benign, opposing the alert; such values are high in training flows.",Y,N,N,N,N,3,,E128,6b,FP,True,3
+A02-1,A02,"ALERT: classified as attack (attack probability 1.00). Main evidence: destination port, client TCP window, bytes from server. Main counter-evidence: application protocol.
+The destination port 80 (HTTP) pushed this flow toward attack; in most training flows, such a value pushed the same way, and it is common among training flows.
+The TCP window advertised by the client was 29.2 kB, mid-range among training flows; in most training flows, such a value pushed toward attack.
+The server returned 3,760 bytes to the client, a mid-range amount for this feature, and in combination with other features pushed the flow toward attack.
+The application-layer protocol detected by nDPI was HTTP (nDPI 7), common among training flows; it pushed this flow toward benign.
+Details: destination port = 80 (HTTP) (contribution +2.726); client TCP window = 29.2 kB (contribution +0.550); bytes from server = 3,760 bytes (contribution +0.516); application protocol = HTTP (nDPI 7) (contribution -0.081)",Y,N,N,N,Y,4,Uncertain: HTTP contribution and training frequency are not reported in the facts.,E237,ours,TP,False,4
+A02-2,A02,"The flow was classified as attack with probability 1.0: destination port 80 (HTTP), a 29.2 kB source-to-destination TCP window, and 3,760 destination-to-source bytes pushed toward attack, while HTTP (nDPI 7) pushed toward benign.
+The destination port was 80 (HTTP), measuring the contacted service; this value supported the attack decision, and in training flows this common value pushed the same way.
+The largest source-to-destination TCP window was 29.2 kB; this value supported attack and in most training flows such a value pushed the same way.
+The destination sent 3,760 bytes back to the source; this value supported the attack decision in combination with other features.
+The application-layer protocol detected by deep packet inspection was HTTP (nDPI 7); this value pushed toward benign and in most training flows such a value pushed the same way.",Y,N,N,N,Y,3,Uncertain: HTTP contribution and training pattern are not reported in the facts.,E237,6b,TP,False,3
+A03-1,A03,"The classifier raised an attack alert with high confidence, supported by destination port 443 (HTTPS), 90 bytes retransmitted from destination to source, and 2 packets with IP size between 128 and 256 bytes, while 12 packets from source to destination pushed toward benign.
+The destination transport-layer port was 443 (HTTPS); this value occurs occasionally in training flows and supported the attack decision.
+The flow had 90 bytes retransmitted from destination to source, a mid-range value in training flows; in combination with other features, this pushed the decision toward attack.
+The flow included 2 packets with IP size between 128 and 256 bytes, a high value for this feature in training flows, and this supported the attack decision.
+The flow sent 12 packets from source to destination, a high value in training flows; this pushed the decision toward benign.",Y,N,N,N,N,4,,E050,6b,TP,True,4
+A03-2,A03,"ALERT: classified as attack (attack probability 0.95). Main evidence: destination port, server retransmitted bytes, packets of 128-256 bytes. Main counter-evidence: packets from client.
+The destination port 443 (HTTPS) pushed this flow toward attack; in most training flows, such a value pushed the same way, and it is seen occasionally among training flows.
+The server retransmitted 90 bytes to the client; in combination with other features, this value pushed the flow toward attack.
+The flow contained 2 packets with IP size 128-256 bytes, high compared with most training flows; in most training flows, such a value pushed this flow toward attack.
+The client sent 12 packets to the server. It is high compared with most training flows; in most training flows, such a value pushed the flow toward benign.
+Details: destination port = 443 (HTTPS) (contribution +2.625); server retransmitted bytes = 90 bytes (contribution +0.361); packets of 128-256 bytes = 2 packets (contribution +0.360); packets from client = 12 packets (contribution -0.584)",Y,N,N,N,N,4,,E050,ours,TP,True,4
+A04-1,A04,"The classifier labelled the flow attack with probability 0.64: destination port 21 (FTP), application protocol FTP_CONTROL (nDPI 1), and maximum destination-to-source inter-arrival time 3,443 ms supported attack; the longest packet 86 bytes pushed toward benign.
+Destination transport-layer port (service contacted) was 21 (FTP); this value pushed the decision toward attack, with occasional occurrence in training flows.
+Maximum inter-arrival time between consecutive destination-to-source packets was 3,443 ms; this high value pushed the decision toward attack.
+Application-layer protocol detected by deep packet inspection was FTP_CONTROL (nDPI 1); this value pushed the decision toward attack, with occasional occurrence in training flows.
+The longest packet in the flow was 86 bytes; in combination with other features, this mid-range value pushed toward benign.",Y,N,N,N,N,3,,E141,6b,FP,True,3
+A04-2,A04,"ALERT: classified as attack (attack probability 0.64). Main evidence: destination port, server packet gap (max), application protocol. Main counter-evidence: longest packet.
+The destination port 21 (FTP) pushed this flow toward attack; in most training flows, such a value pushed the same way, and it is seen occasionally among training flows.
+The maximum inter-arrival time between consecutive server-to-client packets was 3,443 ms, a high value that pushed this flow toward attack; in most training flows, such a value pushed the same way.
+The application-layer protocol detected by nDPI was FTP_CONTROL (nDPI 1), seen occasionally among training flows; it pushed this flow toward attack.
+The longest packet in this flow was 86 bytes, a mid-range length among training flows; in combination with other features, it pushed the flow toward benign.
+Details: destination port = 21 (FTP) (contribution +0.357); server packet gap (max) = 3,443 ms (contribution +0.254); application protocol = FTP_CONTROL (nDPI 1) (contribution +0.236); longest packet = 86 bytes (contribution -0.394)",Y,N,N,N,N,4,,E141,ours,FP,True,4
+A05-1,A05,"The classifier labelled the flow attack with probability 1.0; destination port 80 (HTTP), source-to-destination average throughput 4,969 bit/s, and outbound server bytes 2,261 bytes pushed toward attack, while HTTP (nDPI 7) pushed toward benign.
+Destination transport-layer port 80 (HTTP) pushed the decision toward attack; in most training flows, such a value pushed the same way.
+Average throughput from source to destination of 4,969 bit/s pushed toward attack; it was low among training flows and in most training flows such a value pushed the same way.
+The total destination-to-source bytes of 2,261 bytes pushed toward attack in combination with other features; this value was mid-range among training flows.
+The application-layer protocol HTTP (nDPI 7) pushed toward benign; this value was common among training flows, and in most training flows such a value pushed the same way.",Y,N,N,N,Y,3,"Uncertain: HTTP contribution, frequency and training pattern are not reported in the facts.",E175,6b,TP,False,3
+A05-2,A05,"ALERT: classified as attack (attack probability 1.00). Main evidence: destination port, client throughput, bytes from server. Main counter-evidence: application protocol.
+The destination port 80 (HTTP) pushed this flow toward attack; in most training flows, such a value pushed the same way, and it is common among training flows.
+The low average source-to-destination throughput of 4,969 bit/s pushed this flow toward attack; in most training flows, such a value pushed the same way.
+The server returned 2,261 bytes to the client, a mid-range amount for this feature, and in combination with other features pushed the flow toward attack.
+The application-layer protocol detected by nDPI was HTTP (nDPI 7), common among training flows; it pushed this flow toward benign.
+Details: destination port = 80 (HTTP) (contribution +2.637); client throughput = 4,969 bit/s (contribution +0.927); bytes from server = 2,261 bytes (contribution +0.882); application protocol = HTTP (nDPI 7) (contribution -0.078)",Y,N,N,N,Y,4,Uncertain: HTTP contribution and frequency are not reported in the facts.,E175,ours,TP,False,4
+A06-1,A06,"The classifier labelled the flow attack: destination port 445 (SMB), 3 packets with IP size 128–256 bytes, and 29.2 kB largest TCP window supported attack, while cumulative TCP flags FIN+SYN+RST+PSH+ACK opposed attack.
+Destination transport-layer port 445 (SMB), a common training value, supported attack in combination with other features.
+The flow had 3 packets with IP size between 128 and 256 bytes, a high training value that supported attack; in most training flows, such a value pushed the same way.
+Largest TCP window advertised source-to-destination was 29.2 kB, a mid-range training value that supported attack; in most training flows, such a value pushed the same way.
+The cumulative TCP flags were FIN+SYN+RST+PSH+ACK, an occasional training value that opposed attack and supported benign; in most training flows, such a value pushed the same way.",Y,N,N,N,N,3,,E201,6b,TP,True,3
+A06-2,A06,"ALERT: classified as attack (attack probability 0.57). Main evidence: destination port, packets of 128-256 bytes, client TCP window. Main counter-evidence: TCP flags.
+The destination port 445 (SMB) pushed this flow toward attack in combination with other features; such values are common among training flows.
+The flow contained 3 packets with IP size 128-256 bytes, high compared with most training flows; in most training flows, such a value pushed this flow toward attack.
+The TCP window advertised by the client was 29.2 kB, mid-range among training flows; in most training flows, such a value pushed toward attack.
+The cumulative TCP flag set was FIN+SYN+RST+PSH+ACK; this pushed the flow toward benign. In most training flows, such a value pushed the same way.
+Details: destination port = 445 (SMB) (contribution +1.156); packets of 128-256 bytes = 3 packets (contribution +0.504); client TCP window = 29.2 kB (contribution +0.261); TCP flags = FIN+SYN+RST+PSH+ACK (contribution -1.273)",Y,N,N,N,N,4,,E201,ours,TP,True,4
+A07-1,A07,"The classifier labelled the flow attack; destination port 80 (HTTP), largest source-to-destination TCP window 29.2 kB, and source-to-destination average throughput 5,856 bit/s supported the decision, while longest packet length 511 bytes opposed.
+Destination transport-layer port 80 (HTTP) pushed the decision toward attack; this value is common in training flows and commonly supported this direction.
+The largest source-to-destination TCP window advertised was 29.2 kB; it pushed the decision toward attack, with this value mid-range in training flows and typically supporting this direction.
+Average throughput from source to destination was 5,856 bit/s; it pushed the decision toward attack, low among training flows and typically supporting this direction.
+The longest packet in the flow was 511 bytes; in combination with other features, this mid-range value pushed the decision toward benign, opposing the classifier's decision.",Y,N,N,N,N,3,,E121,6b,FP,True,3
+A07-2,A07,"ALERT: classified as attack (attack probability 0.95). Main evidence: destination port, client TCP window, client throughput. Main counter-evidence: longest packet.
+The destination port 80 (HTTP) pushed this flow toward attack; in most training flows, such a value pushed the same way, and it is common among training flows.
+The TCP window advertised by the client was 29.2 kB, mid-range among training flows; in most training flows, such a value pushed toward attack.
+The low average source-to-destination throughput of 5,856 bit/s pushed this flow toward attack; in most training flows, such a value pushed the same way.
+The longest packet in this flow was 511 bytes, a mid-range length among training flows; in combination with other features, it pushed the flow toward benign.
+Details: destination port = 80 (HTTP) (contribution +2.648); client TCP window = 29.2 kB (contribution +0.522); client throughput = 5,856 bit/s (contribution +0.349); longest packet = 511 bytes (contribution -0.521)",Y,N,N,N,N,4,,E121,ours,FP,True,4
+A08-1,A08,"The classifier labelled this flow as attack; the minimum IP time-to-live, maximum IP time-to-live, and source-to-destination packet count were high relative to training flows and supported attack, while the server-to-client byte count was low relative to training flows and pushed toward benign.
+The minimum IP time-to-live value in this flow, TTL 71, was high relative to training flows and supported the attack decision.
+The largest IP time-to-live value in this flow, TTL 71, was high relative to training flows and supported the attack decision.
+The source-to-destination packet count in this flow, 100 packets, was high relative to training flows and supported the attack decision.
+The server-to-client byte count in this flow, 0 bytes, was low relative to training flows and opposed the decision, supporting benign.",Y,N,N,N,Y,3,Uncertain: server byte contribution and training position are not reported in the facts.,E231,6b,TP,False,3
+A08-2,A08,"ALERT: classified as attack (attack probability 1.00). Main evidence: minimum TTL, maximum TTL, packets from client. Main counter-evidence: bytes from server.
+The flow's minimum TTL was TTL 71, a high value relative to most training flows; in most training flows, such a value pushed toward attack.
+The largest IP TTL in this flow was TTL 71, high compared with most training flows; in most training flows, such a value pushed the flow toward attack.
+The client sent 100 packets to the server. It is high compared with most training flows; in most training flows, such a value pushed the flow toward attack.
+The server returned 0 bytes to the client, a low amount for this feature, pushing the flow toward benign; in most training flows, such a value pushed the same way.
+Details: minimum TTL = TTL 71 (contribution +1.503); maximum TTL = TTL 71 (contribution +1.474); packets from client = 100 packets (contribution +1.368); bytes from server = 0 bytes (contribution -0.134)",Y,N,N,N,Y,4,"Uncertain: server byte contribution, position and pattern are not reported in the facts.",E231,ours,TP,False,4
+A09-1,A09,"ALERT: classified as attack (attack probability 0.79). Main evidence: destination port, longest packet, client byte rate. Main counter-evidence: bytes from client.
+The destination port 53 (DNS) pushed this flow toward attack in combination with other features; such values are seen occasionally among training flows.
+The longest packet in this flow was 234 bytes, a mid-range length among training flows; in combination with other features, it pushed the flow toward attack.
+The client sent 117 bytes/s toward the server, a high rate compared with most training flows; in most training flows, such a value pushed the flow toward attack.
+The client sent 70 bytes to the server, a low amount compared with most training flows; in most training flows, such a value pushed toward benign.
+Details: destination port = 53 (DNS) (contribution +0.794); longest packet = 234 bytes (contribution +0.446); client byte rate = 117 bytes/s (contribution +0.431); bytes from client = 70 bytes (contribution -0.324)",Y,N,N,N,N,4,,E187,ours,FP,True,4
+A09-2,A09,"The flow was classified as attack; most evidence items pushed toward attack while the remaining item pushed toward benign.
+The destination transport-layer port (the service being contacted) was 53 (DNS); in combination with other features, this value pushed the decision toward attack.
+The longest packet in the flow was 234 bytes; in combination with other features, this length pushed the decision toward attack.
+Bytes per second sent from source (client) to destination (server) measured 117 bytes/s, a high value among training flows, and pushed toward attack.
+Total bytes sent from source (client) to destination (server) were 70 bytes, a low value among training flows, and pushed toward benign.",Y,N,N,N,N,3,,E187,6b,FP,True,3
+A10-1,A10,"The tree-ensemble classifier labelled this flow as attack; the destination port, longest packet length, and ICMP type pushed toward attack, while the largest TCP window pushed toward benign.
+The flow's destination transport-layer port (service being contacted) was 8080 (HTTP alternate), a rare value among training flows that pushed the decision toward attack.
+The longest packet in this flow measured 48 bytes, a low value compared with training flows that pushed the decision toward attack.
+The ICMP type and code encoded as type*256+code was 36,864, a rare value among training flows that pushed the decision toward attack.
+The largest TCP window advertised in the source-to-destination direction was 8,192 bytes, a mid-range value among training flows that pushed the decision toward benign.",Y,N,N,N,Y,3,Uncertain: the ICMP field encoding is not specified in the facts.,E066,6b,TP,False,3
+A10-2,A10,"ALERT: classified as attack (attack probability 1.00). Main evidence: destination port, longest packet, ICMP type/code. Main counter-evidence: client TCP window.
+The destination port 8080 (HTTP alternate) pushed this flow toward attack; in most training flows, such a value pushed the same way, and it is rare among training flows.
+The longest packet in this flow was 48 bytes, a low length compared with most training flows; in most training flows, such a value pushed toward attack.
+The ICMP field value 36,864 in a non-ICMP flow, a NetFlow artifact, pushed this flow toward attack; this value is rare among training flows.
+The TCP window advertised by the client was 8,192 bytes, mid-range among training flows; in most training flows, such a value pushed toward benign.
+Details: destination port = 8080 (HTTP alternate) (contribution +1.521); longest packet = 48 bytes (contribution +1.225); ICMP type/code = 36,864 (contribution +1.135); client TCP window = 8,192 bytes (contribution -0.353)",Y,N,N,N,Y,4,Uncertain: the facts do not establish that the ICMP value is a NetFlow artifact.,E066,ours,TP,False,4
+A11-1,A11,"ALERT: classified as attack (attack probability 1.00). Main evidence: destination port, longest packet, client TCP window. Main counter-evidence: server packet gap (max).
+The destination port 80 (HTTP) pushed this flow toward attack; in most training flows, such a value pushed the same way, and it is common among training flows.
+The longest packet in this flow was 260 bytes, a mid-range length among training flows; in combination with other features, it pushed the flow toward attack.
+The TCP window advertised by the client was 29.2 kB, mid-range among training flows; in most training flows, such a value pushed toward attack.
+The maximum inter-arrival time between consecutive server-to-client packets was 54 ms, a mid-range value that pushed this flow toward benign; in most training flows, such a value pushed the same way.
+Details: destination port = 80 (HTTP) (contribution +2.682); longest packet = 260 bytes (contribution +0.584); client TCP window = 29.2 kB (contribution +0.533); server packet gap (max) = 54 ms (contribution -0.128)",Y,N,N,N,N,4,,E100,ours,TP,True,4
+A11-2,A11,"The flow was classified as attack; evidence items overall supported this decision, and an opposing item pushed toward benign.
+Destination transport-layer port 80 (HTTP) identifies the contacted service and supported the attack decision; this common value pushed toward attack.
+The longest packet in the flow measured 260 bytes; this mid-range packet length supported attack in combination with other features.
+The largest TCP window advertised in the source-to-destination direction was 29.2 kB; this mid-range value supported attack.
+Maximum destination-to-source inter-arrival time was 54 ms; this mid-range value opposed the classification and pushed toward benign.",Y,N,N,N,N,3,,E100,6b,TP,True,3
+A12-1,A12,"The classifier labelled the flow attack; 451 bytes sent from client to server, 82 bytes/s source-to-destination, and destination port 25 (SMTP) supported attack, while cumulative TCP flags SYN+RST+PSH+ACK pushed benign.
+The 451 bytes sent from client to server pushed attack in combination with other features; this value is mid-range among training flows.
+The 82 bytes/s source-to-destination rate pushed attack; this rate is high among training flows, and in most training flows, such a value pushed the same way.
+Destination transport-layer port 25 (SMTP) pushed attack in combination with other features; this port is common among training flows.
+The cumulative TCP flags SYN+RST+PSH+ACK pushed benign; this flag combination is rare among training flows, and in most training flows, such a value pushed the same way.",Y,N,N,N,N,3,,E152,6b,TP,True,3
+A12-2,A12,"ALERT: classified as attack (attack probability 0.67). Main evidence: bytes from client, client byte rate, destination port. Main counter-evidence: TCP flags.
+The client sent 451 bytes to the server; in combination with other features, this pushed the flow toward attack.
+The client sent 82 bytes/s toward the server, a high rate compared with most training flows; in most training flows, such a value pushed the flow toward attack.
+The destination port 25 (SMTP) pushed this flow toward attack in combination with other features; such values are common among training flows.
+The cumulative TCP flag set was SYN+RST+PSH+ACK; this pushed the flow toward benign. In most training flows, such a value pushed the same way.
+Details: bytes from client = 451 bytes (contribution +0.468); client byte rate = 82 bytes/s (contribution +0.267); destination port = 25 (SMTP) (contribution +0.261); TCP flags = SYN+RST+PSH+ACK (contribution -0.374)",Y,N,N,N,N,4,,E152,ours,TP,True,4

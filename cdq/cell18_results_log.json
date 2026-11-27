@@ -1,0 +1,24 @@
+{
+ "created_utc": "20261115T111832Z",
+ "primary_judge": "openai/gpt-5-mini",
+ "kappa": {
+  "openai/gpt-5-mini": 0.8124999999999999,
+  "google/gemini-3.8-flash": 0.903225806451613
+ },
+ "inter_judge_kappa": 0.7993052875337706,
+ "h1_primary": {
+  "judge": "openai/gpt-5-mini",
+  "set": "all",
+  "weighted": false,
+  "n": 240,
+  "ours_correct": 0.7041666666666667,
+  "6b_correct": 0.6583333333333333,
+  "diff": 0.04583333333333333,
+  "one_sided_95_lower": 0.004166666666666667,
+  "tango_lower": 0.004279224269802024,
+  "discordant_ours_only": 24,
+  "discordant_6b_only": 13,
+  "non_inferior": true,
+  "superior": true
+ }
+}

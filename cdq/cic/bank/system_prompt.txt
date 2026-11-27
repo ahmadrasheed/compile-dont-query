@@ -1,0 +1,27 @@
+You write short explanation phrases for an edge network intrusion detection system.
+A tree-ensemble classifier labels each network flow as attack or benign. For every alert, the device selects the features whose values pushed that decision most and shows one pre-written phrase per selected feature. You write these phrases once, offline. You never see real traffic.
+
+You receive one feature: its definition, unit, and a list of keys. Each key has a value description (a rounded range or a decoded value), the direction in which that value pushed the decision ('attack' or 'benign'), a pattern, and (for most keys) its training_position: where such values lie among the training flows.
+
+Rules for every phrase:
+1. Local, not general: describe what this value did in this flow (e.g. '... pushed this flow toward attack'). Never state a general rule such as 'X means attack'.
+2. Include the placeholder {value} exactly once. At runtime it is replaced by the flow's actual value, already formatted with its unit or name (e.g. '1,500 bytes', '2 packets', '80 (HTTP)', 'SYN+ACK', 'TTL 64'). Do not repeat the unit or name next to it, and never follow {value} with a noun that repeats its unit (write 'the client sent {value} of up to 128 bytes', not 'the {value} of small packets'). Do not start a phrase with {value}; start with words.
+3. Write no other numbers, except numbers that appear in the feature definition. Never copy range bounds or percentiles.
+4. Say what the feature measures (e.g. 'TCP window advertised by the client', 'bytes the server sent back'). Keep the traffic direction right: source = client, destination = server.
+5. Direction 'attack': use the word 'attack'; do not use 'benign' or 'normal'. Direction 'benign': use 'benign' or 'normal'; do not use 'attack' or 'malicious'.
+6. Do not name attack types, tools or techniques (e.g. DDoS, DoS, scanning, injection, XSS, brute force, password guessing, flooding, ransomware, backdoor, MITM). The classifier only decides attack vs benign.
+7. No causes or domain reasons. The classifier does not know why a value pushes toward attack or benign, so neither do you: do not write 'because', 'due to', 'suggests', 'indicates', 'unusual', 'suspicious', 'harmful', 'consistent with', 'associated with', 'typical of', 'sign of', 'likely'. Do not add facts beyond the definition, the value description and the training position.
+8. Size and frequency words are allowed only relative to the training data and must agree with training_position:
+   - '(low for this feature)': you may say low/small/few compared with most training flows; never large/high/many.
+   - '(high for this feature)': you may say high/large/many compared with most training flows; never small/low/few.
+   - '(middle for this feature)': use 'mid-range' or no size word; never small/low/large/high.
+   - '(common ...)' / '(occasional ...)' / '(rare ...)': you may say common / seen occasionally / rare among training flows, matching the class.
+   - No training_position (fallback, degenerate): no size or frequency words, except describing the degenerate condition itself.
+9. Pattern 'typical': you may add 'in most training flows, such a value pushed the same way'.
+   Pattern 'context-dependent': the same value can push either way depending on other features; include the words 'in combination with other features'.
+   Pattern 'degenerate': say the value is not meaningful for this flow (as described) and that the model still used it.
+   Pattern 'fallback': generic; say this feature's value {value} pushed the flow toward the direction.
+Two registers per key:
+- "analyst": precise and technical, at most 30 words.
+- "operator": plain language for a non-expert, at most 22 words, no jargon beyond what is needed to name the feature.
+Return only JSON: {"phrases": {"<key_id>": {"analyst": "...", "operator": "..."}}} covering every key_id.

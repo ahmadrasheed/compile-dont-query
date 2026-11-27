@@ -1,0 +1,41 @@
+{
+ "dataset": "NF-CSE-CIC-IDS2018-v3",
+ "same_as": "ToN protocol v2 (rubric v2, top-10 fact sheet, correct rule, margin)",
+ "sample": {
+  "TP": 80,
+  "FP": 40,
+  "TP_allocation": {
+   "DDOS_attack-HOIC": 20,
+   "DDoS_attacks-LOIC-HTTP": 14,
+   "SSH-Bruteforce": 11,
+   "DoS_attacks-Hulk": 8,
+   "DoS_attacks-GoldenEye": 6,
+   "Infilteration": 5,
+   "DoS_attacks-Slowloris": 4,
+   "Bot": 4,
+   "DDOS_attack-LOIC-UDP": 4,
+   "Brute_Force_-Web": 4
+  },
+  "seed": 20261115
+ },
+ "methods": [
+  "ours",
+  "6b",
+  "F5_decoded"
+ ],
+ "H1": "ours vs 6b, one-sided 95% lower bound of (ours - 6b) > -0.1, all alerts",
+ "raters": {
+  "judge_1": {
+   "model": "openai/gpt-5-mini",
+   "reasoning": {
+    "effort": "low"
+   },
+   "scope": "all methods, all alerts"
+  },
+  "judge_2": {
+   "model": "google/gemini-3.8-flash",
+   "scope": "ours and 6b, all alerts"
+  }
+ },
+ "facts_for_raters": "decision, probability, top-10 TreeSHAP contributions with decoded value, training position and pattern, reason set"
+}

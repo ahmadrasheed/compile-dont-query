@@ -1,0 +1,1 @@
+{"dataset": "CIC", "judge": "openai/gpt-5-mini", "method": "F5_grounded", "eval_id": "E093", "verdict": {"decision_correct": true, "value_errors": [], "direction_errors": [], "unsupported_reasons": ["client packet gap (min) [SRC_TO_DST_IAT_MIN]"], "unsupported_claims": [], "accuracy": 4, "completeness": 4, "fluency": 4}, "judge_missing": false, "cost": 0.00231825}

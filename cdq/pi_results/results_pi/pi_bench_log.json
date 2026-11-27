@@ -1,0 +1,94 @@
+{
+ "created_utc": "2026-11-18T12:20:14.210926+00:00",
+ "config": {
+  "batch_sizes": [
+   1,
+   1000,
+   10000
+  ],
+  "threads": [
+   1,
+   4
+  ],
+  "reps": 3,
+  "warmup_calls_batch1": 20,
+  "warmup_calls_batched": 1,
+  "n_latency_flows": 1000,
+  "flows_per_batched_config": 10000,
+  "seed": 42,
+  "cold_start_runs": 3,
+  "alert_rates": [
+   0.01,
+   0.05,
+   0.1,
+   0.5,
+   1.0
+  ]
+ },
+ "environment": {
+  "timestamp_utc": "2026-11-18T11:37:25.685391+00:00",
+  "python": "3.13.18",
+  "platform": "Linux-6.1.21-v8+-aarch64-with-glibc2.36",
+  "machine": "aarch64",
+  "cpu_model": "BCM2835",
+  "logical_cores": 4,
+  "colab": false,
+  "physical_cores": 4,
+  "ram_GB": 4.0,
+  "cpu_freq_MHz": 1500.0,
+  "gpu": null,
+  "packages": {
+   "numpy": "2.4.6",
+   "pandas": "3.1.1",
+   "xgboost": "3.4.1",
+   "sklearn": null,
+   "scipy": "1.18.1",
+   "pyarrow": null,
+   "requests": null,
+   "psutil": "7.2.2"
+  },
+  "board": "Raspberry Pi 4 Model B Rev 1.4",
+  "os_release": "Debian GNU/Linux 12 (bookworm)",
+  "kernel": "6.1.21-v8+",
+  "userland_bits": "64bit",
+  "root_fs": "10.74.6.58:/exports/rpi-6-14",
+  "state_before": {
+   "temp": "temp=45.7'C",
+   "throttled": "throttled=0x0",
+   "arm_clock_Hz": "frequency(48)=900228544",
+   "governor": "ondemand"
+  },
+  "state_after_timing": {
+   "temp": "temp=51.1'C",
+   "throttled": "throttled=0x0",
+   "arm_clock_Hz": "frequency(48)=1500345728",
+   "governor": "ondemand"
+  },
+  "state_end": {
+   "temp": "temp=47.7'C",
+   "throttled": "throttled=0x0",
+   "arm_clock_Hz": "frequency(48)=1500345728",
+   "governor": "ondemand"
+  }
+ },
+ "correctness": {
+  "max_diff_inplace_vs_dmatrix": 0.0,
+  "max_diff_sumcontribs_vs_predict": 6.556510925292969e-07,
+  "decision_mismatches_ours": 0,
+  "texts_identical_to_colab": 50,
+  "payloads_identical_to_colab": 47
+ },
+ "timing_wall_s": 2556.6516189575195,
+ "memory_increments_MB": {
+  "libraries_MB": 49.99999999999999,
+  "model_MB": 34.30000000000001,
+  "bank_MB": 0.5,
+  "first_explanation_MB": 2.299999999999997,
+  "process_peak_MB": 102.2
+ },
+ "versions": {
+  "bench": "1.1",
+  "composer": "1.1",
+  "decoders": "1.3"
+ }
+}

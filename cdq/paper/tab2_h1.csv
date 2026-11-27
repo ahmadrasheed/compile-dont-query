@@ -1,0 +1,17 @@
+Dataset,Judge,Alerts,n,Ours (\%),6b (\%),Diff.,95\% LB,Non-inf.,Sup.
+NF-ToN-IoT-v3,GPT-5 mini,All alerts,240,70.4,65.8,+4.6,+0.4,yes,yes
+NF-ToN-IoT-v3,GPT-5 mini,True positives,160,58.1,55.6,+2.5,$-$2.5,yes,no
+NF-ToN-IoT-v3,GPT-5 mini,False positives,80,95.0,86.2,+8.8,+1.2,yes,yes
+NF-ToN-IoT-v3,GPT-5 mini,"All, weighted",240,--,--,+3.7,$-$0.9,yes,no
+NF-ToN-IoT-v3,Gemini 3.8 Flash,All alerts,240,75.4,77.1,$-$1.7,$-$3.8,yes,no
+NF-ToN-IoT-v3,Gemini 3.8 Flash,True positives,160,63.1,65.6,$-$2.5,$-$5.6,yes,no
+NF-ToN-IoT-v3,Gemini 3.8 Flash,False positives,80,100.0,100.0,+0.0,+0.0,yes,no
+NF-ToN-IoT-v3,Gemini 3.8 Flash,"All, weighted",240,--,--,$-$0.5,$-$2.4,yes,no
+NF-CSE-CIC-IDS2018-v3,GPT-5 mini,All alerts,120,67.5,53.3,+14.2,+7.5,yes,yes
+NF-CSE-CIC-IDS2018-v3,GPT-5 mini,True positives,80,66.2,45.0,+21.2,+13.8,yes,yes
+NF-CSE-CIC-IDS2018-v3,GPT-5 mini,False positives,40,70.0,70.0,+0.0,$-$12.5,no,no
+NF-CSE-CIC-IDS2018-v3,GPT-5 mini,"All, weighted",120,--,--,+26.5,+17.1,yes,yes
+NF-CSE-CIC-IDS2018-v3,Gemini 3.8 Flash,All alerts,120,80.0,79.2,+0.8,+0.0,yes,no
+NF-CSE-CIC-IDS2018-v3,Gemini 3.8 Flash,True positives,80,70.0,70.0,+0.0,+0.0,yes,no
+NF-CSE-CIC-IDS2018-v3,Gemini 3.8 Flash,False positives,40,100.0,97.5,+2.5,+0.0,yes,no
+NF-CSE-CIC-IDS2018-v3,Gemini 3.8 Flash,"All, weighted",120,--,--,+0.0,+0.0,yes,no

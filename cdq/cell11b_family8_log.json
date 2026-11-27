@@ -1,0 +1,74 @@
+{
+ "created_utc": "20261114T210923Z",
+ "family": 8,
+ "step": "generation",
+ "repo": "https://github.com/jetlime/eX-NIDS.git@760ef3d5b811b3397ce08a30f4e964f671a8f59f",
+ "model": "deepseek/deepseek-v4-pro-0813",
+ "provider_pinned": "DigitalOcean",
+ "temperature": 0.4,
+ "seed": 1234,
+ "system_message": "You are a helpful assistant.",
+ "reasoning": "disabled",
+ "max_tokens": 4096,
+ "repetitions": 2,
+ "workers": 4,
+ "alerts": 40,
+ "variants": {
+  "8a": "authors' basic prompt (instruction + \"Malicious Netflow:\" + record), loaded from dataset/basic-prompt-explainer-evaluation-set",
+  "8b": "authors' augmented prompt: fixed blocks (instruction, feature specification, indicator list, repeated instruction) loaded verbatim and verified identical across their 50 files; per-flow blocks in their wording: L7 protocol, IP-layer protocol, source/destination IP, 3 preceding flows sharing the IPs (cell 11a)"
+ },
+ "deviations": [
+  "same LLM as all baselines (DeepSeek V4 Pro) instead of GPT-4-0613 / Llama-3-70B; reasoning disabled to match their non-reasoning models",
+  "temperature 0.4, seed 1234, system message as in their code; paper text states 0.7 (not run: no sensitivity runs, scope freeze)",
+  "max_tokens 4096 (authors: not set; needed for OpenRouter credit reservation)",
+  "flow record = all NF-ToN-IoT-v3 fields except Label/Attack and absolute timestamps (attacks run in time windows; NetFlow v2 had none); includes 8 IAT fields not covered by the authors' feature specification, which is kept verbatim",
+  "IP knowledge reduced to internal/external: testbed IPs have no geolocation or CTI, and CTI strings name the attack type in 47/50 of the authors' prompts",
+  "L7 sentence: nDPI name from our table; category clause only if our table has categories",
+  "alerts = TP + FP (40 of the 50 pilot flows), as eX-NIDS explains flagged flows only"
+ ],
+ "checks_note": "screening only: name-mention recall of the model's top-3 supporting features, doubt phrases on FP, attack type on TP, numbers >= 10 absent from the prompt (derived values count); official scoring = humans + calibrated judge",
+ "summary": [
+  {
+   "variant": "8a",
+   "p50_s": 7.81649,
+   "p95_s": 11.56629,
+   "prompt_tokens": 653.5,
+   "completion_tokens": 1002.0,
+   "reasoning_tokens": 0.0,
+   "cost_per_call": 0.00444,
+   "words": 547.5,
+   "cost_per_1000_alerts_usd": 4.44452,
+   "x_slower_than_ours_p50": 1806.11153,
+   "identical_across_reps": 0.0,
+   "token_jaccard_mean": 0.3669,
+   "model_evidence_recall": 0.575,
+   "unsupported_number_share": 0.9125,
+   "FP_doubt_share": 0.25,
+   "TP_true_type_named": 0.38333333333333336,
+   "TP_only_wrong_types": 0.6166666666666667
+  },
+  {
+   "variant": "8b",
+   "p50_s": 7.91772,
+   "p95_s": 11.28316,
+   "prompt_tokens": 3324.0,
+   "completion_tokens": 1002.0,
+   "reasoning_tokens": 0.0,
+   "cost_per_call": 0.00608,
+   "words": 561.5,
+   "cost_per_1000_alerts_usd": 6.08149,
+   "x_slower_than_ours_p50": 1829.50245,
+   "identical_across_reps": 0.0,
+   "token_jaccard_mean": 0.34924,
+   "model_evidence_recall": 0.425,
+   "unsupported_number_share": 0.75,
+   "FP_doubt_share": 0.15,
+   "TP_true_type_named": 0.2833333333333333,
+   "TP_only_wrong_types": 0.6666666666666666
+  }
+ ],
+ "files": {
+  "pilot40_family8a.jsonl": "992db7273bd42c0857fd005414414509ad512feb2384fa5705e919067de3cb2f",
+  "pilot40_family8b.jsonl": "f00ce0ad0b5bf693c20352546721be9322ed311f46b510cbacb9685aaf3f7a9a"
+ }
+}

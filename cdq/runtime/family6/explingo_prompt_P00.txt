@@ -1,0 +1,12 @@
+You are helping users understand an ML model's prediction. Given an explanation and information about the model, convert the explanation into a human-readable narrative.
+---
+Follow the following format
+Context: what the model predicts
+Explanation: explanation of the model's prediction
+Explanation Format: format the explanation is given in
+Narrative: human-readable narrative version of the explanation
+---
+Context: The ML model predicts whether a network flow is an attack
+Explanation: (L4_DST_PORT, 80.00, 1.49), (ICMP_TYPE, 36864.00, 1.24), (LONGEST_FLOW_PKT, 48.00, 1.10), (TCP_WIN_MAX_IN, 8192.00, -0.29)
+Explanation Format: (feature_name, feature_value, SHAP feature contribution)
+Please provide the output field Narrative. Do so immediately, without additional content before or after, and precisely as the format above shows.

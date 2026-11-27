@@ -1,0 +1,640 @@
+{
+ "rows": 27520260,
+ "model_features": [
+  "L4_DST_PORT",
+  "PROTOCOL",
+  "L7_PROTO",
+  "IN_BYTES",
+  "IN_PKTS",
+  "OUT_BYTES",
+  "OUT_PKTS",
+  "TCP_FLAGS",
+  "CLIENT_TCP_FLAGS",
+  "SERVER_TCP_FLAGS",
+  "FLOW_DURATION_MILLISECONDS",
+  "DURATION_IN",
+  "DURATION_OUT",
+  "MIN_TTL",
+  "MAX_TTL",
+  "LONGEST_FLOW_PKT",
+  "SHORTEST_FLOW_PKT",
+  "MIN_IP_PKT_LEN",
+  "MAX_IP_PKT_LEN",
+  "SRC_TO_DST_SECOND_BYTES",
+  "DST_TO_SRC_SECOND_BYTES",
+  "RETRANSMITTED_IN_BYTES",
+  "RETRANSMITTED_IN_PKTS",
+  "RETRANSMITTED_OUT_BYTES",
+  "RETRANSMITTED_OUT_PKTS",
+  "SRC_TO_DST_AVG_THROUGHPUT",
+  "DST_TO_SRC_AVG_THROUGHPUT",
+  "NUM_PKTS_UP_TO_128_BYTES",
+  "NUM_PKTS_128_TO_256_BYTES",
+  "NUM_PKTS_256_TO_512_BYTES",
+  "NUM_PKTS_512_TO_1024_BYTES",
+  "NUM_PKTS_1024_TO_1514_BYTES",
+  "TCP_WIN_MAX_IN",
+  "TCP_WIN_MAX_OUT",
+  "ICMP_TYPE",
+  "ICMP_IPV4_TYPE",
+  "DNS_QUERY_TYPE",
+  "DNS_TTL_ANSWER",
+  "FTP_COMMAND_RET_CODE",
+  "SRC_TO_DST_IAT_MIN",
+  "SRC_TO_DST_IAT_MAX",
+  "SRC_TO_DST_IAT_AVG",
+  "SRC_TO_DST_IAT_STDDEV",
+  "DST_TO_SRC_IAT_MIN",
+  "DST_TO_SRC_IAT_MAX",
+  "DST_TO_SRC_IAT_AVG",
+  "DST_TO_SRC_IAT_STDDEV"
+ ],
+ "non_features": [
+  "row_id",
+  "FLOW_START_MILLISECONDS",
+  "FLOW_END_MILLISECONDS",
+  "IPV4_SRC_ADDR",
+  "IPV4_DST_ADDR",
+  "L4_SRC_PORT",
+  "DNS_QUERY_ID",
+  "Label",
+  "Attack"
+ ],
+ "ranges": [
+  {
+   "col": "FLOW_START_MILLISECONDS",
+   "min": 1556028590618,
+   "max": 1556549155177,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 27520260,
+   "n_unique": 12299784
+  },
+  {
+   "col": "FLOW_END_MILLISECONDS",
+   "min": 1556028590618,
+   "max": 1556549155861,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 27520260,
+   "n_unique": 12439429
+  },
+  {
+   "col": "L4_SRC_PORT",
+   "min": 0,
+   "max": 65535,
+   "zero_%": 0.88,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 65536
+  },
+  {
+   "col": "L4_DST_PORT",
+   "min": 0,
+   "max": 65535,
+   "zero_%": 0.89,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 65536
+  },
+  {
+   "col": "PROTOCOL",
+   "min": 1,
+   "max": 58,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 5
+  },
+  {
+   "col": "L7_PROTO",
+   "min": 0,
+   "max": 401,
+   "zero_%": 30.71,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 133
+  },
+  {
+   "col": "IN_BYTES",
+   "min": 4,
+   "max": 79846944,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 18423
+  },
+  {
+   "col": "IN_PKTS",
+   "min": 1,
+   "max": 1220131,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 2421
+  },
+  {
+   "col": "OUT_BYTES",
+   "min": 0,
+   "max": 70221306,
+   "zero_%": 43.02,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 12386
+  },
+  {
+   "col": "OUT_PKTS",
+   "min": 0,
+   "max": 1350048,
+   "zero_%": 43.02,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 1128
+  },
+  {
+   "col": "TCP_FLAGS",
+   "min": 0,
+   "max": 219,
+   "zero_%": 16.88,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 26
+  },
+  {
+   "col": "CLIENT_TCP_FLAGS",
+   "min": 0,
+   "max": 219,
+   "zero_%": 16.88,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 25
+  },
+  {
+   "col": "SERVER_TCP_FLAGS",
+   "min": 0,
+   "max": 31,
+   "zero_%": 51.52,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 20
+  },
+  {
+   "col": "FLOW_DURATION_MILLISECONDS",
+   "min": 1,
+   "max": 120999,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 12531
+  },
+  {
+   "col": "DURATION_IN",
+   "min": 0,
+   "max": 120999,
+   "zero_%": 78.5,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 11551
+  },
+  {
+   "col": "DURATION_OUT",
+   "min": 0,
+   "max": 120989,
+   "zero_%": 82.78,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 7767
+  },
+  {
+   "col": "MIN_TTL",
+   "min": 0,
+   "max": 255,
+   "zero_%": 67.2,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 135
+  },
+  {
+   "col": "MAX_TTL",
+   "min": 0,
+   "max": 255,
+   "zero_%": 67.2,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 94
+  },
+  {
+   "col": "LONGEST_FLOW_PKT",
+   "min": 28,
+   "max": 3990,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 1569
+  },
+  {
+   "col": "SHORTEST_FLOW_PKT",
+   "min": 28,
+   "max": 3990,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 877
+  },
+  {
+   "col": "MIN_IP_PKT_LEN",
+   "min": 0,
+   "max": 651,
+   "zero_%": 43.02,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 151
+  },
+  {
+   "col": "MAX_IP_PKT_LEN",
+   "min": 28,
+   "max": 3990,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 1569
+  },
+  {
+   "col": "SRC_TO_DST_SECOND_BYTES",
+   "min": 0,
+   "max": 25265,
+   "zero_%": 72.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 1924
+  },
+  {
+   "col": "DST_TO_SRC_SECOND_BYTES",
+   "min": 0,
+   "max": 44304,
+   "zero_%": 56.85,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 2552
+  },
+  {
+   "col": "RETRANSMITTED_IN_BYTES",
+   "min": 0,
+   "max": 27436158,
+   "zero_%": 98.44,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 2487
+  },
+  {
+   "col": "RETRANSMITTED_IN_PKTS",
+   "min": 0,
+   "max": 20216,
+   "zero_%": 98.44,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 190
+  },
+  {
+   "col": "RETRANSMITTED_OUT_BYTES",
+   "min": 0,
+   "max": 21150507,
+   "zero_%": 98.97,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 1404
+  },
+  {
+   "col": "RETRANSMITTED_OUT_PKTS",
+   "min": 0,
+   "max": 15163,
+   "zero_%": 98.97,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 134
+  },
+  {
+   "col": "SRC_TO_DST_AVG_THROUGHPUT",
+   "min": 3,
+   "max": 372400000,
+   "zero_%": 0.0,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 248923
+  },
+  {
+   "col": "DST_TO_SRC_AVG_THROUGHPUT",
+   "min": 0,
+   "max": 229056000,
+   "zero_%": 43.02,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 203461
+  },
+  {
+   "col": "NUM_PKTS_UP_TO_128_BYTES",
+   "min": 0,
+   "max": 1361532,
+   "zero_%": 5.63,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 35268
+  },
+  {
+   "col": "NUM_PKTS_128_TO_256_BYTES",
+   "min": 0,
+   "max": 50551,
+   "zero_%": 92.67,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 2047
+  },
+  {
+   "col": "NUM_PKTS_256_TO_512_BYTES",
+   "min": 0,
+   "max": 61207,
+   "zero_%": 85.93,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 501
+  },
+  {
+   "col": "NUM_PKTS_512_TO_1024_BYTES",
+   "min": 0,
+   "max": 667,
+   "zero_%": 92.04,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 227
+  },
+  {
+   "col": "NUM_PKTS_1024_TO_1514_BYTES",
+   "min": 0,
+   "max": 46229,
+   "zero_%": 91.02,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 1158
+  },
+  {
+   "col": "TCP_WIN_MAX_IN",
+   "min": 0,
+   "max": 65535,
+   "zero_%": 18.86,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 14384
+  },
+  {
+   "col": "TCP_WIN_MAX_OUT",
+   "min": 0,
+   "max": 65535,
+   "zero_%": 60.73,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 1939
+  },
+  {
+   "col": "ICMP_TYPE",
+   "min": 0,
+   "max": 65280,
+   "zero_%": 97.65,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 359
+  },
+  {
+   "col": "ICMP_IPV4_TYPE",
+   "min": 0,
+   "max": 255,
+   "zero_%": 97.65,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 256
+  },
+  {
+   "col": "DNS_QUERY_ID",
+   "min": 0,
+   "max": 65535,
+   "zero_%": 84.57,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 65536
+  },
+  {
+   "col": "DNS_QUERY_TYPE",
+   "min": 0,
+   "max": 11828,
+   "zero_%": 84.57,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 13
+  },
+  {
+   "col": "DNS_TTL_ANSWER",
+   "min": 0,
+   "max": 6048000,
+   "zero_%": 95.9,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 12173
+  },
+  {
+   "col": "FTP_COMMAND_RET_CODE",
+   "min": 0,
+   "max": 553,
+   "zero_%": 99.68,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 17
+  },
+  {
+   "col": "SRC_TO_DST_IAT_MIN",
+   "min": 0,
+   "max": 60004,
+   "zero_%": 90.85,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 2919
+  },
+  {
+   "col": "SRC_TO_DST_IAT_MAX",
+   "min": 0,
+   "max": 60844,
+   "zero_%": 79.01,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 9485
+  },
+  {
+   "col": "SRC_TO_DST_IAT_AVG",
+   "min": 0,
+   "max": 60175,
+   "zero_%": 80.14,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 6991
+  },
+  {
+   "col": "SRC_TO_DST_IAT_STDDEV",
+   "min": 0,
+   "max": 30024,
+   "zero_%": 83.27,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 7483
+  },
+  {
+   "col": "DST_TO_SRC_IAT_MIN",
+   "min": 0,
+   "max": 60040,
+   "zero_%": 95.93,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 2111
+  },
+  {
+   "col": "DST_TO_SRC_IAT_MAX",
+   "min": 0,
+   "max": 60858,
+   "zero_%": 83.3,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 6340
+  },
+  {
+   "col": "DST_TO_SRC_IAT_AVG",
+   "min": 0,
+   "max": 60045,
+   "zero_%": 84.25,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 4330
+  },
+  {
+   "col": "DST_TO_SRC_IAT_STDDEV",
+   "min": 0,
+   "max": 29849,
+   "zero_%": 84.71,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 4483
+  },
+  {
+   "col": "Label",
+   "min": 0,
+   "max": 1,
+   "zero_%": 61.02,
+   "neg": 0,
+   "gt_2^31": 0,
+   "n_unique": 2
+  }
+ ],
+ "semantic_checks": {
+  "FLOW_DURATION >= 4e9 (2^32 wrap)": 0,
+  "FLOW_DURATION > 2^31": 0,
+  "DURATION_IN >= 4e9 (2^32 wrap)": 0,
+  "DURATION_IN > 2^31": 0,
+  "DURATION_OUT >= 4e9 (2^32 wrap)": 0,
+  "DURATION_OUT > 2^31": 0,
+  "FLOW_DURATION != END-START": 21583549,
+  "DURATION_IN > FLOW_DURATION": 17,
+  "DURATION_OUT > FLOW_DURATION": 0,
+  "TCP_FLAGS > 255": 0,
+  "TCP_FLAGS != CLIENT|SERVER": 0,
+  "TCP flags set on non-TCP flow": 0,
+  "ICMP_TYPE nonzero on non-ICMP flow": 429291,
+  "ICMP_IPV4_TYPE nonzero on non-ICMP flow": 429286,
+  "ICMPv4: ICMP_TYPE//256 != ICMP_IPV4_TYPE": 0,
+  "MIN_TTL > MAX_TTL": 0,
+  "MAX_TTL == 0": 18492406,
+  "DNS_TTL_ANSWER > 2^31-1 (invalid TTL)": 0,
+  "DNS fields nonzero, port 53 not involved": 13055,
+  "IN_BYTES < 20*IN_PKTS": 53198,
+  "OUT_BYTES < 20*OUT_PKTS": 65,
+  "OUT_PKTS==0 but OUT_BYTES>0": 0,
+  "RETRANS_IN_PKTS > IN_PKTS": 0,
+  "RETRANS_OUT_PKTS > OUT_PKTS": 0,
+  "pkt-size histogram sum != IN_PKTS+OUT_PKTS": 148670,
+  "SHORTEST_FLOW_PKT > LONGEST_FLOW_PKT": 0,
+  "LONGEST_FLOW_PKT > 1514": 554,
+  "MIN_IP_PKT_LEN > MAX_IP_PKT_LEN": 0,
+  "SRC_TO_DST_IAT_MAX > FLOW_DURATION": 106513,
+  "throughput>0 with FLOW_DURATION==0": 0
+ },
+ "tcp_bit_freq_pct": {
+  "TCP_FLAGS": {
+   "FIN": 28.04,
+   "SYN": 76.35,
+   "RST": 14.57,
+   "PSH": 26.91,
+   "ACK": 71.74,
+   "URG": 0.03,
+   "ECE": 0.0,
+   "CWR": 0.0
+  },
+  "CLIENT": {
+   "FIN": 27.41,
+   "SYN": 76.35,
+   "RST": 3.37,
+   "PSH": 26.67,
+   "ACK": 60.21,
+   "URG": 0.03,
+   "ECE": 0.0,
+   "CWR": 0.0
+  },
+  "SERVER": {
+   "FIN": 16.54,
+   "SYN": 32.83,
+   "RST": 11.21,
+   "PSH": 17.98,
+   "ACK": 58.16,
+   "URG": 0.0,
+   "ECE": 0.0,
+   "CWR": 0.0
+  }
+ },
+ "duplicates_conflicts": {
+  "without_L4_DST_PORT": {
+   "unique_vectors": 4087189,
+   "duplicate_rows": 23433071,
+   "exact_dup_same_attack": 23381971,
+   "binary_conflict_vectors": 30453,
+   "binary_conflict_rows": 16506141,
+   "multiclass_conflict_vectors": 41422,
+   "conflict_rows_by_attack": {
+    "benign": 10346094,
+    "ddos": 3160750,
+    "scanning": 1319888,
+    "xss": 1048462,
+    "password": 531206,
+    "dos": 67354,
+    "injection": 28818,
+    "backdoor": 2694,
+    "mitm": 510,
+    "ransomware": 365
+   }
+  },
+  "with_L4_DST_PORT": {
+   "unique_vectors": 5512416,
+   "duplicate_rows": 22007844,
+   "exact_dup_same_attack": 21813431,
+   "binary_conflict_vectors": 173777,
+   "binary_conflict_rows": 13336123,
+   "multiclass_conflict_vectors": 184757,
+   "conflict_rows_by_attack": {
+    "benign": 7216886,
+    "ddos": 3160296,
+    "scanning": 1281266,
+    "xss": 1046970,
+    "password": 531206,
+    "dos": 67354,
+    "injection": 28752,
+    "backdoor": 2530,
+    "mitm": 508,
+    "ransomware": 355
+   }
+  }
+ },
+ "seconds": 188
+}

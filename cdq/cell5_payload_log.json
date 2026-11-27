@@ -1,0 +1,229 @@
+{
+ "payload_for_bank": "3",
+ "decoders_version": "1.2",
+ "decoders_changelog": {
+  "1.0": "initial decoders (TCP flags, protocol, ports, nDPI, ICMP, DNS, FTP, units, wrap-around, degenerate flows)",
+  "1.1": "singular units: '1 byte', '1 packet'",
+  "1.2": "singular rate unit: '1 byte/s'"
+ },
+ "ndpi_source": "https://raw.githubusercontent.com/ntop/nDPI/dev/src/include/ndpi_protocol_ids.h",
+ "ndpi_origin": "reused saved file",
+ "ndpi_ids": 499,
+ "pattern_threshold": 0.7,
+ "icmp_artifact_threshold": 0.5,
+ "position_rule": {
+  "numeric": "percentile range of the interval in the full train split; low if upper <= 0.4, high if lower >= 0.6, else middle",
+  "code": "share of train flows with the value; common >= 0.1, rare < 0.01, else occasional"
+ },
+ "position_classes": {
+  "high": 251,
+  "middle": 146,
+  "rare": 67,
+  "occasional": 57,
+  "low": 49,
+  "common": 33
+ },
+ "icmp_check": {
+  "ICMP_TYPE": [
+   {
+    "value": "0",
+    "n": 838657,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "3,328",
+    "n": 9233,
+    "icmp_share": 0.999,
+    "top_protocol": 1
+   },
+   {
+    "value": "2,048",
+    "n": 8676,
+    "icmp_share": 0.999,
+    "top_protocol": 1
+   },
+   {
+    "value": "18,688",
+    "n": 5670,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "36,864",
+    "n": 4260,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "35,072",
+    "n": 2840,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "11,264",
+    "n": 2456,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "15,360",
+    "n": 1956,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "24,576",
+    "n": 1366,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "45,568",
+    "n": 1016,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "10,240",
+    "n": 926,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "47,360",
+    "n": 797,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   }
+  ],
+  "ICMP_IPV4_TYPE": [
+   {
+    "value": "0",
+    "n": 838658,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "13",
+    "n": 9233,
+    "icmp_share": 0.999,
+    "top_protocol": 1
+   },
+   {
+    "value": "8",
+    "n": 8677,
+    "icmp_share": 0.999,
+    "top_protocol": 1
+   },
+   {
+    "value": "73",
+    "n": 5670,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "144",
+    "n": 4260,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "137",
+    "n": 2840,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "44",
+    "n": 2456,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "60",
+    "n": 1956,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "96",
+    "n": 1367,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "178",
+    "n": 1016,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "40",
+    "n": 927,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   },
+   {
+    "value": "185",
+    "n": 797,
+    "icmp_share": 0.0,
+    "top_protocol": 6
+   }
+  ]
+ },
+ "icmp_artifacts": {
+  "ICMP_TYPE": [
+   10240.0,
+   11264.0,
+   15360.0,
+   18688.0,
+   24576.0,
+   35072.0,
+   36864.0,
+   45568.0,
+   47360.0
+  ],
+  "ICMP_IPV4_TYPE": [
+   40.0,
+   44.0,
+   60.0,
+   73.0,
+   96.0,
+   137.0,
+   144.0,
+   178.0,
+   185.0
+  ]
+ },
+ "key_counts": {
+  "context-dependent": 328,
+  "typical": 275,
+  "fallback": 94,
+  "degenerate": 24
+ },
+ "leak_check": {
+  "threshold_matches": 0,
+  "forbidden_fields": [],
+  "bounds_3plus_sigdigits": "19/216"
+ },
+ "degenerate": {
+  "pilot50": {
+   "slot_rate": 0.01,
+   "flows_with_any": 0.02,
+   "collapsed_flows": 0.02
+  },
+  "test20k": {
+   "slot_rate": 0.0279625,
+   "flows_with_any": 0.11085,
+   "collapsed_flows": 0.1326
+  }
+ },
+ "files": {
+  "cdq_decoders.py": "6bc1ef434ce74532929fd5ba6540b64a41d81086584f7dc9d761583e82a12de5",
+  "ndpi_ids.json": "5baa576666048ee2eaa0ce073987abd22b3509baaf2d7c788361444101d7bfed",
+  "llm_payload.json": "d4ae5797abc5aaaed605174a970ac440bf760ce78b004c97cac706c0bfc919db",
+  "bank_keys_full.parquet": "8f41209b648b3e75526c4a1d4a3937edaf5f053ecda22d9dc453ec333bbc739a"
+ }
+}

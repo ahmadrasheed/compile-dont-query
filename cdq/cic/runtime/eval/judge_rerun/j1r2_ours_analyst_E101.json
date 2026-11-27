@@ -1,0 +1,1 @@
+{"method": "ours", "eval_id": "E101", "verdict": {"decision_correct": true, "value_errors": [], "direction_errors": [], "unsupported_reasons": ["destination port"], "unsupported_claims": [], "accuracy": 4, "completeness": 4, "fluency": 4}, "judge_missing": false, "tries": 1, "cost": 0.0026385, "provider": "OpenAI"}

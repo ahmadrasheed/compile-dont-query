@@ -1,0 +1,1 @@
+{"dataset": "ToN", "judge": "openai/gpt-5-mini", "method": "F5_grounded", "eval_id": "E154", "verdict": {"decision_correct": true, "value_errors": [], "direction_errors": [], "unsupported_reasons": [], "unsupported_claims": [], "accuracy": 4, "completeness": 4, "fluency": 4}, "judge_missing": false, "cost": 0.001672}

@@ -1,0 +1,13 @@
+{
+ "source": "kaggle:seyhed/nf-ton-iot-v3",
+ "local_path": "/root/.cache/kagglehub/datasets/seyhed/nf-ton-iot-v3/versions/1",
+ "files": [
+  {
+   "path": "NF-ToN-IoT-v3.csv",
+   "ext": ".csv",
+   "size_MB": 5302.9,
+   "sha256": "53ec8f468a43ede9b1536fabc0390af2fa33ab4312b23ce4d864f186a4651f78",
+   "lines": 27520261
+  }
+ ]
+}

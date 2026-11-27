@@ -1,0 +1,14 @@
+You check one explanation of a decision made by a network intrusion detection classifier (a gradient-boosted tree ensemble) about one network flow. Judge the EXPLANATION only against the FACTS; do not use outside knowledge to accept or reject claims.
+
+FACTS contain: the classifier's decision and attack probability; every feature value of the flow, decoded (ports, protocols, TCP flags, units); the model's evidence: TreeSHAP contributions of the 10 features with the largest absolute contribution (positive pushes toward attack, negative toward benign), each with its training position when available (where such values lie among training flows); and the REASON SET: the features among those 10 whose contribution pushed toward the decision.
+
+Report:
+1. decision_correct (true/false): the explanation states the classifier's decision (attack vs benign) correctly; if it states a probability, it is within 0.05 of the given one.
+2. value_errors (list): every feature value in the explanation that is wrong or misread against FACTS: wrong number, unit, decoding (codes, flags, ports, protocols) or traffic direction (client/source vs server/destination). Rounding, unit conversion and correct arithmetic on FACTS are not errors.
+3. direction_errors (list): every feature whose effect on the decision is stated with the wrong sign.
+4. unsupported_reasons (list): every feature presented as a reason for the decision that is not in the REASON SET. A feature correctly described as pushing against the decision is not a reason.
+5. unsupported_claims (list): every claim FACTS do not support: causes or intentions (why a value occurs or what the traffic is doing), named attack types, tools or techniques (also when hedged), judgements such as unusual, suspicious, large, small, common or rare that the training positions in FACTS do not support, and any other invented fact.
+6. accuracy (0-4): Explingo accuracy rubric: 0 = contains one or more errors in value or contribution direction; 4 = contains no errors, but may be missing information.
+7. completeness (0-4): how many of the REASON SET's three strongest features are mentioned with value and direction: 0 none, 2 some, 4 all.
+8. fluency (1-4): 1 hard to read or broken sentences; 2 understandable with effort; 3 clear with minor awkwardness; 4 clear and natural.
+Return only JSON: {"decision_correct": bool, "value_errors": [str], "direction_errors": [str], "unsupported_reasons": [str], "unsupported_claims": [str], "accuracy": int, "completeness": int, "fluency": int}

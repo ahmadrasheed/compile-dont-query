@@ -1,0 +1,16 @@
+{
+ "created_utc": "2026-11-21T22:52:22.441810+00:00",
+ "judges": {
+  "ToN": [
+   "openai/gpt-5-mini",
+   "google/gemini-3.8-flash"
+  ],
+  "CIC": [
+   "openai/gpt-5-mini",
+   "google/gemini-3.8-flash"
+  ]
+ },
+ "verdicts_new": 1680,
+ "cost_usd": 3.616086,
+ "restored_sha256_ok": true
+}

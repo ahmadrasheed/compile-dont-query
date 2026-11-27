@@ -1,0 +1,5 @@
+judge,has_context_dependent_key,n,correct_%,claims_%
+gpt-5-mini,False,143,81.8,13.3
+gpt-5-mini,True,97,53.6,43.3
+gemini-3.8-flash,False,143,86.7,13.3
+gemini-3.8-flash,True,97,58.8,41.2

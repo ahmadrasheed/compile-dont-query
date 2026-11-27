@@ -1,0 +1,64 @@
+{
+ "created_utc": "20261114T234911Z",
+ "prereg_sha256": "44d0b10a48394787c0e4274373002b61512e3d1d9a185d6bb1e70640db7167ba",
+ "raw_sha256_verified": true,
+ "row_id_verified": true,
+ "prompt_builders_equal_pilot": true,
+ "repo": "https://github.com/jetlime/eX-NIDS.git@760ef3d5b811b3397ce08a30f4e964f671a8f59f",
+ "model": "deepseek/deepseek-v4-pro-0813",
+ "temperature": 0.4,
+ "seed": 1234,
+ "system_message": "You are a helpful assistant.",
+ "reasoning": "disabled",
+ "max_tokens": 4096,
+ "provider_pinned": "DigitalOcean",
+ "rate_limit_rpm": 18,
+ "workers": 4,
+ "context_diagnostics_median": {
+  "n_preceding": {
+   "FP": 3.0,
+   "TP": 3.0
+  },
+  "preceding_attack_share": {
+   "FP": 0.3333333333333333,
+   "TP": 1.0
+  },
+  "preceding_same_label_share": {
+   "FP": 0.6666666666666666,
+   "TP": 1.0
+  }
+ },
+ "summary": [
+  {
+   "variant": "8a",
+   "calls": 300,
+   "p50_s": 7.52024,
+   "p95_s": 12.91806,
+   "completion_tokens": 943.0,
+   "words": 524.0,
+   "cost_usd": 1.37589,
+   "model_evidence_recall": 0.53667,
+   "cost_per_1000_alerts": 4.5863,
+   "FP_doubt_share": 0.2375,
+   "TP_true_type_named": 0.11875
+  },
+  {
+   "variant": "8b",
+   "calls": 300,
+   "p50_s": 8.05919,
+   "p95_s": 12.03263,
+   "completion_tokens": 1010.5,
+   "words": 592.5,
+   "cost_usd": 2.08072,
+   "model_evidence_recall": 0.30444,
+   "cost_per_1000_alerts": 6.93572,
+   "FP_doubt_share": 0.2375,
+   "TP_true_type_named": 0.1375
+  }
+ ],
+ "files": {
+  "eval_8a.jsonl": "da32b7bec427e2ff6a3cfebd69b9b0096c6fc169317d9f82afb14ff963f29044",
+  "eval_8b.jsonl": "f0582194e778c54ec0f8336e4e1cd9208c529961783f87693fbd36c13974e0ed",
+  "eval_family8_context.json": "891b5c1124e76616fd3d9415a475983dace64213d05c270887d0b2b0510f7496"
+ }
+}

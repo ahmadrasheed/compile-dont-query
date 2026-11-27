@@ -1,0 +1,37 @@
+{
+ "created_utc": "20261116T134012Z",
+ "judges": {
+  "openai/gpt-5-mini": {
+   "json_mode": true
+  },
+  "google/gemini-3.8-flash": {
+   "json_mode": true
+  }
+ },
+ "reasoning": {
+  "effort": "low"
+ },
+ "temperature_requested": 0,
+ "max_tokens": 6000,
+ "judge_retries": 2,
+ "rate_limit_rpm_per_judge": 18,
+ "summary": [
+  {
+   "judge": "google/gemini-3.8-flash",
+   "verdicts": 240,
+   "valid": 1.0,
+   "rerequested": 0,
+   "cost_usd": 0.56229,
+   "reasoning_tokens_median": 0.0
+  },
+  {
+   "judge": "openai/gpt-5-mini",
+   "verdicts": 360,
+   "valid": 1.0,
+   "rerequested": 0,
+   "cost_usd": 0.68564,
+   "reasoning_tokens_median": 640.0
+  }
+ ],
+ "correct_rule": "decision_correct AND no value/direction errors AND no unsupported reasons/claims; missing verdict = not correct"
+}

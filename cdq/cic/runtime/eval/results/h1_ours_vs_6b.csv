@@ -1,0 +1,9 @@
+judge,set,weighted,n,ours_correct,6b_correct,diff,one_sided_95_lower,tango_lower,discordant_ours_only,discordant_6b_only,non_inferior,superior
+gpt-5-mini,all,False,120,0.675,0.5333333333333333,0.14166666666666666,0.075,0.07459804441994085,22,5,True,True
+gpt-5-mini,TP,False,80,0.6625,0.45,0.2125,0.1375,0.1368919972099332,18,1,True,True
+gpt-5-mini,FP,False,40,0.7,0.7,0.0,-0.125,-0.12602628953944398,4,4,False,False
+gpt-5-mini,all,True,120,0.675,0.5333333333333333,0.26475264622084405,0.17103911434661567,,22,5,True,True
+gemini-3.8-flash,all,False,120,0.8,0.7916666666666666,0.008333333333333333,0.0,-0.01390070767261687,1,0,True,False
+gemini-3.8-flash,TP,False,80,0.7,0.7,0.0,0.0,-0.032714748083044407,0,0,True,False
+gemini-3.8-flash,FP,False,40,1.0,0.975,0.025,0.0,-0.03994071445646485,1,0,True,False
+gemini-3.8-flash,all,True,120,0.8,0.7916666666666666,6.003324918416355e-05,0.0,,1,0,True,False

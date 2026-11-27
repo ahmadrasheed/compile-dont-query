@@ -1,0 +1,95 @@
+{
+ "created_utc": "2026-11-19T23:37:38.194478+00:00",
+ "config": {
+  "batch_sizes": [
+   1,
+   1000,
+   10000
+  ],
+  "threads": [
+   1,
+   4
+  ],
+  "reps": 3,
+  "warmup_calls_batch1": 20,
+  "warmup_calls_batched": 1,
+  "n_latency_flows": 1000,
+  "flows_per_batched_config": 10000,
+  "seed": 42,
+  "cold_start_runs": 3,
+  "alert_rates": [
+   0.01,
+   0.05,
+   0.1,
+   0.5,
+   1.0
+  ]
+ },
+ "environment": {
+  "timestamp_utc": "2026-11-19T23:23:57.918958+00:00",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cores": 12,
+  "colab": false,
+  "physical_cores": 6,
+  "ram_GB": 56.9,
+  "cpu_freq_MHz": 2200.0,
+  "cgroup_cpu_limit": "max 100000",
+  "gpu": "NVIDIA L4",
+  "packages": {
+   "numpy": "2.4.6",
+   "pandas": "3.1.1",
+   "xgboost": "3.4.1",
+   "sklearn": null,
+   "scipy": "1.18.1",
+   "pyarrow": null,
+   "requests": null,
+   "psutil": "7.2.2"
+  },
+  "board": null,
+  "os_release": "Ubuntu 24.04.4 LTS",
+  "kernel": "6.6.159+",
+  "userland_bits": "64bit",
+  "root_fs": "overlay",
+  "state_before": {
+   "temp": null,
+   "throttled": null,
+   "arm_clock_Hz": null,
+   "governor": null
+  },
+  "state_after_timing": {
+   "temp": null,
+   "throttled": null,
+   "arm_clock_Hz": null,
+   "governor": null
+  },
+  "state_end": {
+   "temp": null,
+   "throttled": null,
+   "arm_clock_Hz": null,
+   "governor": null
+  }
+ },
+ "correctness": {
+  "max_diff_inplace_vs_dmatrix": 0.0,
+  "max_diff_sumcontribs_vs_predict": 5.960464477539062e-07,
+  "decision_mismatches_ours": 0,
+  "texts_identical_to_colab": 50,
+  "payloads_identical_to_colab": 50
+ },
+ "timing_wall_s": 816.0513029098511,
+ "memory_increments_MB": {
+  "libraries_MB": 53.699999999999996,
+  "model_MB": 127.00000000000001,
+  "bank_MB": 0.5999999999999943,
+  "first_explanation_MB": 2.0999999999999943,
+  "process_peak_MB": 193.5
+ },
+ "versions": {
+  "bench": "1.1",
+  "composer": "1.1",
+  "decoders": "1.3"
+ }
+}

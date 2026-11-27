@@ -1,0 +1,124 @@
+{
+ "title": "Compile, Don't Query: offline LLM-compiled, attribution-grounded explanations for edge NIDS \u2014 evaluation protocol v1",
+ "created_utc": "2026-11-14T21:42:51Z",
+ "status": "frozen before any evaluation-set output was generated; pilot (50 flows) used only for protocol development",
+ "hypotheses": {
+  "H1_primary": "Correctness of ours (analyst register) is non-inferior to the runtime LLM narrator with matched input (6b, default reasoning): one-sided 95% lower bound of (ours - 6b) > -0.1, on all 240 alerts (TP + FP) as sampled.",
+  "H1_hierarchical": "only if H1 holds: superiority of ours over 6b (lower bound > 0).",
+  "secondary": [
+   "H1 contrast within TP and within FP (descriptive, 95% CI)",
+   "H1 contrast with population weights (test alert mix)",
+   "ours vs each other method on correctness and on each component",
+   "operator register: correctness and fluency (judge only)",
+   "stability: identical-output rate and token Jaccard across 2 repetitions (stability subset)",
+   "latency p50/p95 per alert and cost per 1,000 alerts; ours from the cell-8b benchmark",
+   "FP alerts: share of explanations that express doubt; TP alerts: attack-type naming (screening checks, reported with manual precision)"
+  ]
+ },
+ "design": {
+  "population": "test split of NF-ToN-IoT-v3 (15% stratified sample, cleaned; cell 2), alerts of the frozen XGBoost (prob >= 0.5)",
+  "exclusions": "the 50 pilot flows",
+  "seed": 20261115,
+  "sample": {
+   "TP": 160,
+   "FP": 80,
+   "TP_allocation": {
+    "xss": 62,
+    "password": 32,
+    "ddos": 22,
+    "injection": 16,
+    "dos": 9,
+    "Backdoor": 6,
+    "scanning": 5,
+    "mitm": 4,
+    "ransomware": 4
+   },
+   "TP_rule": "proportional to pool TP counts by attack type with a floor of 4; largest-remainder rounding",
+   "FP_rule": "simple random sample; oversampled on purpose (false alarms are where explanations mislead)",
+   "weights": "inverse inclusion probability per stratum (column weight)"
+  },
+  "calibration_subset": "16 TP spread across attack types + 8 FP; rated by humans blind, all methods",
+  "stability_subset": "40 TP + 20 FP random; LLM methods run a second time",
+  "power": {
+   "method": "paired non-inferiority, McNemar-type approximation, true difference 0",
+   "margin": 0.1,
+   "alpha_one_sided": 0.05,
+   "power": 0.8,
+   "n_required_by_discordance": {
+    "discordance 0.10": 62,
+    "discordance 0.20": 124,
+    "discordance 0.30": 186,
+    "discordance 0.40": 248
+   },
+   "max_discordance_with_power": 0.388
+  }
+ },
+ "methods": {
+  "ours": "bank v3.3, decoders 1.3, composer 1.1; evaluated text = summary + analyst sentence per evidence item + details line \"Details: <short name> = <value> (contribution <+0.000>); ...\" (full device output); operator register evaluated separately",
+  "F5_raw / F5_decoded": "deterministic templates over the same evidence (cdq_templates.py)",
+  "6b": "runtime narrator, matched input (system_prompt_6b.txt), deepseek/deepseek-v4-pro-0813, default reasoning, temperature 0, pinned provider (H1 comparator)",
+  "6b_fast": "as 6b with reasoning disabled",
+  "6a_fast": "Explingo NARRATOR prompt (Explingo@dd41e34), reasoning disabled, temperature 0",
+  "8a / 8b": "eX-NIDS basic / augmented without CTI (eX-NIDS@760ef3d), temperature 0.4, seed 1234, reasoning disabled; context as cell 11a",
+  "not_evaluated": "6a with default reasoning (pilot: same screening quality as 6a_fast, slower); family 7 (out of scope)",
+  "repetitions": "one generation per alert for quality (rep 1); second generation on the stability subset"
+ },
+ "outcomes": {
+  "primary": "correct = decision_correct AND no value_errors AND no direction_errors AND no unsupported_reasons AND no unsupported_claims (computed from the judge components, not asked directly)",
+  "components": [
+   "decision_correct",
+   "value_errors",
+   "direction_errors",
+   "unsupported_reasons",
+   "unsupported_claims"
+  ],
+  "secondary_scores": [
+   "accuracy 0-4 (Explingo rubric)",
+   "completeness 0-4",
+   "fluency 1-4",
+   "words per explanation",
+   "Explingo conciseness formula (max optimal length 100 words per explanation)"
+  ],
+  "facts_for_raters": "decision, probability, all 47 decoded feature values, top-10 TreeSHAP contributions with training positions, reason set",
+  "text_normalisation": "markdown markers removed (**, __, #, `, bullet symbols); content unchanged; method identity hidden; order randomised"
+ },
+ "raters": {
+  "judge": "openai/gpt-5.5",
+  "judge_settings": "temperature 0, one call per explanation, rubric prereg/judge_rubric_v1.txt verbatim",
+  "judge_excluded_families": [
+   "anthropic",
+   "deepseek"
+  ],
+  "humans": "author (+ second rater if available), blind, calibration subset, same rubric",
+  "calibration_rule": "judge adopted for the full set if Cohen's kappa(judge, human) on 'correct' >= 0.6 on the calibration subset; otherwise human ratings on the calibration subset are primary (reported as underpowered) and judge results secondary"
+ },
+ "analysis": {
+  "H1_test": "paired bootstrap of the mean difference (ours - 6b) in correct, 10000 resamples stratified by outcome, seed 7; one-sided 95% lower bound (5th percentile); Tango score interval reported as a check",
+  "multiplicity": "one primary test; secondary results descriptive with 95% CIs",
+  "missing": "unparseable outputs count as not correct; failed API calls retried; if still failing, the alert is reported and excluded for that method",
+  "deviations": "any change after freezing is written to prereg/deviations.md with date and reason; both versions reported"
+ },
+ "frozen_artifacts_sha256": {
+  "models/xgb_pilot.json": "ff3317462a6c8e32f53f8dcd9965a6b8127fc9616ff3606e79e7549ea644cf5a",
+  "data/test.parquet": "5b649238f6aeda8a154cd896f4942e327926d8d6cc8733cb3eefab9467b8862d",
+  "data/pilot50.parquet": "deed67484323e019c8dcd22d55fb3a6474806d74821af05c92c9b2804686ceeb",
+  "bank/phrase_bank.parquet": "c2ce9eb0537bac1733280cd96c9f294e5066f0f1fe767e30d7b330b1672f7044",
+  "bank/phrase_bank_device.json": "a6dd237f31359bc202134645d0f5af272be5b8da11f160f331a92d78adf9cece",
+  "bank/bank_keys_full.parquet": "8f41209b648b3e75526c4a1d4a3937edaf5f053ecda22d9dc453ec333bbc739a",
+  "bank/ndpi_ids.json": "5baa576666048ee2eaa0ce073987abd22b3509baaf2d7c788361444101d7bfed",
+  "runtime/device_lookup.json": "f94fbbae79ef5563bf0e16aca43da36d32d3e4369ddcdb281e0da62c52b82f8c",
+  "runtime/device_intervals.json": "8f76d0f8cbfa749641d9ccda2c12346406369ad16129ed89b18186adda023dfe",
+  "src/cdq_composer.py": "e2b9bab6f4f14c0718b305fa6d8880e36f4f234c10bbdd51d5e87032ce060cfc",
+  "src/cdq_decoders.py": "291e578bdb2e450439e88a16709e82a07a63a75c63d0523a31a88b4defedc4b1",
+  "src/cdq_templates.py": "e12234cdf8d5939a580482efbccc93f9863e91bf7171524cbdded5193af55079",
+  "runtime/family6/system_prompt_6b.txt": "f5c798e2035582bb4ca5a9bd1cf7549b6a4b96a1c0844f8ff2bceede04a13614",
+  "runtime/family6/explingo_prompt_P00.txt": "68922eca1f034213d1a084be62afc7838b7cecb6603934b6a3ec44fd3a0b274e",
+  "prereg/eval_alerts.parquet": "68208578326547c26db9563c82c0f0ac40345800975ba452694ae0f4726bdf73",
+  "prereg/judge_rubric_v1.txt": "6b7c6914fe52a6f22a5a675c482065ccfa9ba26e0a74d597f2279df1f8b719d4"
+ },
+ "software": {
+  "xgboost": "3.4.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3"
+ }
+}

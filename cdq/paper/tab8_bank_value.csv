@@ -1,0 +1,9 @@
+Dataset,Method,Words,Grounded context (\%),Flesch,FK grade
+NF-ToN-IoT-v3,"Ours, analyst",151,100.0,60.7,7.8
+NF-ToN-IoT-v3,"Ours, operator",123,100.0,59.3,7.4
+NF-ToN-IoT-v3,"Templates, decoded",80,0.0,38.4,9.6
+NF-ToN-IoT-v3,Narrator 6b,121,95.8,46.3,11.7
+NF-CSE-CIC-IDS2018-v3,"Ours, analyst",151,100.0,57.6,8.2
+NF-CSE-CIC-IDS2018-v3,"Ours, operator",129,100.0,57.5,7.7
+NF-CSE-CIC-IDS2018-v3,"Templates, decoded",80,0.0,33.9,10.2
+NF-CSE-CIC-IDS2018-v3,Narrator 6b,116,95.8,45.6,11.7

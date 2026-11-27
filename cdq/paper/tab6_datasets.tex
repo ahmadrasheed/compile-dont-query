@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Datasets and binary XGBoost models (same preprocessing and hyperparameters).}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Dataset & Raw flows & 15\% sample & After cleaning & Train / test & Feat. & Trees & F1 & AUC & FP & FN \\
+\midrule
+NF-ToN-IoT-v3 & 27,520,260 & 4,128,040 & 1,107,621 & 886,096 / 221,525 & 47 & 572 & 0.958 & 0.991 & 4,743 & 4,536 \\
+NF-CSE-CIC-IDS2018-v3 & 20,115,529 & 3,017,330 & 1,611,631 & 1,289,304 / 322,327 & 47 & 353 & 0.980 & 0.996 & 88 & 1,217 \\
+\bottomrule
+\end{tabular}
+\end{table*}

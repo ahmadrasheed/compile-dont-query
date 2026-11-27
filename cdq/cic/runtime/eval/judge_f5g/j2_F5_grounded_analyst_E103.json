@@ -1,0 +1,1 @@
+{"dataset": "CIC", "judge": "google/gemini-3.8-flash", "method": "F5_grounded", "eval_id": "E103", "verdict": {"decision_correct": true, "value_errors": [], "direction_errors": [], "unsupported_reasons": [], "unsupported_claims": [], "accuracy": 4, "completeness": 4, "fluency": 4}, "judge_missing": false, "cost": 0.002343}

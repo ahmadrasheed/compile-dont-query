@@ -1,0 +1,40 @@
+{
+ "created_utc": "20261115T083619Z",
+ "prereg_sha256": "44d0b10a48394787c0e4274373002b61512e3d1d9a185d6bb1e70640db7167ba",
+ "facts": "decision, probability, 47 decoded values, top-10 TreeSHAP contributions with training positions, reason set",
+ "normalisation": "markdown markers removed (**, __, `, headings, bullets, rules); content unchanged",
+ "calibration": {
+  "alerts": 24,
+  "methods": [
+   "ours",
+   "F5_raw",
+   "F5_decoded",
+   "6b",
+   "6b_fast",
+   "6a_fast",
+   "8a",
+   "8b"
+  ],
+  "items": 192,
+  "order_seed": 20261118,
+  "outcomes": {
+   "TP": 16,
+   "FP": 8
+  }
+ },
+ "human_items": [
+  "decision_correct",
+  "value_error",
+  "direction_error",
+  "unsupported_reason",
+  "unsupported_claim",
+  "fluency (1-4)"
+ ],
+ "note": "human items are the yes/no form of the frozen rubric components; accuracy is derived (no value and no direction error)",
+ "files": {
+  "facts.json": "f6b7ebf60cc4432729d18a1a604304d5980cb73eede65e108b5f6eea77b9ba16",
+  "evaluated_texts.json": "6ecdbae6356697f87b69339ee9f4ae930822db3d99d0b0162c31a380c59a10a9",
+  "calibration_sheet.xlsx": "66c3f5db4a8bdf53de0843be921e5270a5caaa9100e73265b7b2beacfda72002",
+  "calibration_key.csv": "ec991b9756196b9005bf6bc9f4c3491a56b691a5c8928a0ecfb9b504ddacc2b8"
+ }
+}

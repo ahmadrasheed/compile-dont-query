@@ -1,0 +1,101 @@
+{
+ "created_utc": "20261114T205546Z",
+ "family": 8,
+ "step": "context",
+ "raw_source": "kaggle:seyhed/nf-ton-iot-v3 version 1",
+ "raw_file": "NF-ToN-IoT-v3.csv",
+ "raw_bytes": 5302886266,
+ "raw_sha256": "53ec8f468a43ede9b1536fabc0390af2fa33ab4312b23ce4d864f186a4651f78",
+ "raw_sha256_matches_cell1": true,
+ "raw_rows": 27520260,
+ "raw_columns": [
+  "FLOW_START_MILLISECONDS",
+  "FLOW_END_MILLISECONDS",
+  "IPV4_SRC_ADDR",
+  "L4_SRC_PORT",
+  "IPV4_DST_ADDR",
+  "L4_DST_PORT",
+  "PROTOCOL",
+  "L7_PROTO",
+  "IN_BYTES",
+  "IN_PKTS",
+  "OUT_BYTES",
+  "OUT_PKTS",
+  "TCP_FLAGS",
+  "CLIENT_TCP_FLAGS",
+  "SERVER_TCP_FLAGS",
+  "FLOW_DURATION_MILLISECONDS",
+  "DURATION_IN",
+  "DURATION_OUT",
+  "MIN_TTL",
+  "MAX_TTL",
+  "LONGEST_FLOW_PKT",
+  "SHORTEST_FLOW_PKT",
+  "MIN_IP_PKT_LEN",
+  "MAX_IP_PKT_LEN",
+  "SRC_TO_DST_SECOND_BYTES",
+  "DST_TO_SRC_SECOND_BYTES",
+  "RETRANSMITTED_IN_BYTES",
+  "RETRANSMITTED_IN_PKTS",
+  "RETRANSMITTED_OUT_BYTES",
+  "RETRANSMITTED_OUT_PKTS",
+  "SRC_TO_DST_AVG_THROUGHPUT",
+  "DST_TO_SRC_AVG_THROUGHPUT",
+  "NUM_PKTS_UP_TO_128_BYTES",
+  "NUM_PKTS_128_TO_256_BYTES",
+  "NUM_PKTS_256_TO_512_BYTES",
+  "NUM_PKTS_512_TO_1024_BYTES",
+  "NUM_PKTS_1024_TO_1514_BYTES",
+  "TCP_WIN_MAX_IN",
+  "TCP_WIN_MAX_OUT",
+  "ICMP_TYPE",
+  "ICMP_IPV4_TYPE",
+  "DNS_QUERY_ID",
+  "DNS_QUERY_TYPE",
+  "DNS_TTL_ANSWER",
+  "FTP_COMMAND_RET_CODE",
+  "SRC_TO_DST_IAT_MIN",
+  "SRC_TO_DST_IAT_MAX",
+  "SRC_TO_DST_IAT_AVG",
+  "SRC_TO_DST_IAT_STDDEV",
+  "DST_TO_SRC_IAT_MIN",
+  "DST_TO_SRC_IAT_MAX",
+  "DST_TO_SRC_IAT_AVG",
+  "DST_TO_SRC_IAT_STDDEV",
+  "Label",
+  "Attack"
+ ],
+ "alerts": {
+  "n": 40,
+  "by_outcome": {
+   "TP": 30,
+   "FP": 10
+  }
+ },
+ "row_id_verification": {
+  "label_match": 1.0,
+  "feature_match_mean": 1.0,
+  "features_differing": {}
+ },
+ "preceding_definition": "last 3 rows before the alert in raw file order whose source or destination IP equals the alert's source or destination IP (eX-NIDS shows 3 preceding flows sharing the IPs; NetFlow v2 has no timestamps, so row order)",
+ "values": "all fields read as text exactly as in the raw CSV; Label and Attack removed from every record",
+ "diagnostics_note": "labels of preceding flows kept only in context_diagnostics.csv to measure indirect label exposure through context; never in prompts",
+ "diagnostics_median_by_outcome": {
+  "n_preceding": {
+   "FP": 3.0,
+   "TP": 3.0
+  },
+  "preceding_attack_share": {
+   "FP": 0.3333333333333333,
+   "TP": 1.0
+  },
+  "preceding_same_label_share": {
+   "FP": 0.6666666666666666,
+   "TP": 1.0
+  }
+ },
+ "files": {
+  "alerts_context.json": "a2f0cbf6f03960dd0566a0633741205b06fed2e9116665c68473d5ed3512adc2",
+  "context_diagnostics.csv": "09a163db1dd30a0a897c2e1581e9e29fcc49b1301eec681e187121cb71da4876"
+ }
+}

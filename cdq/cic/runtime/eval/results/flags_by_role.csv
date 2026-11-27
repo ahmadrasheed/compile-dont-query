@@ -1,0 +1,5 @@
+judge,role,evidence_items,flags_per_100_items
+gpt-5-mini,support,360,0.0
+gpt-5-mini,oppose,120,30.8
+gemini-3.8-flash,support,360,0.0
+gemini-3.8-flash,oppose,120,0.0

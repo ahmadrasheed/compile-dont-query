@@ -1,0 +1,1 @@
+{"method": "6b", "eval_id": "E109", "verdict": {"decision_correct": true, "value_errors": [], "direction_errors": [], "unsupported_reasons": ["client packet gap (min) [SRC_TO_DST_IAT_MIN]"], "unsupported_claims": [], "accuracy": 4, "completeness": 4, "fluency": 4}, "judge_missing": false, "tries": 1, "cost": 0.0022693, "provider": "OpenAI"}

@@ -1,0 +1,5329 @@
+[
+ {
+  "feature": "L4_DST_PORT",
+  "definition": "Destination transport-layer port (the service being contacted)",
+  "unit": "port",
+  "kind": "code",
+  "keys": [
+   {
+    "key_id": "K0000",
+    "value": "3389 (RDP)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 28% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0001",
+    "value": "443 (HTTPS)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 22% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0002",
+    "value": "53 (DNS)",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 17% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0003",
+    "value": "53 (DNS)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 17% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0004",
+    "value": "80 (HTTP)",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 16% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0005",
+    "value": "80 (HTTP)",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 16% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0006",
+    "value": "445 (SMB)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 8% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0007",
+    "value": "22 (SSH)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0008",
+    "value": "23 (Telnet)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.6% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0009",
+    "value": "0 (no transport port, e.g. ICMP or other non-TCP/UDP traffic)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0010",
+    "value": "137 (NetBIOS name)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0011",
+    "value": "135 (MS-RPC)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.1% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0012",
+    "value": "547 (well-known range, no common service)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.1% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0013",
+    "value": "8080 (HTTP alternate)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in less than 0.1% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0014",
+    "value": "2323 (registered range, no common service)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in less than 0.1% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0015",
+    "value": "5355 (LLMNR)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in less than 0.1% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0016",
+    "value": "139 (NetBIOS session)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in less than 0.1% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0017",
+    "value": "a value other than the common ones (3389 (RDP); 443 (HTTPS); 53 (DNS); 80 (HTTP); 445 (SMB); 22 (SSH); 23 (Telnet); 0 (no transport port, e.g. ICMP or other non-TCP/UDP traffic); 137 (NetBIOS name); 135 (MS-RPC); 547 (well-known range, no common service); 8080 (HTTP alternate); 2323 (registered range, no common service); 5355 (LLMNR); 139 (NetBIOS session))",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 6% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0018",
+    "value": "a value other than the common ones (3389 (RDP); 443 (HTTPS); 53 (DNS); 80 (HTTP); 445 (SMB); 22 (SSH); 23 (Telnet); 0 (no transport port, e.g. ICMP or other non-TCP/UDP traffic); 137 (NetBIOS name); 135 (MS-RPC); 547 (well-known range, no common service); 8080 (HTTP alternate); 2323 (registered range, no common service); 5355 (LLMNR); 139 (NetBIOS session))",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 6% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "F000",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F001",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "PROTOCOL",
+  "definition": "IP protocol number of the flow",
+  "unit": "code",
+  "kind": "code",
+  "keys": [
+   {
+    "key_id": "K0019",
+    "value": "TCP (6)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 82% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0020",
+    "value": "UDP (17)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 18% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0021",
+    "value": "a value other than the common ones (TCP (6); UDP (17))",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0022",
+    "value": "a value other than the common ones (TCP (6); UDP (17))",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "F002",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F003",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "L7_PROTO",
+  "definition": "Application-layer protocol detected by deep packet inspection (nDPI)",
+  "unit": "code",
+  "kind": "code",
+  "keys": [
+   {
+    "key_id": "K0023",
+    "value": "RDP (nDPI 88)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 31% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0024",
+    "value": "TLS (nDPI 91)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 23% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0025",
+    "value": "TLS (nDPI 91)",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 23% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0026",
+    "value": "DNS (nDPI 5)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 17% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0027",
+    "value": "HTTP (nDPI 7)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 16% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0028",
+    "value": "NETBIOS (nDPI 10)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 6% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0029",
+    "value": "SMBV23 (nDPI 41)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0030",
+    "value": "SSH (nDPI 92)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0031",
+    "value": "UNKNOWN (nDPI 0)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0032",
+    "value": "TELNET (nDPI 77)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.6% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0033",
+    "value": "a value other than the common ones (RDP (nDPI 88); TLS (nDPI 91); DNS (nDPI 5); HTTP (nDPI 7); NETBIOS (nDPI 10); SMBV23 (nDPI 41); SSH (nDPI 92); UNKNOWN (nDPI 0); TELNET (nDPI 77))",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 1.0% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0034",
+    "value": "a value other than the common ones (RDP (nDPI 88); TLS (nDPI 91); DNS (nDPI 5); HTTP (nDPI 7); NETBIOS (nDPI 10); SMBV23 (nDPI 41); SSH (nDPI 92); UNKNOWN (nDPI 0); TELNET (nDPI 77))",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 1.0% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "F004",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F005",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "IN_BYTES",
+  "definition": "Total bytes sent from the source (client) to the destination (server)",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0035",
+    "value": "< 44 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-5 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0036",
+    "value": "44 to < 48 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 5-5 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0037",
+    "value": "44 to < 48 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 5-5 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0038",
+    "value": "48 to < 330 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 5-32 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0039",
+    "value": "48 to < 330 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 5-32 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0040",
+    "value": "330 to < 380 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 32-35 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0041",
+    "value": "330 to < 380 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 32-35 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0042",
+    "value": "380 to < 1,500 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 35-68 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0043",
+    "value": "380 to < 1,500 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 35-68 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0044",
+    "value": "1,500 to < 2,800 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 68-95 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0045",
+    "value": "1,500 to < 2,800 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 68-95 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0046",
+    "value": ">= 2,800 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 95-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0047",
+    "value": ">= 2,800 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 95-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F006",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F007",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "IN_PKTS",
+  "definition": "Number of packets sent from source to destination",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0048",
+    "value": "< 3 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-24 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0049",
+    "value": "< 3 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-24 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0050",
+    "value": "3 to < 4 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 24-27 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0051",
+    "value": "3 to < 4 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 24-27 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0052",
+    "value": "4 to < 5 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 27-30 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0053",
+    "value": "5 to < 6 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 30-41 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0054",
+    "value": "5 to < 6 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 30-41 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0055",
+    "value": "6 to < 8 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 41-47 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0056",
+    "value": "6 to < 8 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 41-47 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0057",
+    "value": "8 to < 9 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 47-59 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0058",
+    "value": "8 to < 9 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 47-59 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0059",
+    "value": ">= 9 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 59-100 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0060",
+    "value": ">= 9 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 59-100 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "F008",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F009",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "OUT_BYTES",
+  "definition": "Total bytes sent from the destination (server) back to the source (client)",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0061",
+    "value": "< 44 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-7 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0062",
+    "value": "< 44 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-7 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0063",
+    "value": "44 to < 350 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 7-33 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0064",
+    "value": "44 to < 350 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 7-33 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0065",
+    "value": "350 to < 830 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 33-42 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0066",
+    "value": "350 to < 830 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 33-42 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0067",
+    "value": "830 to < 2,200 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 42-76 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0068",
+    "value": "830 to < 2,200 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 42-76 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0069",
+    "value": "2,200 to < 4,100 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 76-84 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0070",
+    "value": "2,200 to < 4,100 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 76-84 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0071",
+    "value": "4,100 to < 5,100 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 84-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0072",
+    "value": "4,100 to < 5,100 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 84-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0073",
+    "value": ">= 5,100 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 89-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0074",
+    "value": ">= 5,100 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 89-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F010",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F011",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "OUT_PKTS",
+  "definition": "Number of packets sent from destination to source",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0075",
+    "value": "< 3 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-26 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0076",
+    "value": "< 3 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-26 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0077",
+    "value": "3 to < 5 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 26-37 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0078",
+    "value": "5 to < 6 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 37-45 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0079",
+    "value": "5 to < 6 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 37-45 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0080",
+    "value": "6 to < 8 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 45-62 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0081",
+    "value": "8 to < 9 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 62-69 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0082",
+    "value": "8 to < 9 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 62-69 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0083",
+    "value": "9 to < 11 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 69-79 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0084",
+    "value": "9 to < 11 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 69-79 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0085",
+    "value": ">= 11 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 79-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0086",
+    "value": ">= 11 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 79-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F012",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F013",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "TCP_FLAGS",
+  "definition": "All TCP flags seen in the flow in either direction (cumulative OR)",
+  "unit": "TCP flags",
+  "kind": "bitmask",
+  "keys": [
+   {
+    "key_id": "K0087",
+    "value": "no TCP flags",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 18% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0088",
+    "value": "FIN+SYN+PSH+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 17% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0089",
+    "value": "SYN+RST+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 13% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0090",
+    "value": "SYN+RST+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 13% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0091",
+    "value": "SYN+RST+PSH+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 13% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0092",
+    "value": "FIN+SYN+RST+PSH+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 7% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0093",
+    "value": "FIN+SYN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 7% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0094",
+    "value": "SYN+PSH+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 4% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0095",
+    "value": "RST+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0096",
+    "value": "FIN+SYN+RST+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0097",
+    "value": "FIN+SYN+RST+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0098",
+    "value": "FIN+SYN+RST+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0099",
+    "value": "PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0100",
+    "value": "SYN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0101",
+    "value": "SYN+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0102",
+    "value": "SYN",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0103",
+    "value": "FIN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0104",
+    "value": "FIN+RST+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.6% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0105",
+    "value": "a value other than the common ones (no TCP flags; FIN+SYN+PSH+ACK+ECE+CWR; SYN+RST+PSH+ACK; SYN+RST+PSH+ACK+ECE+CWR; FIN+SYN+RST+PSH+ACK+ECE+CWR; FIN+SYN+PSH+ACK; SYN+PSH+ACK+ECE+CWR; RST+ACK; FIN+SYN+RST+PSH+ACK; FIN+SYN+RST+ACK; PSH+ACK; SYN+PSH+ACK; SYN; FIN+PSH+ACK; FIN+RST+PSH+ACK)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0106",
+    "value": "a value other than the common ones (no TCP flags; FIN+SYN+PSH+ACK+ECE+CWR; SYN+RST+PSH+ACK; SYN+RST+PSH+ACK+ECE+CWR; FIN+SYN+RST+PSH+ACK+ECE+CWR; FIN+SYN+PSH+ACK; SYN+PSH+ACK+ECE+CWR; RST+ACK; FIN+SYN+RST+PSH+ACK; FIN+SYN+RST+ACK; PSH+ACK; SYN+PSH+ACK; SYN; FIN+PSH+ACK; FIN+RST+PSH+ACK)",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "F014",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F015",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "CLIENT_TCP_FLAGS",
+  "definition": "All TCP flags sent by the client (source)",
+  "unit": "TCP flags",
+  "kind": "bitmask",
+  "keys": [
+   {
+    "key_id": "K0107",
+    "value": "no TCP flags",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 18% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0108",
+    "value": "FIN+SYN+PSH+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 18% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0109",
+    "value": "SYN+RST+PSH+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 15% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0110",
+    "value": "SYN+RST+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 9% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0111",
+    "value": "SYN+RST+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 9% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0112",
+    "value": "FIN+SYN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 8% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0113",
+    "value": "SYN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 7% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0114",
+    "value": "SYN+PSH+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 5% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0115",
+    "value": "FIN+SYN+RST+PSH+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 4% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0116",
+    "value": "RST+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0117",
+    "value": "FIN+SYN+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0118",
+    "value": "PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0119",
+    "value": "SYN",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0120",
+    "value": "SYN",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0121",
+    "value": "FIN+SYN+RST+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0122",
+    "value": "FIN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0123",
+    "value": "FIN+SYN+ACK+ECE+CWR",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.6% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0124",
+    "value": "FIN+SYN+ACK+ECE+CWR",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.6% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0125",
+    "value": "a value other than the common ones (no TCP flags; FIN+SYN+PSH+ACK+ECE+CWR; SYN+RST+PSH+ACK+ECE+CWR; SYN+RST+PSH+ACK; FIN+SYN+PSH+ACK; SYN+PSH+ACK; SYN+PSH+ACK+ECE+CWR; FIN+SYN+RST+PSH+ACK+ECE+CWR; RST+ACK; FIN+SYN+ACK; PSH+ACK; SYN; FIN+SYN+RST+PSH+ACK; FIN+PSH+ACK; FIN+SYN+ACK+ECE+CWR)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0126",
+    "value": "a value other than the common ones (no TCP flags; FIN+SYN+PSH+ACK+ECE+CWR; SYN+RST+PSH+ACK+ECE+CWR; SYN+RST+PSH+ACK; FIN+SYN+PSH+ACK; SYN+PSH+ACK; SYN+PSH+ACK+ECE+CWR; FIN+SYN+RST+PSH+ACK+ECE+CWR; RST+ACK; FIN+SYN+ACK; PSH+ACK; SYN; FIN+SYN+RST+PSH+ACK; FIN+PSH+ACK; FIN+SYN+ACK+ECE+CWR)",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "F016",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F017",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "SERVER_TCP_FLAGS",
+  "definition": "All TCP flags sent by the server (destination)",
+  "unit": "TCP flags",
+  "kind": "bitmask",
+  "keys": [
+   {
+    "key_id": "K0127",
+    "value": "no TCP flags",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 24% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0128",
+    "value": "no TCP flags",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 24% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0129",
+    "value": "FIN+SYN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 23% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0130",
+    "value": "FIN+SYN+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 23% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0131",
+    "value": "SYN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 23% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0132",
+    "value": "SYN+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 23% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0133",
+    "value": "SYN+PSH+ACK+ECE",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 12% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0134",
+    "value": "SYN+PSH+ACK+ECE",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 12% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0135",
+    "value": "SYN+RST+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 6% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0136",
+    "value": "SYN+RST+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 6% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0137",
+    "value": "SYN+RST+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0138",
+    "value": "SYN+RST+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0139",
+    "value": "PSH+ACK",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0140",
+    "value": "PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 2% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0141",
+    "value": "FIN+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0142",
+    "value": "FIN+SYN+PSH+ACK+ECE",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0143",
+    "value": "FIN+SYN+PSH+ACK+ECE",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0144",
+    "value": "FIN+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.8% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0145",
+    "value": "FIN+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.8% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0146",
+    "value": "FIN+SYN+RST+PSH+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.8% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0147",
+    "value": "FIN+SYN+RST+PSH+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.8% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0148",
+    "value": "FIN+SYN+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.7% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0149",
+    "value": "SYN+ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0150",
+    "value": "RST+ACK",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0151",
+    "value": "RST+ACK",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0152",
+    "value": "ACK",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0153",
+    "value": "a value other than the common ones (no TCP flags; FIN+SYN+PSH+ACK; SYN+PSH+ACK; SYN+PSH+ACK+ECE; SYN+RST+PSH+ACK; SYN+RST+ACK; PSH+ACK; FIN+ACK; FIN+SYN+PSH+ACK+ECE; FIN+PSH+ACK; FIN+SYN+RST+PSH+ACK; FIN+SYN+ACK; SYN+ACK; RST+ACK; ACK)",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0154",
+    "value": "a value other than the common ones (no TCP flags; FIN+SYN+PSH+ACK; SYN+PSH+ACK; SYN+PSH+ACK+ECE; SYN+RST+PSH+ACK; SYN+RST+ACK; PSH+ACK; FIN+ACK; FIN+SYN+PSH+ACK+ECE; FIN+PSH+ACK; FIN+SYN+RST+PSH+ACK; FIN+SYN+ACK; SYN+ACK; RST+ACK; ACK)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "F018",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F019",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "FLOW_DURATION_MILLISECONDS",
+  "definition": "Total duration of the flow",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0155",
+    "value": "< 37 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-18 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0156",
+    "value": "< 37 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-18 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0157",
+    "value": "37 to < 530 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 18-38 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0158",
+    "value": "37 to < 530 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 18-38 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0159",
+    "value": "530 to < 970 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 38-41 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0160",
+    "value": "530 to < 970 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 38-41 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0161",
+    "value": "970 to < 1,000 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 41-42 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0162",
+    "value": "970 to < 1,000 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 41-42 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0163",
+    "value": "1,000 to < 1,400 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 42-44 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0164",
+    "value": "1,000 to < 1,400 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 42-44 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0165",
+    "value": "1,400 to < 36,000 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 44-80 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0166",
+    "value": "1,400 to < 36,000 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 44-80 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0167",
+    "value": ">= 36,000 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 80-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0168",
+    "value": ">= 36,000 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 80-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F020",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F021",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "DURATION_IN",
+  "definition": "Duration of the client-to-server direction of the flow",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0169",
+    "value": "< 18 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-16 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0170",
+    "value": "< 18 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-16 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0171",
+    "value": "18 to < 20 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 16-17 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0172",
+    "value": "18 to < 20 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 16-17 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0173",
+    "value": "20 to < 24 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 17-18 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0174",
+    "value": "20 to < 24 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 17-18 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0175",
+    "value": "24 to < 2,700 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 18-57 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0176",
+    "value": "24 to < 2,700 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 18-57 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0177",
+    "value": "2,700 to < 9,200 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 57-74 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0178",
+    "value": "2,700 to < 9,200 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 57-74 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0179",
+    "value": "9,200 to < 20,000 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 74-78 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0180",
+    "value": "9,200 to < 20,000 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 74-78 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0181",
+    "value": ">= 20,000 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 78-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0182",
+    "value": ">= 20,000 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 78-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F022",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F023",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "DURATION_OUT",
+  "definition": "Duration of the server-to-client direction of the flow",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0183",
+    "value": "< 1 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-26 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0184",
+    "value": "< 1 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-26 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0185",
+    "value": "1 to < 100 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 26-31 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0186",
+    "value": "100 to < 1,600 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 31-51 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0187",
+    "value": "100 to < 1,600 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 31-51 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0188",
+    "value": "1,600 to < 2,900 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 51-62 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0189",
+    "value": "1,600 to < 2,900 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 51-62 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0190",
+    "value": "2,900 to < 40,000 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 62-81 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0191",
+    "value": "2,900 to < 40,000 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 62-81 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0192",
+    "value": "40,000 to < 53,000 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 81-82 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0193",
+    "value": "40,000 to < 53,000 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 81-82 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0194",
+    "value": ">= 53,000 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 82-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0195",
+    "value": ">= 53,000 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 82-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F024",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F025",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "MIN_TTL",
+  "definition": "Smallest IP time-to-live (TTL) value seen in the flow",
+  "unit": "TTL",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0196",
+    "value": "< 51 TTL",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-13 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0197",
+    "value": "51 to < 64 TTL",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 13-16 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0198",
+    "value": "51 to < 64 TTL",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 13-16 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0199",
+    "value": "64 to < 105 TTL",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 16-43 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0200",
+    "value": "105 to < 112 TTL",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 43-50 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0201",
+    "value": "105 to < 112 TTL",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 43-50 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0202",
+    "value": "112 to < 114 TTL",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 50-51 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0203",
+    "value": "114 to < 128 TTL",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 51-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0204",
+    "value": ">= 128 TTL",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 58-100 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0205",
+    "value": ">= 128 TTL",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 58-100 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "F026",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F027",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "MAX_TTL",
+  "definition": "Largest IP time-to-live (TTL) value seen in the flow",
+  "unit": "TTL",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0206",
+    "value": "< 48 TTL",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-12 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0207",
+    "value": "< 48 TTL",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-12 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0208",
+    "value": "48 to < 64 TTL",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 12-16 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0209",
+    "value": "64 to < 100 TTL",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 16-24 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0210",
+    "value": "64 to < 100 TTL",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 16-24 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0211",
+    "value": "100 to < 105 TTL",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 24-43 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0212",
+    "value": "105 to < 106 TTL",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 43-45 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0213",
+    "value": "105 to < 106 TTL",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 43-45 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0214",
+    "value": "106 to < 128 TTL",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 45-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0215",
+    "value": "106 to < 128 TTL",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 45-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0216",
+    "value": ">= 128 TTL",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 58-100 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "F028",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F029",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "LONGEST_FLOW_PKT",
+  "definition": "Length of the longest packet in the flow",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0217",
+    "value": "< 45 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-6 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0218",
+    "value": "45 to < 170 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 6-30 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0219",
+    "value": "45 to < 170 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 6-30 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0220",
+    "value": "170 to < 200 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 30-34 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0221",
+    "value": "170 to < 200 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 30-34 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0222",
+    "value": "200 to < 710 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 34-42 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0223",
+    "value": "200 to < 710 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 34-42 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0224",
+    "value": "710 to < 980 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 42-48 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0225",
+    "value": "980 to < 1,000 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 48-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0226",
+    "value": ">= 1,000 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 58-100 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0227",
+    "value": ">= 1,000 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 58-100 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "F030",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F031",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "SHORTEST_FLOW_PKT",
+  "definition": "Length of the shortest packet in the flow",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0228",
+    "value": "< 47 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-78 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0229",
+    "value": "< 47 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-78 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0230",
+    "value": "47 to < 53 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 78-81 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0231",
+    "value": "53 to < 57 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 81-82 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0232",
+    "value": "57 to < 59 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 82-83 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0233",
+    "value": "59 to < 61 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 83-85 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0234",
+    "value": "61 to < 69 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 85-92 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0235",
+    "value": "61 to < 69 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 85-92 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0236",
+    "value": ">= 69 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 92-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0237",
+    "value": ">= 69 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 92-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F032",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F033",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "MIN_IP_PKT_LEN",
+  "definition": "Smallest IP packet length in the flow",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0238",
+    "value": "< 40 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-6 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0239",
+    "value": "40 to < 41 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 6-79 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0240",
+    "value": "40 to < 41 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 6-79 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0241",
+    "value": "41 to < 44 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 79-79 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0242",
+    "value": "44 to < 57 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 79-83 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0243",
+    "value": "44 to < 57 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 79-83 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0244",
+    "value": "57 to < 77 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 83-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0245",
+    "value": "57 to < 77 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 83-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0246",
+    "value": "77 to < 110 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 97-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0247",
+    "value": "77 to < 110 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 97-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0248",
+    "value": ">= 110 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 100-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F034",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F035",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "MAX_IP_PKT_LEN",
+  "definition": "Largest IP packet length in the flow",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0249",
+    "value": "< 41 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-5 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0250",
+    "value": "41 to < 45 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 5-6 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0251",
+    "value": "45 to < 360 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 6-39 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0252",
+    "value": "45 to < 360 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 6-39 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0253",
+    "value": "360 to < 980 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 39-48 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0254",
+    "value": "360 to < 980 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 39-48 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0255",
+    "value": "980 to < 1,000 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 48-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0256",
+    "value": "1,000 to < 1,300 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 58-82 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0257",
+    "value": "1,000 to < 1,300 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 58-82 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0258",
+    "value": ">= 1,300 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 82-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F036",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F037",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "SRC_TO_DST_SECOND_BYTES",
+  "definition": "Bytes per second sent from source to destination",
+  "unit": "bytes/s",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0259",
+    "value": "< 1 bytes/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-65 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0260",
+    "value": "< 1 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-65 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0261",
+    "value": "1 to < 2 bytes/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 65-79 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0262",
+    "value": "1 to < 2 bytes/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 65-79 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0263",
+    "value": "2 to < 8 bytes/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 79-88 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0264",
+    "value": "2 to < 8 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 79-88 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0265",
+    "value": "8 to < 46 bytes/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 88-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0266",
+    "value": "8 to < 46 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 88-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0267",
+    "value": "46 to < 180 bytes/s",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 97-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0268",
+    "value": "46 to < 180 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 97-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0269",
+    "value": "180 to < 200 bytes/s",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0270",
+    "value": ">= 200 bytes/s",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 100-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F038",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F039",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D000",
+    "value": "not meaningful for this flow: zero duration, so the rate is undefined",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D001",
+    "value": "not meaningful for this flow: zero duration, so the rate is undefined",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "DST_TO_SRC_SECOND_BYTES",
+  "definition": "Bytes per second sent from destination to source",
+  "unit": "bytes/s",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0271",
+    "value": "< 1 bytes/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-75 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0272",
+    "value": "< 1 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-75 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0273",
+    "value": "1 to < 5 bytes/s",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 75-90 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0274",
+    "value": "1 to < 5 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 75-90 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0275",
+    "value": "5 to < 8 bytes/s",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 90-92 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0276",
+    "value": "5 to < 8 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 90-92 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0277",
+    "value": "8 to < 24 bytes/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 92-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0278",
+    "value": "8 to < 24 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 92-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0279",
+    "value": "24 to < 26 bytes/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 98-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0280",
+    "value": "24 to < 26 bytes/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 98-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0281",
+    "value": "26 to < 28 bytes/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 98-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0282",
+    "value": ">= 28 bytes/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 98-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0283",
+    "value": ">= 28 bytes/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 98-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F040",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F041",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D002",
+    "value": "not meaningful for this flow: zero duration, so the rate is undefined",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D003",
+    "value": "not meaningful for this flow: zero duration, so the rate is undefined",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "RETRANSMITTED_IN_BYTES",
+  "definition": "TCP bytes retransmitted from source to destination",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0284",
+    "value": "< 40 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-87 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0285",
+    "value": "< 40 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-87 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0286",
+    "value": "40 to < 44 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 87-87 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0287",
+    "value": "40 to < 44 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 87-87 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0288",
+    "value": "44 to < 49 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 87-87 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0289",
+    "value": "49 to < 450 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 87-93 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0290",
+    "value": "49 to < 450 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 87-93 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0291",
+    "value": "450 to < 720 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 93-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0292",
+    "value": "450 to < 720 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 93-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0293",
+    "value": "720 to < 870 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 99-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0294",
+    "value": ">= 870 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F042",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F043",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "RETRANSMITTED_IN_PKTS",
+  "definition": "TCP packets retransmitted from source to destination",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0295",
+    "value": "< 2 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-90 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0296",
+    "value": "< 2 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-90 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0297",
+    "value": "2 to < 3 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 90-91 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0298",
+    "value": "3 to < 4 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 91-91 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0299",
+    "value": "4 to < 5 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 91-92 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0300",
+    "value": "4 to < 5 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 91-92 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0301",
+    "value": "5 to < 9 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 92-94 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0302",
+    "value": "5 to < 9 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 92-94 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0303",
+    "value": "9 to < 10 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 94-94 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0304",
+    "value": "9 to < 10 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 94-94 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0305",
+    "value": ">= 10 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 94-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0306",
+    "value": ">= 10 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 94-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F044",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F045",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "RETRANSMITTED_OUT_BYTES",
+  "definition": "TCP bytes retransmitted from destination to source",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0307",
+    "value": "< 52 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-94 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0308",
+    "value": "< 52 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-94 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0309",
+    "value": "52 to < 92 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 94-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0310",
+    "value": "52 to < 92 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 94-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0311",
+    "value": "92 to < 140 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0312",
+    "value": "92 to < 140 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0313",
+    "value": "140 to < 330 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0314",
+    "value": "140 to < 330 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0315",
+    "value": "330 to < 670 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 97-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0316",
+    "value": "330 to < 670 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 97-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0317",
+    "value": "670 to < 1,200 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0318",
+    "value": "670 to < 1,200 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0319",
+    "value": ">= 1,200 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0320",
+    "value": ">= 1,200 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F046",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F047",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "RETRANSMITTED_OUT_PKTS",
+  "definition": "TCP packets retransmitted from destination to source",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0321",
+    "value": "< 1 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-94 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0322",
+    "value": "< 1 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-94 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0323",
+    "value": "1 to < 2 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 94-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0324",
+    "value": "1 to < 2 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 94-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0325",
+    "value": "2 to < 3 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0326",
+    "value": "2 to < 3 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0327",
+    "value": "3 to < 4 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 99-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0328",
+    "value": "4 to < 5 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0329",
+    "value": ">= 5 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 100-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F048",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F049",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "SRC_TO_DST_AVG_THROUGHPUT",
+  "definition": "Average throughput from source to destination",
+  "unit": "bits/s",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0330",
+    "value": "< 100 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-9 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0331",
+    "value": "< 100 bits/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-9 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0332",
+    "value": "100 to < 1,100 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 9-27 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0333",
+    "value": "100 to < 1,100 bits/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 9-27 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0334",
+    "value": "1,100 to < 3,100 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 27-36 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0335",
+    "value": "1,100 to < 3,100 bits/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 27-36 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0336",
+    "value": "3,100 to < 8,200 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 36-66 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0337",
+    "value": "3,100 to < 8,200 bits/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 36-66 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0338",
+    "value": "8,200 to < 320,000 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 66-94 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0339",
+    "value": "8,200 to < 320,000 bits/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 66-94 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0340",
+    "value": "320,000 to < 780,000 bits/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 94-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0341",
+    "value": ">= 780,000 bits/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F050",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F051",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D004",
+    "value": "not meaningful for this flow: zero duration, so the rate is undefined",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D005",
+    "value": "not meaningful for this flow: zero duration, so the rate is undefined",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+  "definition": "Average throughput from destination to source",
+  "unit": "bits/s",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0342",
+    "value": "< 550 bits/s",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-23 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0343",
+    "value": "< 550 bits/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-23 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0344",
+    "value": "550 to < 2,200 bits/s",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 23-35 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0345",
+    "value": "550 to < 2,200 bits/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 23-35 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0346",
+    "value": "2,200 to < 10,000 bits/s",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 35-71 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0347",
+    "value": "2,200 to < 10,000 bits/s",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 35-71 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0348",
+    "value": "10,000 to < 11,000 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 71-71 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0349",
+    "value": "10,000 to < 11,000 bits/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 71-71 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0350",
+    "value": "11,000 to < 13,000 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 71-73 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0351",
+    "value": "11,000 to < 13,000 bits/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 71-73 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0352",
+    "value": "13,000 to < 16,000 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 73-75 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0353",
+    "value": "13,000 to < 16,000 bits/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 73-75 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0354",
+    "value": ">= 16,000 bits/s",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 75-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0355",
+    "value": ">= 16,000 bits/s",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 75-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F052",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F053",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D006",
+    "value": "not meaningful for this flow: zero duration, so the rate is undefined",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D007",
+    "value": "not meaningful for this flow: zero duration, so the rate is undefined",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "NUM_PKTS_UP_TO_128_BYTES",
+  "definition": "Number of packets with IP size up to 128 bytes",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0356",
+    "value": "< 2 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-9 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0357",
+    "value": "< 2 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-9 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0358",
+    "value": "2 to < 4 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 9-20 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0359",
+    "value": "2 to < 4 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 9-20 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0360",
+    "value": "4 to < 5 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 20-24 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0361",
+    "value": "4 to < 5 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 20-24 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0362",
+    "value": "5 to < 9 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 24-43 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0363",
+    "value": "5 to < 9 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 24-43 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0364",
+    "value": "9 to < 14 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 43-72 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0365",
+    "value": "9 to < 14 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 43-72 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0366",
+    "value": "14 to < 16 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 72-78 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0367",
+    "value": "14 to < 16 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 72-78 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0368",
+    "value": ">= 16 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 78-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0369",
+    "value": ">= 16 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 78-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F054",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F055",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "NUM_PKTS_128_TO_256_BYTES",
+  "definition": "Number of packets with IP size between 128 and 256 bytes",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0370",
+    "value": "< 1 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-34 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0371",
+    "value": "< 1 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-34 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0372",
+    "value": "1 to < 2 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 34-47 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0373",
+    "value": "1 to < 2 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 34-47 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0374",
+    "value": "2 to < 3 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 47-75 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0375",
+    "value": "2 to < 3 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 47-75 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0376",
+    "value": "3 to < 4 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 75-88 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0377",
+    "value": "3 to < 4 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 75-88 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0378",
+    "value": "4 to < 5 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 88-91 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0379",
+    "value": "4 to < 5 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 88-91 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0380",
+    "value": "5 to < 7 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 91-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0381",
+    "value": "5 to < 7 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 91-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0382",
+    "value": ">= 7 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 97-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0383",
+    "value": ">= 7 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 97-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F056",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F057",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "NUM_PKTS_256_TO_512_BYTES",
+  "definition": "Number of packets with IP size between 256 and 512 bytes",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0384",
+    "value": "< 1 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-45 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0385",
+    "value": "< 1 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-45 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0386",
+    "value": "1 to < 2 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 45-84 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0387",
+    "value": "1 to < 2 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 45-84 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0388",
+    "value": "2 to < 3 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 84-92 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0389",
+    "value": "2 to < 3 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 84-92 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0390",
+    "value": "3 to < 4 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 92-95 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0391",
+    "value": "3 to < 4 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 92-95 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0392",
+    "value": "4 to < 6 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 95-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0393",
+    "value": "4 to < 6 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 95-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0394",
+    "value": "6 to < 14 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0395",
+    "value": "6 to < 14 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0396",
+    "value": ">= 14 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0397",
+    "value": ">= 14 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F058",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F059",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "NUM_PKTS_512_TO_1024_BYTES",
+  "definition": "Number of packets with IP size between 512 and 1024 bytes",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0398",
+    "value": "< 1 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-48 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0399",
+    "value": "1 to < 2 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 48-90 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0400",
+    "value": "1 to < 2 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 48-90 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0401",
+    "value": "2 to < 3 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 90-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0402",
+    "value": "2 to < 3 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 90-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0403",
+    "value": "3 to < 4 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0404",
+    "value": "3 to < 4 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-97 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0405",
+    "value": "4 to < 6 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 97-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0406",
+    "value": "6 to < 13 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0407",
+    "value": ">= 13 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F060",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F061",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "NUM_PKTS_1024_TO_1514_BYTES",
+  "definition": "Number of packets with IP size between 1024 and 1514 bytes",
+  "unit": "packets",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0408",
+    "value": "< 2 packets",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-82 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0409",
+    "value": "< 2 packets",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-82 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0410",
+    "value": "2 to < 3 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 82-90 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0411",
+    "value": "3 to < 4 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 90-93 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0412",
+    "value": "4 to < 5 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 93-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0413",
+    "value": "5 to < 13 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 96-98 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0414",
+    "value": "13 to < 32 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0415",
+    "value": "13 to < 32 packets",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 98-99 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0416",
+    "value": ">= 32 packets",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 99-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F062",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F063",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "TCP_WIN_MAX_IN",
+  "definition": "Largest TCP window advertised in the source-to-destination direction",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0417",
+    "value": "< 1,027 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-27 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0418",
+    "value": "< 1,027 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-27 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0419",
+    "value": "1,027 to < 2,050 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 27-27 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0420",
+    "value": "2,050 to < 26,880 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 27-86 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0421",
+    "value": "2,050 to < 26,880 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 27-86 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0422",
+    "value": "26,880 to < 26,900 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 86-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0423",
+    "value": "26,900 to < 64,240 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 89-90 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0424",
+    "value": "64,240 to < 65,540 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 90-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0425",
+    "value": ">= 65,540 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0426",
+    "value": ">= 65,540 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 96-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F064",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F065",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "TCP_WIN_MAX_OUT",
+  "definition": "Largest TCP window advertised in the destination-to-source direction",
+  "unit": "bytes",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0427",
+    "value": "< 12 bytes",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-24 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0428",
+    "value": "< 12 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-24 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0429",
+    "value": "12 to < 8,200 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 24-38 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0430",
+    "value": "12 to < 8,200 bytes",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 24-38 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0431",
+    "value": "8,200 to < 14,600 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 38-38 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0432",
+    "value": "14,600 to < 18,000 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 38-41 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0433",
+    "value": "18,000 to < 26,800 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 41-41 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0434",
+    "value": "26,800 to < 27,000 bytes",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 41-52 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0435",
+    "value": ">= 27,000 bytes",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 52-100 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "F066",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F067",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "ICMP_TYPE",
+  "definition": "ICMP type and code encoded as type*256+code (0 is also used for non-ICMP flows)",
+  "unit": "code",
+  "kind": "code",
+  "keys": [
+   {
+    "key_id": "K0436",
+    "value": "echo reply (type 0, code 0) (0 is also used for non-ICMP flows)",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 86% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0437",
+    "value": "echo reply (type 0, code 0) (0 is also used for non-ICMP flows)",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 86% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0438",
+    "value": "value 49,920 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 5% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0439",
+    "value": "value 49,920 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 5% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0440",
+    "value": "value 62,976 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0441",
+    "value": "value 62,976 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0442",
+    "value": "value 52,480 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.8% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0443",
+    "value": "value 10,496 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.5% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0444",
+    "value": "value 10,496 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.5% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0445",
+    "value": "value 41,984 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0446",
+    "value": "value 39,424 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0447",
+    "value": "value 20,992 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0448",
+    "value": "value 44,544 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0449",
+    "value": "value 44,544 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0450",
+    "value": "value 32,000 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0451",
+    "value": "value 21,248 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0452",
+    "value": "value 62,720 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0453",
+    "value": "value 31,488 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0454",
+    "value": "value 12,288 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0455",
+    "value": "value 12,288 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0456",
+    "value": "value 48,384 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0457",
+    "value": "value 48,384 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0458",
+    "value": "a value other than the common ones (echo reply (type 0, code 0) (0 is also used for non-ICMP flows); ICMP type 195 (type 195, code 0); ICMP type 246 (type 246, code 0); ICMP type 205 (type 205, code 0); ICMP type 41 (type 41, code 0); ICMP type 164 (type 164, code 0); ICMP type 154 (type 154, code 0); ICMP type 82 (type 82, code 0); ICMP type 174 (type 174, code 0); ICMP type 125 (type 125, code 0); ICMP type 83 (type 83, code 0); ICMP type 245 (type 245, code 0); ICMP type 123 (type 123, code 0); ICMP type 48 (type 48, code 0); ICMP type 189 (type 189, code 0))",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0459",
+    "value": "a value other than the common ones (echo reply (type 0, code 0) (0 is also used for non-ICMP flows); ICMP type 195 (type 195, code 0); ICMP type 246 (type 246, code 0); ICMP type 205 (type 205, code 0); ICMP type 41 (type 41, code 0); ICMP type 164 (type 164, code 0); ICMP type 154 (type 154, code 0); ICMP type 82 (type 82, code 0); ICMP type 174 (type 174, code 0); ICMP type 125 (type 125, code 0); ICMP type 83 (type 83, code 0); ICMP type 245 (type 245, code 0); ICMP type 123 (type 123, code 0); ICMP type 48 (type 48, code 0); ICMP type 189 (type 189, code 0))",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "F068",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F069",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "ICMP_IPV4_TYPE",
+  "definition": "ICMP type (0 is also used for non-ICMP flows)",
+  "unit": "code",
+  "kind": "code",
+  "keys": [
+   {
+    "key_id": "K0460",
+    "value": "echo reply (type 0) (0 is also used for non-ICMP flows)",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 86% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0461",
+    "value": "echo reply (type 0) (0 is also used for non-ICMP flows)",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 86% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0462",
+    "value": "value 195 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 5% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0463",
+    "value": "value 195 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 5% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0464",
+    "value": "value 246 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0465",
+    "value": "value 246 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 1% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0466",
+    "value": "value 205 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.8% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0467",
+    "value": "value 205 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.8% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0468",
+    "value": "value 41 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.5% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0469",
+    "value": "value 164 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0470",
+    "value": "value 154 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0471",
+    "value": "value 154 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.4% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0472",
+    "value": "value 82 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0473",
+    "value": "value 174 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0474",
+    "value": "value 174 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0475",
+    "value": "value 125 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0476",
+    "value": "value 83 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.3% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0477",
+    "value": "value 245 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0478",
+    "value": "value 245 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0479",
+    "value": "value 123 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0480",
+    "value": "value 48 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0481",
+    "value": "value 189 in the ICMP field of a non-ICMP (TCP/UDP) flow: a NetFlow field artifact, not a real ICMP message",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 0.2% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "K0482",
+    "value": "a value other than the common ones (echo reply (type 0) (0 is also used for non-ICMP flows); ICMP type 195 (type 195); ICMP type 246 (type 246); ICMP type 205 (type 205); ICMP type 41 (type 41); ICMP type 164 (type 164); ICMP type 154 (type 154); ICMP type 82 (type 82); ICMP type 174 (type 174); ICMP type 125 (type 125); ICMP type 83 (type 83); ICMP type 245 (type 245); ICMP type 123 (type 123); ICMP type 48 (type 48); ICMP type 189 (type 189))",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0483",
+    "value": "a value other than the common ones (echo reply (type 0) (0 is also used for non-ICMP flows); ICMP type 195 (type 195); ICMP type 246 (type 246); ICMP type 205 (type 205); ICMP type 41 (type 41); ICMP type 164 (type 164); ICMP type 154 (type 154); ICMP type 82 (type 82); ICMP type 174 (type 174); ICMP type 125 (type 125); ICMP type 83 (type 83); ICMP type 245 (type 245); ICMP type 123 (type 123); ICMP type 48 (type 48); ICMP type 189 (type 189))",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 3% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "F070",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F071",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "DNS_QUERY_TYPE",
+  "definition": "DNS query type requested (0 = no DNS query)",
+  "unit": "code",
+  "kind": "code",
+  "keys": [
+   {
+    "key_id": "K0484",
+    "value": "no DNS query",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 83% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0485",
+    "value": "no DNS query",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 83% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0486",
+    "value": "A query (1)",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "seen in 12% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0487",
+    "value": "A query (1)",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "seen in 12% of training flows (common for this feature)"
+   },
+   {
+    "key_id": "K0488",
+    "value": "AAAA query (28)",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in 5% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0489",
+    "value": "AAAA query (28)",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "seen in 5% of training flows (occasional for this feature)"
+   },
+   {
+    "key_id": "K0490",
+    "value": "a value other than the common ones (no DNS query; A query (1); AAAA query (28))",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "seen in less than 0.1% of training flows (rare for this feature)"
+   },
+   {
+    "key_id": "F072",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F073",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "DNS_TTL_ANSWER",
+  "definition": "TTL of the first DNS answer record",
+  "unit": "seconds",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0491",
+    "value": "< 21 seconds",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-85 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0492",
+    "value": "< 21 seconds",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-85 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0493",
+    "value": "21 to < 30 seconds",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 85-86 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0494",
+    "value": "21 to < 30 seconds",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 85-86 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0495",
+    "value": "30 to < 38 seconds",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 86-87 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0496",
+    "value": "30 to < 38 seconds",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 86-87 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0497",
+    "value": "38 to < 51 seconds",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 87-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0498",
+    "value": "38 to < 51 seconds",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 87-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0499",
+    "value": "51 to < 59 seconds",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 89-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0500",
+    "value": "51 to < 59 seconds",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 89-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0501",
+    "value": "59 to < 60 seconds",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 89-90 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0502",
+    "value": "59 to < 60 seconds",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 89-90 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0503",
+    "value": ">= 60 seconds",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 90-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0504",
+    "value": ">= 60 seconds",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 90-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F074",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F075",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   }
+  ]
+ },
+ {
+  "feature": "SRC_TO_DST_IAT_MIN",
+  "definition": "Minimum inter-arrival time between consecutive packets from source to destination",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0505",
+    "value": "< 110 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-92 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0506",
+    "value": "< 110 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-92 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0507",
+    "value": "110 to < 220 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 92-94 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0508",
+    "value": "110 to < 220 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 92-94 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0509",
+    "value": "220 to < 240 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 94-95 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0510",
+    "value": "240 to < 340 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 95-95 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0511",
+    "value": "340 to < 500 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 95-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0512",
+    "value": "500 to < 710 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 96-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0513",
+    "value": ">= 710 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 96-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F076",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F077",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D008",
+    "value": "not meaningful for this flow: at most one packet from source to destination, so inter-arrival statistics are 0",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D009",
+    "value": "not meaningful for this flow: at most one packet from source to destination, so inter-arrival statistics are 0",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "SRC_TO_DST_IAT_MAX",
+  "definition": "Maximum inter-arrival time between consecutive packets from source to destination",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0514",
+    "value": "< 186 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-35 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0515",
+    "value": "< 186 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-35 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0516",
+    "value": "186 to < 4,617 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 35-71 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0517",
+    "value": "186 to < 4,617 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 35-71 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0518",
+    "value": "4,617 to < 6,522 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 71-76 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0519",
+    "value": "4,617 to < 6,522 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 71-76 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0520",
+    "value": "6,522 to < 10,030 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 76-80 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0521",
+    "value": "6,522 to < 10,030 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 76-80 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0522",
+    "value": "10,030 to < 10,031 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 80-81 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0523",
+    "value": "10,030 to < 10,031 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 80-81 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0524",
+    "value": "10,031 to < 10,252 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 81-87 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0525",
+    "value": "10,031 to < 10,252 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 81-87 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0526",
+    "value": ">= 10,252 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 87-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0527",
+    "value": ">= 10,252 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 87-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F078",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F079",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D010",
+    "value": "not meaningful for this flow: at most one packet from source to destination, so inter-arrival statistics are 0",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D011",
+    "value": "not meaningful for this flow: at most one packet from source to destination, so inter-arrival statistics are 0",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "SRC_TO_DST_IAT_AVG",
+  "definition": "Average inter-arrival time between consecutive packets from source to destination",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0528",
+    "value": "< 28 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-23 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0529",
+    "value": "< 28 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-23 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0530",
+    "value": "28 to < 37 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 23-26 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0531",
+    "value": "28 to < 37 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 23-26 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0532",
+    "value": "37 to < 200 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 26-41 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0533",
+    "value": "37 to < 200 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 26-41 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0534",
+    "value": "200 to < 240 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 41-46 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0535",
+    "value": "200 to < 240 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 41-46 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0536",
+    "value": "240 to < 920 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 46-73 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0537",
+    "value": "240 to < 920 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 46-73 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0538",
+    "value": "920 to < 2,300 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 73-78 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0539",
+    "value": "920 to < 2,300 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 73-78 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0540",
+    "value": ">= 2,300 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 78-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0541",
+    "value": ">= 2,300 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 78-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F080",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F081",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D012",
+    "value": "not meaningful for this flow: at most one packet from source to destination, so inter-arrival statistics are 0",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D013",
+    "value": "not meaningful for this flow: at most one packet from source to destination, so inter-arrival statistics are 0",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "SRC_TO_DST_IAT_STDDEV",
+  "definition": "Standard deviation of inter-arrival time between consecutive packets from source to destination",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0542",
+    "value": "< 349 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-51 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0543",
+    "value": "< 349 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-51 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0544",
+    "value": "349 to < 351 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 51-51 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0545",
+    "value": "351 to < 353 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 51-52 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0546",
+    "value": "353 to < 375 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 52-61 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0547",
+    "value": "353 to < 375 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 52-61 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0548",
+    "value": "375 to < 378 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 61-61 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0549",
+    "value": "375 to < 378 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 61-61 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0550",
+    "value": "378 to < 465 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 61-66 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0551",
+    "value": "378 to < 465 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 61-66 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0552",
+    "value": ">= 465 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 66-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F082",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F083",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D014",
+    "value": "not meaningful for this flow: at most one packet from source to destination, so inter-arrival statistics are 0",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D015",
+    "value": "not meaningful for this flow: at most one packet from source to destination, so inter-arrival statistics are 0",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "DST_TO_SRC_IAT_MIN",
+  "definition": "Minimum inter-arrival time between consecutive packets from destination to source",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0553",
+    "value": "< 62 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-69 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0554",
+    "value": "< 62 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-69 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0555",
+    "value": "62 to < 66 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 69-70 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0556",
+    "value": "62 to < 66 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 69-70 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0557",
+    "value": "66 to < 78 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 70-71 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0558",
+    "value": "66 to < 78 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 70-71 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0559",
+    "value": "78 to < 95 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 71-74 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0560",
+    "value": "78 to < 95 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 71-74 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0561",
+    "value": "95 to < 580 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 74-95 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0562",
+    "value": "95 to < 580 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 74-95 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0563",
+    "value": "580 to < 1,200 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 95-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0564",
+    "value": "580 to < 1,200 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 95-96 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0565",
+    "value": ">= 1,200 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0566",
+    "value": ">= 1,200 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 96-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F084",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F085",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D016",
+    "value": "not meaningful for this flow: at most one packet from destination to source, so inter-arrival statistics are 0",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D017",
+    "value": "not meaningful for this flow: at most one packet from destination to source, so inter-arrival statistics are 0",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "DST_TO_SRC_IAT_MAX",
+  "definition": "Maximum inter-arrival time between consecutive packets from destination to source",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0567",
+    "value": "< 27 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-25 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0568",
+    "value": "< 27 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-25 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0569",
+    "value": "27 to < 955 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 25-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0570",
+    "value": "27 to < 955 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 25-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0571",
+    "value": "955 to < 957 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 58-59 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0572",
+    "value": "955 to < 957 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 58-59 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0573",
+    "value": "957 to < 968 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 59-59 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0574",
+    "value": "957 to < 968 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 59-59 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0575",
+    "value": "968 to < 10,000 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 59-82 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0576",
+    "value": "968 to < 10,000 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 59-82 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0577",
+    "value": "10,000 to < 11,400 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 82-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0578",
+    "value": "10,000 to < 11,400 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 82-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0579",
+    "value": ">= 11,400 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 89-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0580",
+    "value": ">= 11,400 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 89-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F086",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F087",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D018",
+    "value": "not meaningful for this flow: at most one packet from destination to source, so inter-arrival statistics are 0",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D019",
+    "value": "not meaningful for this flow: at most one packet from destination to source, so inter-arrival statistics are 0",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "DST_TO_SRC_IAT_AVG",
+  "definition": "Average inter-arrival time between consecutive packets from destination to source",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0581",
+    "value": "< 32 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-31 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0582",
+    "value": "< 32 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 0-31 of training flows (low for this feature)"
+   },
+   {
+    "key_id": "K0583",
+    "value": "32 to < 220 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 31-43 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0584",
+    "value": "32 to < 220 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 31-43 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0585",
+    "value": "220 to < 270 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 43-48 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0586",
+    "value": "220 to < 270 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 43-48 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0587",
+    "value": "270 to < 290 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 48-50 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0588",
+    "value": "270 to < 290 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 48-50 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0589",
+    "value": "290 to < 4,400 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 50-85 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0590",
+    "value": "290 to < 4,400 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 50-85 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0591",
+    "value": "4,400 to < 6,500 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 85-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0592",
+    "value": "4,400 to < 6,500 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 85-89 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0593",
+    "value": ">= 6,500 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 89-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0594",
+    "value": ">= 6,500 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 89-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F088",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F089",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D020",
+    "value": "not meaningful for this flow: at most one packet from destination to source, so inter-arrival statistics are 0",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D021",
+    "value": "not meaningful for this flow: at most one packet from destination to source, so inter-arrival statistics are 0",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ },
+ {
+  "feature": "DST_TO_SRC_IAT_STDDEV",
+  "definition": "Standard deviation of inter-arrival time between consecutive packets from destination to source",
+  "unit": "ms",
+  "kind": "numeric",
+  "keys": [
+   {
+    "key_id": "K0595",
+    "value": "< 290 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-53 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0596",
+    "value": "< 290 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 0-53 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0597",
+    "value": "290 to < 310 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 53-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0598",
+    "value": "290 to < 310 ms",
+    "direction": "attack",
+    "pattern": "typical",
+    "training_position": "values in percentiles 53-58 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0599",
+    "value": "310 to < 480 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 58-68 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0600",
+    "value": "310 to < 480 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 58-68 of training flows (middle for this feature)"
+   },
+   {
+    "key_id": "K0601",
+    "value": "480 to < 2,100 ms",
+    "direction": "benign",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 68-79 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0602",
+    "value": "480 to < 2,100 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 68-79 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0603",
+    "value": "2,100 to < 3,800 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 79-84 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0604",
+    "value": "2,100 to < 3,800 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 79-84 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0605",
+    "value": "3,800 to < 4,800 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 84-88 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0606",
+    "value": "3,800 to < 4,800 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 84-88 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0607",
+    "value": ">= 4,800 ms",
+    "direction": "benign",
+    "pattern": "typical",
+    "training_position": "values in percentiles 88-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "K0608",
+    "value": ">= 4,800 ms",
+    "direction": "attack",
+    "pattern": "context-dependent",
+    "training_position": "values in percentiles 88-100 of training flows (high for this feature)"
+   },
+   {
+    "key_id": "F090",
+    "value": "(any value; generic fallback)",
+    "direction": "attack",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "F091",
+    "value": "(any value; generic fallback)",
+    "direction": "benign",
+    "pattern": "fallback"
+   },
+   {
+    "key_id": "D022",
+    "value": "not meaningful for this flow: at most one packet from destination to source, so inter-arrival statistics are 0",
+    "direction": "attack",
+    "pattern": "degenerate"
+   },
+   {
+    "key_id": "D023",
+    "value": "not meaningful for this flow: at most one packet from destination to source, so inter-arrival statistics are 0",
+    "direction": "benign",
+    "pattern": "degenerate"
+   }
+  ]
+ }
+]

@@ -1,0 +1,25 @@
+method,type,eval_id,flag
+ours,unsupported_reasons,E008,application protocol
+ours,unsupported_reasons,E018,longest packet
+ours,unsupported_claims,E002,"Client packet gap (max) presented with a contribution (-0.176) and training-pattern claims: FACTS do not list this feature in the top-10 contributions or give its training position/pattern, so the statements 'mid-range value among training flows', 'in most training flows, such a value pushed the same way', and the contribution -0.176 are unsupported."
+ours,unsupported_claims,E008,application-layer protocol being 'common among training flows' (training position for this feature is not provided in FACTS)
+ours,value_errors,E062,server packet gap (max) — explanation reads/uses DST_TO_SRC_IAT_MAX but FACTS' contributing feature is DST_TO_SRC_IAT_MIN (the top-10 list and contribution refer to the min value)
+ours,value_errors,E088,server packet gap (std) contribution = -0.055 (no such contribution/value is present in FACTS)
+ours,direction_errors,E027,server packet gap (std) [DST_TO_SRC_IAT_STDDEV]
+ours,direction_errors,E062,server packet gap (max) — explanation says it pushed toward benign (contribution -0.129) but FACTS show the related feature (DST_TO_SRC_IAT_MIN) pushed toward attack (+0.468)
+6b,unsupported_reasons,E000,bytes from client (IN_BYTES)
+6b,unsupported_reasons,E002,SRC_TO_DST_IAT_MAX (maximum source-to-destination inter-arrival time)
+6b,unsupported_claims,E002,The maximum source-to-destination inter-arrival time opposed the decision as benign (no contribution or training-pattern info for this feature is provided in FACTS).
+6b,unsupported_claims,E002,"Claim that the inter-arrival time value is a ""mid-range"" value and that ""in most training flows this pushed the same way"" (training-position/pattern for this feature not provided)."
+6b,value_errors,E007,claim that FIN+SYN+ACK was seen in either direction (server TCP flags are FIN+ACK in FACTS)
+6b,value_errors,E062,"server packet gap (described as maximum destination->source inter-arrival time; FACT is DST_TO_SRC_IAT_MIN = 6 ms, the minimum)"
+6b,direction_errors,E002,SRC_TO_DST_IAT_MAX (maximum source-to-destination inter-arrival time)
+6b,direction_errors,E008,application-layer protocol (L7_PROTO)
+F5_decoded,unsupported_reasons,E009,TCP flags
+F5_decoded,unsupported_reasons,E064,bytes from client [IN_BYTES]
+F5_decoded,unsupported_claims,E009,Strongest opposing feature: TCP flags
+F5_decoded,unsupported_claims,E009,TCP flags contribution -0.193 toward benign (contribution value not in FACTS)
+F5_decoded,value_errors,E085,TCP_FLAGS contribution value (-0.277) not present in FACTS
+F5_decoded,value_errors,E219,largest IP packet / longest packet contribution reported as -0.082 toward benign (incorrect; FACTS show contribution +0.100 toward attack)
+F5_decoded,direction_errors,E085,TCP_FLAGS (claimed to push toward benign)
+F5_decoded,direction_errors,E103,server packet gap (max) (DST_TO_SRC_IAT_MAX)

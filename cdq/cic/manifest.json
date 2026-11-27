@@ -1,0 +1,870 @@
+{
+ "project": "Compile, Don't Query \u2014 pilot",
+ "created_utc": "20261116T121810Z",
+ "environment": {
+  "timestamp_utc": "2026-11-16T12:18:10.609247+00:00",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cores": 12,
+  "colab": true,
+  "physical_cores": 6,
+  "ram_GB": 56.9,
+  "cpu_freq_MHz": 2200.0,
+  "cgroup_cpu_limit": "max 100000",
+  "gpu": "NVIDIA L4",
+  "packages": {
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "xgboost": "3.4.1",
+   "sklearn": "1.6.1",
+   "scipy": "1.16.3",
+   "pyarrow": "23.0.1",
+   "requests": "2.32.4",
+   "psutil": "5.9.5"
+  }
+ },
+ "stages": {
+  "cell1_raw_inventory": null,
+  "cell2_cleaning": {
+   "source": "kaggle:seyhed/nf-cicids2018-v3",
+   "raw_file": "NF-CICIDS2018-v3.csv",
+   "seed": 42,
+   "sample_frac": 0.15,
+   "sample_stratified_by": "Attack",
+   "test_size": 0.2,
+   "target": "Label",
+   "dropped_columns": [
+    "IPV4_SRC_ADDR",
+    "IPV4_DST_ADDR",
+    "L4_SRC_PORT",
+    "FLOW_START_MILLISECONDS",
+    "FLOW_END_MILLISECONDS",
+    "DNS_QUERY_ID"
+   ],
+   "ttl_kept": true,
+   "features": [
+    "L4_DST_PORT",
+    "PROTOCOL",
+    "L7_PROTO",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "FLOW_DURATION_MILLISECONDS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MIN_TTL",
+    "MAX_TTL",
+    "LONGEST_FLOW_PKT",
+    "SHORTEST_FLOW_PKT",
+    "MIN_IP_PKT_LEN",
+    "MAX_IP_PKT_LEN",
+    "SRC_TO_DST_SECOND_BYTES",
+    "DST_TO_SRC_SECOND_BYTES",
+    "RETRANSMITTED_IN_BYTES",
+    "RETRANSMITTED_IN_PKTS",
+    "RETRANSMITTED_OUT_BYTES",
+    "RETRANSMITTED_OUT_PKTS",
+    "SRC_TO_DST_AVG_THROUGHPUT",
+    "DST_TO_SRC_AVG_THROUGHPUT",
+    "NUM_PKTS_UP_TO_128_BYTES",
+    "NUM_PKTS_128_TO_256_BYTES",
+    "NUM_PKTS_256_TO_512_BYTES",
+    "NUM_PKTS_512_TO_1024_BYTES",
+    "NUM_PKTS_1024_TO_1514_BYTES",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT",
+    "ICMP_TYPE",
+    "ICMP_IPV4_TYPE",
+    "DNS_QUERY_TYPE",
+    "DNS_TTL_ANSWER",
+    "FTP_COMMAND_RET_CODE",
+    "SRC_TO_DST_IAT_MIN",
+    "SRC_TO_DST_IAT_MAX",
+    "SRC_TO_DST_IAT_AVG",
+    "SRC_TO_DST_IAT_STDDEV",
+    "DST_TO_SRC_IAT_MIN",
+    "DST_TO_SRC_IAT_MAX",
+    "DST_TO_SRC_IAT_AVG",
+    "DST_TO_SRC_IAT_STDDEV"
+   ],
+   "steps": {
+    "raw": 20115529,
+    "sampled_15pct": 3017330,
+    "after_inf_nan": 3017330,
+    "after_conflicts": 2412299,
+    "after_dedup": 1611631,
+    "train": 1289304,
+    "test": 322327
+   },
+   "train_test_overlap": 0,
+   "raw_attack_counts": {
+    "Benign": 17514626,
+    "Bot": 207703,
+    "Brute_Force_-Web": 1618,
+    "Brute_Force_-XSS": 480,
+    "DDOS_attack-HOIC": 1032311,
+    "DDOS_attack-LOIC-UDP": 3450,
+    "DDoS_attacks-LOIC-HTTP": 288589,
+    "DoS_attacks-GoldenEye": 61300,
+    "DoS_attacks-Hulk": 100076,
+    "DoS_attacks-SlowHTTPTest": 105550,
+    "DoS_attacks-Slowloris": 36040,
+    "FTP-BruteForce": 386720,
+    "Infilteration": 188152,
+    "SQL_Injection": 440,
+    "SSH-Bruteforce": 188474
+   }
+  },
+  "cell3_model": {
+   "params": {
+    "n_estimators": 1000,
+    "learning_rate": 0.1,
+    "max_depth": 6,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist",
+    "objective": "binary:logistic",
+    "eval_metric": "logloss",
+    "early_stopping_rounds": 30,
+    "random_state": 42,
+    "n_jobs": -1
+   },
+   "best_iteration": 352,
+   "n_trees": 353,
+   "train_seconds": 40.2,
+   "threshold": 0.5,
+   "features": [
+    "L4_DST_PORT",
+    "PROTOCOL",
+    "L7_PROTO",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "FLOW_DURATION_MILLISECONDS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MIN_TTL",
+    "MAX_TTL",
+    "LONGEST_FLOW_PKT",
+    "SHORTEST_FLOW_PKT",
+    "MIN_IP_PKT_LEN",
+    "MAX_IP_PKT_LEN",
+    "SRC_TO_DST_SECOND_BYTES",
+    "DST_TO_SRC_SECOND_BYTES",
+    "RETRANSMITTED_IN_BYTES",
+    "RETRANSMITTED_IN_PKTS",
+    "RETRANSMITTED_OUT_BYTES",
+    "RETRANSMITTED_OUT_PKTS",
+    "SRC_TO_DST_AVG_THROUGHPUT",
+    "DST_TO_SRC_AVG_THROUGHPUT",
+    "NUM_PKTS_UP_TO_128_BYTES",
+    "NUM_PKTS_128_TO_256_BYTES",
+    "NUM_PKTS_256_TO_512_BYTES",
+    "NUM_PKTS_512_TO_1024_BYTES",
+    "NUM_PKTS_1024_TO_1514_BYTES",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT",
+    "ICMP_TYPE",
+    "ICMP_IPV4_TYPE",
+    "DNS_QUERY_TYPE",
+    "DNS_TTL_ANSWER",
+    "FTP_COMMAND_RET_CODE",
+    "SRC_TO_DST_IAT_MIN",
+    "SRC_TO_DST_IAT_MAX",
+    "SRC_TO_DST_IAT_AVG",
+    "SRC_TO_DST_IAT_STDDEV",
+    "DST_TO_SRC_IAT_MIN",
+    "DST_TO_SRC_IAT_MAX",
+    "DST_TO_SRC_IAT_AVG",
+    "DST_TO_SRC_IAT_STDDEV"
+   ],
+   "test_metrics": {
+    "accuracy": 0.9959513165201798,
+    "precision": 0.9972941393518234,
+    "recall": 0.9638346557308847,
+    "f1": 0.9802789657413145,
+    "roc_auc": 0.9955131466685594
+   },
+   "confusion": {
+    "TP": 32434,
+    "TN": 288588,
+    "FP": 88,
+    "FN": 1217
+   },
+   "pilot_counts": {
+    "TP": 30,
+    "FP": 10,
+    "FN": 10
+   },
+   "model_size_KB": 1723.8
+  },
+  "cell4_intervals": {
+   "params": {
+    "K_MAX": 6,
+    "MIN_MASS": 0.001,
+    "MIN_SUPPORT": 30,
+    "CODE_COVER": 0.99,
+    "CODE_MAX": 15,
+    "contrib_sample": 100000
+   },
+   "note": "'bounds' are exact model thresholds (device-only, never sent to the LLM); 'bounds_display' are rounded",
+   "unused_features": [
+    "FTP_COMMAND_RET_CODE"
+   ],
+   "ttl_share": 0.1353,
+   "coverage_test20k": {
+    "slots": 80000,
+    "hit": 79988,
+    "rate": 0.99985
+   }
+  },
+  "cell5_payload": {
+   "payload_for_bank": "3",
+   "decoders_version": "1.2",
+   "decoders_changelog": {
+    "1.0": "initial decoders (TCP flags, protocol, ports, nDPI, ICMP, DNS, FTP, units, wrap-around, degenerate flows)",
+    "1.1": "singular units: '1 byte', '1 packet'",
+    "1.2": "singular rate unit: '1 byte/s'"
+   },
+   "ndpi_source": "https://raw.githubusercontent.com/ntop/nDPI/dev/src/include/ndpi_protocol_ids.h",
+   "ndpi_origin": "reused saved file",
+   "ndpi_ids": 499,
+   "pattern_threshold": 0.7,
+   "icmp_artifact_threshold": 0.5,
+   "position_rule": {
+    "numeric": "percentile range of the interval in the full train split; low if upper <= 0.4, high if lower >= 0.6, else middle",
+    "code": "share of train flows with the value; common >= 0.1, rare < 0.01, else occasional"
+   },
+   "position_classes": {
+    "high": 223,
+    "middle": 142,
+    "low": 86,
+    "occasional": 62,
+    "rare": 59,
+    "common": 37
+   },
+   "icmp_check": {
+    "ICMP_TYPE": [
+     {
+      "value": "0",
+      "n": 1114587,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "49,920",
+      "n": 66651,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "62,976",
+      "n": 13563,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "52,480",
+      "n": 10860,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "10,496",
+      "n": 6441,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "41,984",
+      "n": 5500,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "39,424",
+      "n": 4871,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "20,992",
+      "n": 4482,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "44,544",
+      "n": 4198,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "32,000",
+      "n": 4082,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "21,248",
+      "n": 3933,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "62,720",
+      "n": 2972,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "31,488",
+      "n": 2528,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "12,288",
+      "n": 2472,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "48,384",
+      "n": 2189,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     }
+    ],
+    "ICMP_IPV4_TYPE": [
+     {
+      "value": "0",
+      "n": 1114587,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "195",
+      "n": 66651,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "246",
+      "n": 13563,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "205",
+      "n": 10860,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "41",
+      "n": 6441,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "164",
+      "n": 5500,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "154",
+      "n": 4871,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "82",
+      "n": 4482,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "174",
+      "n": 4198,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "125",
+      "n": 4082,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "83",
+      "n": 3933,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "245",
+      "n": 2972,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "123",
+      "n": 2528,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "48",
+      "n": 2473,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     },
+     {
+      "value": "189",
+      "n": 2189,
+      "icmp_share": 0.0,
+      "top_protocol": 6
+     }
+    ]
+   },
+   "icmp_artifacts": {
+    "ICMP_TYPE": [
+     10496.0,
+     12288.0,
+     20992.0,
+     21248.0,
+     31488.0,
+     32000.0,
+     39424.0,
+     41984.0,
+     44544.0,
+     48384.0,
+     49920.0,
+     52480.0,
+     62720.0,
+     62976.0
+    ],
+    "ICMP_IPV4_TYPE": [
+     41.0,
+     48.0,
+     82.0,
+     83.0,
+     123.0,
+     125.0,
+     154.0,
+     164.0,
+     174.0,
+     189.0,
+     195.0,
+     205.0,
+     245.0,
+     246.0
+    ]
+   },
+   "key_counts": {
+    "context-dependent": 309,
+    "typical": 300,
+    "fallback": 92,
+    "degenerate": 24
+   },
+   "leak_check": {
+    "threshold_matches": 0,
+    "forbidden_fields": [],
+    "bounds_3plus_sigdigits": "31/221"
+   },
+   "degenerate": {
+    "pilot50": {
+     "slot_rate": 0.0,
+     "flows_with_any": 0.0,
+     "collapsed_flows": 0.02
+    },
+    "test20k": {
+     "slot_rate": 0.0034125,
+     "flows_with_any": 0.01365,
+     "collapsed_flows": 0.0521
+    }
+   },
+   "files": {
+    "cdq_decoders.py": "6bc1ef434ce74532929fd5ba6540b64a41d81086584f7dc9d761583e82a12de5",
+    "ndpi_ids.json": "5baa576666048ee2eaa0ce073987abd22b3509baaf2d7c788361444101d7bfed",
+    "llm_payload.json": "7d23367b38e96bcd54e6cb9c413a768fe86d5286ea2af0a816fc7536bf35e002",
+    "bank_keys_full.parquet": "d0b07e5058f8b5fd8633de8e5b7e0352a59409e3011026732826457fd7527344"
+   }
+  },
+  "cell6_bank_and_audit": {
+   "bank_version": "3.2",
+   "model": "deepseek/deepseek-v4-pro-0813",
+   "temperature": 0.0,
+   "max_rounds": 3,
+   "max_tokens": 32000,
+   "system_prompt_sha256": "1cbe2762efd05157c330287716fde9eb3fa8fa8ee45201e7d2659e09191eb64b",
+   "decoders_version": "1.2",
+   "composer_version": "1.1",
+   "payload_sha256": "7d23367b38e96bcd54e6cb9c413a768fe86d5286ea2af0a816fc7536bf35e002",
+   "v3_changes": [
+    "rule 7: no causes or domain reasons (the classifier does not know why); causal / evaluative words rejected",
+    "rule 8: size and frequency words only relative to the training data and consistent with the grounded position (percentile range for numeric intervals, share of flows for codes; see cell5 position_rule)",
+    "rule 9: typical keys may state the grounded fact \"in most training flows, such a value pushed the same way\"",
+    "deterministic grounding check: size / frequency words vs position class; none allowed for fallback keys"
+   ],
+   "v3.1_changes": [
+    "check only (prompt unchanged): broader IAT wording accepted for the feature mention",
+    "length limits 36 / 28 words (analyst / operator) to fit the required hedge + grounded position; prompt still asks 30 / 22",
+    "max_tokens 32000; truncated cached replies are not reused",
+    "error categorisation fixed (quoted text removed)"
+   ],
+   "inherited_v2x": [
+    "{value} carries its unit; no repeated unit noun; do not start with {value}",
+    "rendering checks with real in-interval values (repeated unit, lowercase start, punctuation, singular/plural)",
+    "feature mention checked after value insertion (kB / MB accepted); NUM_PKTS_* must state the size range"
+   ],
+   "keys": 725,
+   "pass_round1": 0.5158620689655172,
+   "pass_after_retries": 0.9972413793103448,
+   "template_fallback": 2,
+   "template_fallback_keys": [
+    "F034",
+    "F035"
+   ],
+   "round1_failures_by_check": {
+    "the unit word repeats after inserting the value ({value} already contains its un": 129,
+    "must refer to the client/source side": 77,
+    "must say what the feature measures (e.g. 'flag')": 74,
+    "must include 'in combination with other features'": 50,
+    "size/frequency word contradicts the training position (middle for this feature)": 50,
+    "size/frequency word contradicts the training position (low for this feature)": 29,
+    "must say what the feature measures (e.g. 'inter-arrival')": 24,
+    "fallback phrase must not use size words ()": 20,
+    "size/frequency word contradicts the training position (high for this feature)": 20,
+    "size/frequency word contradicts the training position (occasional for this featu": 17,
+    "must refer to the server/destination side": 16,
+    "must say the value is not meaningful for this flow": 14,
+    "must state the packet-size range of this counter (e.g. 'up to 128 bytes')": 12,
+    "gives a cause or evaluation; state only what the value did": 12,
+    "must contain {value} exactly once": 8,
+    "must say what the feature measures (e.g. 'packet')": 6,
+    "numbers not allowed": 4,
+    "longer than 28 words": 4,
+    "size/frequency word contradicts the training position (rare for this feature)": 2,
+    "must say what the feature measures (e.g. 'duration')": 2,
+    "must say what the feature measures (e.g. 'throughput')": 2,
+    "longer than 36 words": 2
+   },
+   "round1_invented_content": {
+    "by_check": {
+     "gives a cause or evaluation": 12,
+     "size/frequency word contradicts": 118,
+     "fallback phrase must not use": 20,
+     "names an attack type": 0
+    },
+    "keys_affected": 92,
+    "share_of_keys": 0.12689655172413794
+   },
+   "llm_calls": 88,
+   "llm_calls_cached": 0,
+   "tokens_in": 212515,
+   "tokens_out": 507722,
+   "bank_cost_usd_all_calls": 2.158784118,
+   "spent_this_run_usd": 2.158784118,
+   "wall_seconds": 1101.5,
+   "providers": {
+    "Wafer": 29,
+    "Sail Research": 14,
+    "DigitalOcean": 13,
+    "Together": 12,
+    "CoreWeave": 11,
+    "Novita": 7,
+    "AtlasCloud": 1,
+    "StreamLake": 1
+   },
+   "finish_reasons": {
+    "stop": 88
+   },
+   "device_file_KB": 197.8,
+   "device_file_gzip_KB": 9.7,
+   "files": {
+    "phrase_bank.parquet": "bdea0c8a16d77f9157ee8ebd158465c4e6a2f2abf9ce9e3acaf324832fab61da",
+    "phrase_bank_device.json": "7db048e1cd744490f36d5b8bd2c6157bb8a7936227941db89eaf245d13d4752c",
+    "human_review_sample.csv": "2e531096603bbfc7c164816f104b1328617bc98c2d064c72576b2961f932517a",
+    "cdq_decoders.py": "6bc1ef434ce74532929fd5ba6540b64a41d81086584f7dc9d761583e82a12de5",
+    "audit_adjudication.csv": "e4bc221a8e1569460fbf46cfd2f3d713bf250905d598e23e7958c56690e0042e",
+    "audit_v3.parquet": "36a50b2e607fb5d2d8f7b1c25aa849cb3b068697b3571a961514fa235d5aab53"
+   },
+   "audit": {
+    "judge": "anthropic/claude-haiku-5.5",
+    "generator": "deepseek/deepseek-v4-pro-0813",
+    "judge_family_differs_from_generator": true,
+    "issue_codes": [
+     "direction",
+     "feature",
+     "fluency",
+     "technical",
+     "unsupported",
+     "value"
+    ],
+    "critical_issues": [
+     "direction",
+     "feature",
+     "technical",
+     "unsupported",
+     "value"
+    ],
+    "rounds": 2,
+    "policy": "judge flags -> regeneration (deterministic checks re-applied) -> re-audit; keep the version with fewest critical issues; unresolved keys go to human adjudication (no automatic template)",
+    "judge_prompt_notes": "ranges rounded for privacy; decoder context notes correct; required wordings correct by design",
+    "round_stats": [
+     {
+      "round": 0,
+      "keys": 725,
+      "flagged_any": 5,
+      "flagged_critical": 1,
+      "issues": {
+       "fluency": 4,
+       "unsupported": 1
+      }
+     },
+     {
+      "round": 1,
+      "regenerate_requested": 5,
+      "passed_deterministic_checks": 3,
+      "keys": 725,
+      "flagged_any": 2,
+      "flagged_critical": 0,
+      "issues": {
+       "fluency": 2
+      }
+     },
+     {
+      "round": 2,
+      "regenerate_requested": 2,
+      "passed_deterministic_checks": 0,
+      "keys": 725,
+      "flagged_any": 2,
+      "flagged_critical": 0,
+      "issues": {
+       "fluency": 2
+      }
+     }
+    ],
+    "final_judge_view": {
+     "keys": 725,
+     "flagged_any": 4,
+     "flagged_critical": 0,
+     "issues": {
+      "fluency": 4
+     }
+    },
+    "status_counts": {
+     "clean": 718,
+     "fixed": 1,
+     "template": 2,
+     "clean_after_rejudge": 4
+    },
+    "cost_usd": {
+     "judge": 0.0612792,
+     "regeneration": 0.035095129,
+     "spent_this_run": 0.096374329
+    },
+    "system_prompt_judge_sha256": "71a3c38de84cf37f776059c60026b2d8eb8ce66ec5ddd03c44849a219f0b4e33"
+   }
+  },
+  "cell7_composer": {
+   "version": "1.1",
+   "changelog": {
+    "1.0": "initial composer",
+    "1.1": "ICMP fields on non-ICMP flows rendered as the raw number (bank phrase states it is a NetFlow artifact); 0 -> '0 (not an ICMP flow)'"
+   },
+   "config": {
+    "n_support": 3,
+    "n_oppose": 1,
+    "decision_rule": "attack if margin = sum of contributions incl. bias > 0 (equivalent to prob > 0.5)",
+    "support_rule": "features with contribution * sign(decision) > 0, ranked by magnitude (stable sort)",
+    "oppose_rule": "feature with the most negative contribution * sign(decision), only if < 0",
+    "key_priority": [
+     "degenerate key if the value is not meaningful for this flow",
+     "interval key (feature, interval, direction)",
+     "fallback key (feature, direction)"
+    ],
+    "value_rendering": "deterministic decoders; TCP flags read with the IP protocol; ICMP fields on non-ICMP flows rendered as raw number",
+    "registers": [
+     "analyst",
+     "operator"
+    ],
+    "summary_template": "<verdict> (attack probability <p:.2f>). Main evidence: <short names>. Main counter-evidence: <short name>.",
+    "payload_format": {
+     "v": "format version (1)",
+     "p": "attack probability, 3 dp",
+     "y": "decision (1 attack / 0 benign)",
+     "pr": "IP protocol number",
+     "ev": "list of [key_id, raw value, contribution (6 dp), role (1 support / 0 oppose)]"
+    }
+   },
+   "short_names_sha256": "4b19fc6658a7def6fd2f85c37240c1d69216d6e114f5d6ed98c997269fc6203f",
+   "pilot_checks": {
+    "bank_version": "3.2",
+    "max_prob_diff": "2.1606684e-07",
+    "soc_reconstruction_mismatches": 0,
+    "evidence_key_kinds": {
+     "interval": 200
+    },
+    "evidence_bank_sources": {
+     "llm": 200
+    },
+    "evidence_audit_status": {
+     "clean": 200
+    },
+    "evidence_items_per_flow": {
+     "4": 50
+    },
+    "payload_bytes_mean": 145.12,
+    "payload_bytes_max": 150,
+    "repeated_unit_phrases": 0,
+    "causal_phrases": 0
+   }
+  }
+ },
+ "decisions": [
+  "Dataset: NF-CSE-CIC-IDS2018-v3 (Kaggle mirror seyhed/nf-cicids2018-v3); second dataset, same pipeline as NF-ToN-IoT-v3.",
+  "Sampling: 15% stratified by Attack from the raw file before cleaning (seed 42).",
+  "Cleaning order: inf/NaN rows -> all rows of feature vectors with conflicting labels -> exact duplicates (64-bit hash of feature vector) -> stratified 80/20 split by Attack; train/test overlap verified = 0.",
+  "Excluded from features: IPV4_SRC_ADDR, IPV4_DST_ADDR, L4_SRC_PORT, FLOW_START_MILLISECONDS, FLOW_END_MILLISECONDS (identifiers/time), DNS_QUERY_ID (random ID). Attack kept as metadata only.",
+  "MIN_TTL/MAX_TTL kept (fidelity to the standard feature set); their share of |contribution| is reported (2%). Shortcut analysis left to a separate paper.",
+  "Target: binary Label; decision threshold 0.5 (margin > 0).",
+  "Classifier: XGBoost with fixed hyperparameters (no tuning); early stopping on a 10% validation split taken from train only; model trimmed to best iteration.",
+  "Pilot set (50 test flows): 30 TP / 10 FP / 10 FN; TP and FN chosen round-robin across attack types (diversity, NOT representative: ~90% of test FN are scanning); FP random.",
+  "Intervals: split thresholds of all trees (trees_to_dataframe) ranked by total gain, greedy, <=6 bounds per numeric feature, >=0.1% train mass per interval; code/bitmask features use top observed values (99% cover, max 15) + other.",
+  "Keys: (feature, interval, direction) kept if >=30 samples in pred_contribs of 100k train flows; pattern typical if direction share >=0.70 else context-dependent; one fallback key per (feature, direction); degenerate keys for IAT and rate features.",
+  "Privacy: the LLM sees only feature names/definitions, rounded intervals, decoded values and grounded training positions; exact thresholds and data stay on the device; per-feature leak check = 0; 19/216 displayed bounds needed >=3 significant digits.",
+  "NetFlow semantics (decoders v1.2): ICMP_TYPE = ICMP_IPV4_TYPE*256 (99.97%); non-zero ICMP field values carried by non-ICMP flows (observed 0% ICMP) are described as NetFlow field artifacts; port 0 = no transport port; duration wrap-around decoder implemented (0 occurrences here); single-packet/zero-duration flows flagged as degenerate for IAT/rate features; singular units.",
+  "nDPI protocol names: ndpi_protocol_ids.h (ntop/nDPI, dev branch) fetched once at setup and reused from bank/ndpi_ids.json; IDs reviewed by eye.",
+  "Grounded wording (bank v3+): no causes or domain reasons (the classifier does not know why a value pushes the decision); size and frequency words only relative to the training data and checked against each key's grounded position (percentile range for numeric intervals, share of flows for codes); typical keys may state \"in most training flows, such a value pushed the same way\". Round-1 invented content caught by the deterministic checks: {'gives a cause or evaluation': 12, 'size/frequency word contradicts': 118, 'fallback phrase must not use': 20, 'names an attack type': 0} in 92 keys (12.7%).",
+  "Phrase bank v3.2 (only this version is used downstream): generator deepseek/deepseek-v4-pro-0813 via OpenRouter, temperature 0.0, one call per feature, <=3 regeneration rounds with error feedback; deterministic checks on each phrase and on its rendering with real in-interval values; round-1 pass 0.516, after retries 0.997, template fallback 2; generation cost $2.16 (all calls incl. cached); providers varied across calls (logged).",
+  "Semantic audit: judge anthropic/claude-haiku-5.5 (different model family from the generator); judge told that ranges are rounded and decoder context notes are correct; round 0 flagged 5/725, critical 1; final status {'clean': 718, 'fixed': 1, 'template': 2, 'clean_after_rejudge': 4}; audit cost $0.10. Policy: the judge proposes, it never forces a template; unresolved critical keys go to human adjudication (0 here). 'clean_after_rejudge' = no critical issue, fluency-only flag retained.",
+  "Family-6 runtime narrator will use the same generator LLM so that only the LLM placement differs; provider to be pinned for runtime measurements.",
+  "Runtime: no LLM; one TreeSHAP call per flow over all trees; prediction computed from the sum of contributions; top-3 supporting + 1 opposing evidence.",
+  "Runtime rendering (composer v1.1): ICMP fields on non-ICMP flows rendered as the raw number only (the bank phrase states it is a NetFlow artifact); value 0 rendered as \"0 (not an ICMP flow)\".",
+  "Regression checks on pilot explanations: repeated unit word and causal / evaluative wording (both run inside bank generation as well).",
+  "Human review: 60-phrase stratified random sample of bank v3.2, blind to bank source and judge verdicts (bank/human_review_sample.csv); used also to calibrate the automated judge."
+ ],
+ "bank_version_history": {
+  "1": "initial bank; deterministic checks on the phrase only (superseded: repeated-unit and plural errors)",
+  "2": "prompt rules: {value} carries its unit, do not start with {value}, size words must match the range; rendering checks with real in-interval values; decoders singular units",
+  "2.1": "feature-mention check after value insertion; NUM_PKTS_* must state the size range",
+  "2.2": "feature-mention check accepts kB / MB (superseded: LLM-invented causes and domain-based size words found, e.g. \"FIN+SYN+PSH+ACK unusual\", \"8,192-byte window very large\")",
+  "3": "grounded wording: no causes / domain reasons; size and frequency words only relative to the training data (percentile range / share of flows given per key) and checked deterministically",
+  "3.1": "check revision only (prompt unchanged): broader IAT wording, length limits 36/28, max_tokens 32000, no reuse of truncated replies",
+  "3.2": "semantic audit by a judge from another model family; flagged keys regenerated with the judge notes and re-checked; judge never forces a template"
+ },
+ "known_issues": [
+  "Large byte values are rendered in kB up to 10 MB (e.g. \"7,768.4 kB\" instead of \"7.8 MB\"); cosmetic.",
+  "Very narrow intervals show identical percentile bounds in the payload (e.g. \"percentiles 37-37\"); the class word (low/middle/high) carries the meaning.",
+  "2 keys use deterministic template phrases (operator register of DST_TO_SRC_IAT_MAX failed the feature-mention check); correct but less fluent.",
+  "First audit design produced judge false positives (rounded ranges read as exact; decoder context notes flagged); corrected by telling the judge both facts. Automated judges must be calibrated against human ratings before use."
+ ],
+ "files": {
+  "data/pilot50.parquet": {
+   "sha256": "96896cc9b8ac869dad604b4f7fd13b471ce594c87d203fdc4972c359df8e10cb",
+   "KB": 39.1
+  },
+  "data/test.parquet": {
+   "sha256": "292aa757b84626a016e88f7d58520da784a126bb3261d2602eb7d9a896ca6a74",
+   "KB": 18327.5
+  },
+  "data/train.parquet": {
+   "sha256": "9ed02e7da2c5aec5f921557819582b25ed069e22a51179c10fe7633ccea3b99c",
+   "KB": 72170.3
+  },
+  "models/xgb_pilot.json": {
+   "sha256": "18eb0797915ce3dedd478e46266cd96ed36165e835b531526525c9185cdba261",
+   "KB": 1723.8
+  },
+  "bank/audit_adjudication.csv": {
+   "sha256": "e4bc221a8e1569460fbf46cfd2f3d713bf250905d598e23e7958c56690e0042e",
+   "KB": 0.2
+  },
+  "bank/audit_v3.parquet": {
+   "sha256": "36a50b2e607fb5d2d8f7b1c25aa849cb3b068697b3571a961514fa235d5aab53",
+   "KB": 25.6
+  },
+  "bank/bank_keys.parquet": {
+   "sha256": "7bb787eb00505e5656f2d7e5be7e4f505e700b0a9f62192f0cd3fd23a9bf32bb",
+   "KB": 15.7
+  },
+  "bank/bank_keys_full.parquet": {
+   "sha256": "d0b07e5058f8b5fd8633de8e5b7e0352a59409e3011026732826457fd7527344",
+   "KB": 35.6
+  },
+  "bank/human_review_sample.csv": {
+   "sha256": "2e531096603bbfc7c164816f104b1328617bc98c2d064c72576b2961f932517a",
+   "KB": 28.2
+  },
+  "bank/intervals.json": {
+   "sha256": "1d715c02d01b2a98010cc041b518ce423746e22a884f851031501ee1fd63b219",
+   "KB": 28.7
+  },
+  "bank/llm_payload.json": {
+   "sha256": "7d23367b38e96bcd54e6cb9c413a768fe86d5286ea2af0a816fc7536bf35e002",
+   "KB": 162.5
+  },
+  "bank/ndpi_ids.json": {
+   "sha256": "5baa576666048ee2eaa0ce073987abd22b3509baaf2d7c788361444101d7bfed",
+   "KB": 8.9
+  },
+  "bank/phrase_bank.parquet": {
+   "sha256": "bdea0c8a16d77f9157ee8ebd158465c4e6a2f2abf9ce9e3acaf324832fab61da",
+   "KB": 110.8
+  },
+  "bank/phrase_bank_device.json": {
+   "sha256": "7db048e1cd744490f36d5b8bd2c6157bb8a7936227941db89eaf245d13d4752c",
+   "KB": 197.8
+  },
+  "bank/system_prompt.txt": {
+   "sha256": "1cbe2762efd05157c330287716fde9eb3fa8fa8ee45201e7d2659e09191eb64b",
+   "KB": 3.8
+  },
+  "bank/system_prompt_judge.txt": {
+   "sha256": "71a3c38de84cf37f776059c60026b2d8eb8ce66ec5ddd03c44849a219f0b4e33",
+   "KB": 2.0
+  },
+  "src/cdq_composer.py": {
+   "sha256": "e2b9bab6f4f14c0718b305fa6d8880e36f4f234c10bbdd51d5e87032ce060cfc",
+   "KB": 7.3
+  },
+  "src/cdq_decoders.py": {
+   "sha256": "6bc1ef434ce74532929fd5ba6540b64a41d81086584f7dc9d761583e82a12de5",
+   "KB": 10.5
+  },
+  "src/cdq_env.py": {
+   "sha256": "75fd8de7455fb0e9d1362694426cc186bb2a55c198fc39d0a20c32f0a14ee4a9",
+   "KB": 2.0
+  },
+  "runtime/device_intervals.json": {
+   "sha256": "2f2404467068ccaf74031970c841ef07f9a6a70eeb19466bab7250a369e0315b",
+   "KB": 3.8
+  },
+  "runtime/device_lookup.json": {
+   "sha256": "ff3cc0f3c12d5d1fbe02cfa60d9914cc3524957c8aefdf30894a56d00d9eb091",
+   "KB": 26.0
+  },
+  "runtime/pilot50_ours.jsonl": {
+   "sha256": "0517e0e39a7c137275eafc6f5ac079ade33dc1f1a78e253363e26e6679b07787",
+   "KB": 127.1
+  }
+ },
+ "llm_raw_cache": {
+  "n_files": 140,
+  "combined_sha256": "35f749b6165009293c502d064d9bfbc0fa3d72d2791149c9ddbe194e80586bdf"
+ }
+}

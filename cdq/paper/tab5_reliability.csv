@@ -1,0 +1,5 @@
+Dataset,Agreement,Items,Cohen's $\kappa$ [95\% CI],Raw (\%)
+NF-ToN-IoT-v3,GPT-5 mini vs.\ human expert,24,"0.81 [0.50, 1.00]",91.7
+NF-ToN-IoT-v3,Gemini 3.8 Flash vs.\ human expert,24,"0.90 [0.65, 1.00]",95.8
+NF-ToN-IoT-v3,GPT-5 mini vs.\ Gemini 3.8 Flash,--,0.80,91.9
+NF-CSE-CIC-IDS2018-v3,GPT-5 mini vs.\ Gemini 3.8 Flash,240,0.56,80.8

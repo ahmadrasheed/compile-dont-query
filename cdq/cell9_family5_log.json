@@ -1,0 +1,184 @@
+{
+ "created_utc": "20261114T150253Z",
+ "family": 5,
+ "templates_version": "1.0",
+ "variants": {
+  "raw": "SPLAIN-style: raw feature name, raw value, signed contribution, direction",
+  "decoded": "same template with readable feature names (definitions) and our deterministic value decoders"
+ },
+ "evidence": "identical to ours (composer _select: top-3 supporting + 1 opposing TreeSHAP contributions)",
+ "design": "ablation ladder: raw template -> + deterministic decoders and readable names -> + LLM-compiled grounded bank (ours)",
+ "llm_used": false,
+ "bench_config": {
+  "batch_sizes": [
+   1,
+   1000
+  ],
+  "threads": [
+   1
+  ],
+  "reps": 3,
+  "warmup_calls_batch1": 20,
+  "warmup_calls_batched": 3,
+  "n_latency_flows": 1000,
+  "flows_per_batched_config": 10000,
+  "seed": 42
+ },
+ "environment": {
+  "timestamp_utc": "2026-11-14T15:02:53.175078+00:00",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cores": 12,
+  "colab": true,
+  "physical_cores": 6,
+  "ram_GB": 56.9,
+  "cpu_freq_MHz": 2200.0,
+  "cgroup_cpu_limit": "max 100000",
+  "gpu": "NVIDIA L4",
+  "packages": {
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "xgboost": "3.4.1",
+   "sklearn": "1.6.1",
+   "scipy": "1.16.3",
+   "pyarrow": "23.0.1",
+   "requests": "2.32.4",
+   "psutil": "5.9.5"
+  }
+ },
+ "latency_batch1_ms": [
+  {
+   "threads": 1,
+   "method": "family5_decoded",
+   "p50": 4.28569,
+   "p95": 12.00734,
+   "p99": 14.46442,
+   "mean": 5.1334,
+   "tmean5": 4.72865,
+   "tail_share_gt3x_p50": 0.022,
+   "rep_p50_min": 4.27008,
+   "rep_p50_max": 4.29654,
+   "flows_per_s_from_p50": 233.33452
+  },
+  {
+   "threads": 1,
+   "method": "family5_raw",
+   "p50": 4.27932,
+   "p95": 12.09678,
+   "p99": 15.80068,
+   "mean": 5.59786,
+   "tmean5": 5.19064,
+   "tail_share_gt3x_p50": 0.03667,
+   "rep_p50_min": 4.26669,
+   "rep_p50_max": 4.29683,
+   "flows_per_s_from_p50": 233.68177
+  },
+  {
+   "threads": 1,
+   "method": "ours_text",
+   "p50": 4.35363,
+   "p95": 12.08743,
+   "p99": 16.93979,
+   "mean": 5.43212,
+   "tmean5": 4.98587,
+   "tail_share_gt3x_p50": 0.02933,
+   "rep_p50_min": 4.34143,
+   "rep_p50_max": 4.36714,
+   "flows_per_s_from_p50": 229.69341
+  },
+  {
+   "threads": 1,
+   "method": "treeshap",
+   "p50": 4.1265,
+   "p95": 4.26408,
+   "p99": 10.18302,
+   "mean": 4.26598,
+   "tmean5": 4.13124,
+   "tail_share_gt3x_p50": 0.00567,
+   "rep_p50_min": 4.10619,
+   "rep_p50_max": 4.16777,
+   "flows_per_s_from_p50": 242.33594
+  }
+ ],
+ "throughput": [
+  {
+   "threads": 1,
+   "method": "family5_decoded",
+   "batch": 1,
+   "flows_per_s": 233.335,
+   "fps_min": 152.602,
+   "fps_max": 227.429,
+   "us_per_flow": 4285.692
+  },
+  {
+   "threads": 1,
+   "method": "family5_decoded",
+   "batch": 1000,
+   "flows_per_s": 487.437,
+   "fps_min": 487.33,
+   "fps_max": 487.577,
+   "us_per_flow": 2051.548
+  },
+  {
+   "threads": 1,
+   "method": "family5_raw",
+   "batch": 1,
+   "flows_per_s": 233.682,
+   "fps_min": 151.437,
+   "fps_max": 227.697,
+   "us_per_flow": 4279.324
+  },
+  {
+   "threads": 1,
+   "method": "family5_raw",
+   "batch": 1000,
+   "flows_per_s": 487.792,
+   "fps_min": 487.739,
+   "fps_max": 488.769,
+   "us_per_flow": 2050.055
+  },
+  {
+   "threads": 1,
+   "method": "ours_text",
+   "batch": 1,
+   "flows_per_s": 229.693,
+   "fps_min": 151.913,
+   "fps_max": 208.328,
+   "us_per_flow": 4353.63
+  },
+  {
+   "threads": 1,
+   "method": "ours_text",
+   "batch": 1000,
+   "flows_per_s": 477.413,
+   "fps_min": 476.544,
+   "fps_max": 478.658,
+   "us_per_flow": 2094.622
+  },
+  {
+   "threads": 1,
+   "method": "treeshap",
+   "batch": 1,
+   "flows_per_s": 242.336,
+   "fps_min": 231.687,
+   "fps_max": 236.44,
+   "us_per_flow": 4126.503
+  },
+  {
+   "threads": 1,
+   "method": "treeshap",
+   "batch": 1000,
+   "flows_per_s": 498.654,
+   "fps_min": 496.157,
+   "fps_max": 500.006,
+   "us_per_flow": 2005.398
+  }
+ ],
+ "files": {
+  "cdq_templates.py": "e12234cdf8d5939a580482efbccc93f9863e91bf7171524cbdded5193af55079",
+  "pilot50_family5_raw.jsonl": "8d6258319601e1174730e6b2594eda9ae6712c9a86ef68026aeebcb4b1f6e985",
+  "pilot50_family5_decoded.jsonl": "33eddec823c36813f9e9af480cb8b2d0e3ad04cdb095d2d0317d85609aa3dd05"
+ }
+}

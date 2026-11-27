@@ -1,0 +1,1 @@
+{"method": "ours", "eval_id": "E076", "verdict": {"decision_correct": true, "value_errors": [], "direction_errors": [], "unsupported_reasons": [], "unsupported_claims": ["The application-layer protocol was detected by deep packet inspection (DPI)"], "accuracy": 4, "completeness": 4, "fluency": 4}, "judge_missing": false, "tries": 1, "cost": 0.0021325, "provider": "OpenAI"}

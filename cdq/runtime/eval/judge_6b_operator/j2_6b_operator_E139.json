@@ -1,0 +1,1 @@
+{"dataset": "ToN", "judge": "google/gemini-3.8-flash", "method": "6b_operator", "eval_id": "E139", "verdict": {"decision_correct": false, "value_errors": [], "direction_errors": [], "unsupported_reasons": [], "unsupported_claims": [], "accuracy": 0, "completeness": 0, "fluency": 1}, "judge_missing": false, "cost": 0.0021405}

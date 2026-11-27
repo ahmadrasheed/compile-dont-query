@@ -1,0 +1,405 @@
+dataset,judge,method,eval_id,category,claim
+ToN,gpt-5-mini,F5_grounded,E020,relative size or frequency vs training data,"ICMP encoding note: ""0 is also used for non-ICMP flows"" (not stated in FACTS)"
+ToN,gpt-5-mini,F5_grounded,E056,relative size or frequency vs training data,ICMP type and code encoded as type*256+code (0 is also used for non-ICMP flows)
+ToN,gpt-5-mini,F5_grounded,E179,other,"Claim that TCP flags value is the ""cumulative OR"" of flags in either direction (FACTS do not state the encoding as a cumulative OR)"
+ToN,gpt-5-mini,F5_grounded,E220,relative size or frequency vs training data,"Statement: ""0 is also used for non-ICMP flows"" (about ICMP encoding) is not supported by FACTS."
+ToN,gpt-5-mini,F5_grounded,E227,relative size or frequency vs training data,ICMP type and code encoded as type*256+code (0 is also used for non-ICMP flows)
+ToN,gpt-5-mini,F5_grounded,E239,other,client TCP window presented as the strongest opposing feature (not in the REASON SET)
+CIC,gpt-5-mini,F5_grounded,E000,relative size or frequency vs training data,All TCP flags seen in the flow in either direction (cumulative OR)
+CIC,gpt-5-mini,F5_grounded,E001,other,Strongest opposing feature: minimum TTL
+CIC,gpt-5-mini,F5_grounded,E001,relative size or frequency vs training data,"Smallest IP time-to-live (TTL) ... contribution -0.227, toward benign"
+CIC,gpt-5-mini,F5_grounded,E010,other,Claim that minimum TTL is the 'strongest opposing feature' (no such opposing feature or contribution is present in the FACTS top-10 list)
+CIC,gpt-5-mini,F5_grounded,E010,relative size or frequency vs training data,Training-context percentiles (13-16) reported for minimum TTL (FACTS do not provide a training position/pattern for minimum TTL)
+CIC,gpt-5-mini,F5_grounded,E015,other,'strongest opposing feature: client TCP flags' (FACTS do not list client TCP flags in the top-10 or REASON SET)
+CIC,gpt-5-mini,F5_grounded,E015,other,client TCP flags contribution -0.235 toward benign (no such contribution is given in FACTS)
+CIC,gpt-5-mini,F5_grounded,E015,relative size or frequency vs training data,client TCP flags training-context 'seen in 8% of training flows' (not present in FACTS)
+CIC,gpt-5-mini,F5_grounded,E025,relative size or frequency vs training data,Claim that bytes from server = 10.8 kB had contribution -0.244 toward benign and training context percentiles 89-100 (these contribution and training-context values are not present in FACTS)
+CIC,gpt-5-mini,F5_grounded,E025,other,Claim that bytes from server is the 'strongest opposing feature' (NOT in REASON SET or top-10 contributions in FACTS)
+CIC,gpt-5-mini,F5_grounded,E026,relative size or frequency vs training data,bytes from server (OUT_BYTES) claimed contribution -0.254 toward benign and training context 'percentiles 89-100 (high)'; FACTS do not provide this contribution or training-position for OUT_BYTES
+CIC,gpt-5-mini,F5_grounded,E031,other,"Claim: ""Strongest opposing feature: TCP flags."" (FACTS list no opposing contributions or any TCP flags contribution among the top-10.)"
+CIC,gpt-5-mini,F5_grounded,E031,other,"Claim: ""All TCP flags ... (contribution -0.136, toward benign)."" (no contribution for TCP_FLAGS provided in FACTS top-10.)"
+CIC,gpt-5-mini,F5_grounded,E031,"training pattern (""pushed the same way"")","Claim: ""Training context: seen in 3% of training flows (occasional for this feature); in most training flows, values in this range pushed the same way."" (these training-position/training-pattern numbers for TCP_FLAGS are not in FACTS.)"
+CIC,gpt-5-mini,F5_grounded,E034,other,"Called ""client packet gap (min)"" the ""strongest opposing feature"" (FACTS do not list this feature among the top-10 contributions or the REASON SET)"
+CIC,gpt-5-mini,F5_grounded,E034,other,Stated a contribution of -0.212 for minimum inter-arrival time (SRC_TO_DST_IAT_MIN) toward benign (no contribution value for this feature is provided in FACTS)
+CIC,gpt-5-mini,F5_grounded,E034,"training pattern (""pushed the same way"")","Gave training context for SRC_TO_DST_IAT_MIN: ""values in percentiles 0-92... in most training flows, values in this range pushed the same way"" (FACTS do not provide this training-position or training-pattern for that feature)"
+CIC,gpt-5-mini,F5_grounded,E041,other,client packet gap (min) is the strongest opposing feature with contribution -0.234 toward benign
+CIC,gpt-5-mini,F5_grounded,E041,relative size or frequency vs training data,training context for client packet gap (min): values in percentiles 0-92 (claimed)
+CIC,gpt-5-mini,F5_grounded,E044,other,client TCP flags listed with contribution -0.204 (no such contribution in FACTS/top-10)
+CIC,gpt-5-mini,F5_grounded,E044,relative size or frequency vs training data,training context for client TCP flags: 'seen in 8% of training flows' (not provided in FACTS)
+CIC,gpt-5-mini,F5_grounded,E044,other,statement 'Strongest opposing feature: client TCP flags' (FACTS do not identify opposing features or rank non-top-10 features)
+CIC,gpt-5-mini,F5_grounded,E051,other,Claim that client packet gap (min) (SRC_TO_DST_IAT_MIN) is the strongest opposing feature
+CIC,gpt-5-mini,F5_grounded,E051,other,Claimed contribution -0.232 for SRC_TO_DST_IAT_MIN
+CIC,gpt-5-mini,F5_grounded,E051,relative size or frequency vs training data,Training context 'values in percentiles 0-92' for SRC_TO_DST_IAT_MIN
+CIC,gpt-5-mini,F5_grounded,E053,other,"TCP flags contribution -0.227 toward benign (FACTS do not list TCP_FLAGS in the top-10 contributions, so this contribution value is unsupported)"
+CIC,gpt-5-mini,F5_grounded,E053,"training pattern (""pushed the same way"")","Training-context claim for TCP flags: 'seen in 7% of training flows (occasional); in most training flows, values in this range pushed the same way' (FACTS do not provide these training-position or training-pattern numbers for TCP_FLAGS)"
+CIC,gpt-5-mini,F5_grounded,E053,other,"Claim 'Strongest opposing feature: TCP flags' (FACTS do not provide the ranking or contributions of opposing features, so this is unsupported)"
+CIC,gpt-5-mini,F5_grounded,E055,relative size or frequency vs training data,"Describing TCP_FLAGS as ""All TCP flags seen in the flow in either direction (cumulative OR)"" — FACTS list the TCP_FLAGS value but do not state it is computed as a cumulative OR across directions."
+CIC,gpt-5-mini,F5_grounded,E067,relative size or frequency vs training data,minimum TTL: claimed contribution -0.228 toward benign and training percentiles 13-16; labeled as 'Strongest opposing feature'
+CIC,gpt-5-mini,F5_grounded,E077,other,client TCP flags was the 'Strongest opposing feature' (not present in FACTS top-10 or REASON SET)
+CIC,gpt-5-mini,F5_grounded,E077,relative size or frequency vs training data,claim that client TCP flags were 'seen in 8% of training flows' and its training-context details
+CIC,gpt-5-mini,F5_grounded,E079,other,'Strongest opposing feature: minimum TTL' (MIN_TTL is not in the REASON SET/top-10 contributions)
+CIC,gpt-5-mini,F5_grounded,E079,relative size or frequency vs training data,Smallest IP TTL (MIN_TTL) contribution -0.227 toward benign (no such contribution value is provided in FACTS)
+CIC,gpt-5-mini,F5_grounded,E079,relative size or frequency vs training data,Training context for MIN_TTL: 'values in percentiles 13-16 ...' (FACTS do not provide MIN_TTL training position or pattern)
+CIC,gpt-5-mini,F5_grounded,E081,other,'Strongest opposing feature' label for client packet gap (min) is unsupported by FACTS
+CIC,gpt-5-mini,F5_grounded,E081,relative size or frequency vs training data,Stated contribution (-0.199) and training position (percentiles 0-92) for SRC_TO_DST_IAT_MIN are not present in FACTS
+CIC,gpt-5-mini,F5_grounded,E085,other,"statement that TCP flags shown are ""in either direction (cumulative OR)"" — FACTS do not state cumulative-OR encoding or that these flags are combined across directions"
+CIC,gpt-5-mini,F5_grounded,E089,other,minimum TTL contribution -0.228 toward benign (not provided in FACTS)
+CIC,gpt-5-mini,F5_grounded,E089,relative size or frequency vs training data,training context for minimum TTL (percentiles 13-16) and its characterization
+CIC,gpt-5-mini,F5_grounded,E094,other,ICMP type/code reported as contribution -0.234 toward benign (no contribution value for ICMP provided in FACTS)
+CIC,gpt-5-mini,F5_grounded,E094,other,ICMP type/code presented as the strongest opposing feature (ICMP is not in the REASON SET or the top-10 contributions in FACTS)
+CIC,gpt-5-mini,F5_grounded,E094,"context-dependent (""in combination with other features"")",Training context for ICMP type/code (seen in 3%... values pushed either way) — FACTS do not provide training-context numbers for ICMP
+CIC,gpt-5-mini,F5_grounded,E097,other,minimum TTL contribution value '-0.228' is asserted but not present in FACTS/top-10 contributions
+CIC,gpt-5-mini,F5_grounded,E097,"training pattern (""pushed the same way"")","minimum TTL training-context percentiles (13-16) and statement 'in most training flows, values in this range pushed the same way' are not given in FACTS"
+CIC,gpt-5-mini,F5_grounded,E100,other,minimum TTL contribution -0.227 toward benign (no contribution for minimum TTL provided in FACTS/top-10)
+CIC,gpt-5-mini,F5_grounded,E100,relative size or frequency vs training data,minimum TTL training context: values in percentiles 13-16 (training position for minimum TTL not given in FACTS)
+CIC,gpt-5-mini,F5_grounded,E107,other,Claim that 'bytes from server' is the strongest opposing feature (not listed in FACTS REASON SET/top-10)
+CIC,gpt-5-mini,F5_grounded,E107,other,Stated contribution -0.222 for bytes from server (no such contribution in FACTS top-10)
+CIC,gpt-5-mini,F5_grounded,E107,relative size or frequency vs training data,Stated training position percentiles 89-100 for bytes from server (not provided in FACTS)
+CIC,gpt-5-mini,F5_grounded,E106,other,minimum TTL described as the strongest opposing feature
+CIC,gpt-5-mini,F5_grounded,E106,relative size or frequency vs training data,minimum TTL contribution -0.227 and its training-context percentiles 13-16 (not present in FACTS)
+CIC,gpt-5-mini,F5_grounded,E108,other,'Strongest opposing feature: client packet gap (min)' — unsupported by FACTS
+CIC,gpt-5-mini,F5_grounded,E108,relative size or frequency vs training data,Specific contribution value '-0.148' and training-context 'percentiles 0-92' for client packet gap (min) — not present in FACTS
+CIC,gpt-5-mini,F5_grounded,E114,other,client byte rate contribution -0.234 toward benign (no contribution for this feature is provided in FACTS)
+CIC,gpt-5-mini,F5_grounded,E114,relative size or frequency vs training data,client byte rate training context percentiles 97-99 (FACTS do not provide these percentiles for this feature)
+CIC,gpt-5-mini,F5_grounded,E114,other,statement that client byte rate is the strongest opposing feature (client byte rate is not in the REASON SET or top-10 contributions)
+CIC,gemini-3.8-flash,F5_grounded,E001,relative size or frequency vs training data,"Smallest IP time-to-live (TTL) value seen in the flow: contribution -0.227, toward benign, and its training context"
+CIC,gemini-3.8-flash,F5_grounded,E010,relative size or frequency vs training data,Smallest IP time-to-live (TTL) contribution -0.228 and its training context are not in FACTS
+CIC,gemini-3.8-flash,F5_grounded,E015,other,"contribution -0.235, toward benign for client TCP flags"
+CIC,gemini-3.8-flash,F5_grounded,E015,"training pattern (""pushed the same way"")","Training context: seen in 8% of training flows (occasional for this feature); in most training flows, values in this range pushed the same way for client TCP flags"
+CIC,gemini-3.8-flash,F5_grounded,E025,other,"bytes from server is not in the Top 10 contributions / FACTS evidence, so its contribution value (-0.244) and training context are invented"
+CIC,gemini-3.8-flash,F5_grounded,E026,other,"contribution -0.254, toward benign for bytes from server"
+CIC,gemini-3.8-flash,F5_grounded,E026,other,training context for bytes from server
+CIC,gemini-3.8-flash,F5_grounded,E029,relative size or frequency vs training data,"TCP flags contribution (-0.129) and training context (seen in 7% of training flows, occasional for this feature, etc.) not provided in FACTS"
+CIC,gemini-3.8-flash,F5_grounded,E031,other,"TCP flags contribution -0.136, toward benign (and associated training context not in FACTS)"
+CIC,gemini-3.8-flash,F5_grounded,E034,other,"client packet gap (min) has contribution -0.212, toward benign"
+CIC,gemini-3.8-flash,F5_grounded,E034,"training pattern (""pushed the same way"")","client packet gap (min) training context: values in percentiles 0-92 of training flows (middle for this feature); in most training flows, values in this range pushed the same way"
+CIC,gemini-3.8-flash,F5_grounded,E041,other,"client packet gap (min) contribution -0.234, toward benign and its training context"
+CIC,gemini-3.8-flash,F5_grounded,E044,other,client TCP flags contribution -0.204 and its training context are not supported by FACTS
+CIC,gemini-3.8-flash,F5_grounded,E051,other,"client packet gap (min) (contribution -0.232, toward benign) and its training context are not in FACTS"
+CIC,gemini-3.8-flash,F5_grounded,E053,other,"TCP flags (contribution -0.227, toward benign)"
+CIC,gemini-3.8-flash,F5_grounded,E053,"training pattern (""pushed the same way"")","Training context for TCP flags: seen in 7% of training flows (occasional for this feature); in most training flows, values in this range pushed the same way"
+CIC,gemini-3.8-flash,F5_grounded,E067,relative size or frequency vs training data,Smallest IP time-to-live (TTL) contribution -0.228 and training context
+CIC,gemini-3.8-flash,F5_grounded,E077,other,"client TCP flags contribution -0.227, toward benign and its training context"
+CIC,gemini-3.8-flash,F5_grounded,E079,relative size or frequency vs training data,"Smallest IP time-to-live (TTL) value seen in the flow: TTL 63 (contribution -0.227, toward benign) with its training context"
+CIC,gemini-3.8-flash,F5_grounded,E081,other,"client packet gap (min) has contribution -0.199, toward benign"
+CIC,gemini-3.8-flash,F5_grounded,E081,"training pattern (""pushed the same way"")","client packet gap (min) training context: values in percentiles 0-92 of training flows (middle for this feature); in most training flows, values in this range pushed the same way"
+CIC,gemini-3.8-flash,F5_grounded,E089,relative size or frequency vs training data,"Smallest IP time-to-live (TTL) value seen in the flow: TTL 63 (contribution -0.228, toward benign)"
+CIC,gemini-3.8-flash,F5_grounded,E094,"context-dependent (""in combination with other features"")",ICMP type/code contribution -0.234 and its training context (seen in 3% of training flows; values in this range pushed either way)
+CIC,gemini-3.8-flash,F5_grounded,E097,relative size or frequency vs training data,"Smallest IP time-to-live contribution (-0.228, toward benign) and its training context are not in FACTS"
+CIC,gemini-3.8-flash,F5_grounded,E100,relative size or frequency vs training data,"Smallest IP time-to-live (TTL) value seen in the flow: TTL 63 (contribution -0.227, toward benign)"
+CIC,gemini-3.8-flash,F5_grounded,E106,relative size or frequency vs training data,"Smallest IP time-to-live (TTL) value seen in the flow: TTL 63 (contribution -0.227, toward benign) with its training context"
+CIC,gemini-3.8-flash,F5_grounded,E107,"training pattern (""pushed the same way"")","bytes from server (OUT_BYTES) having contribution -0.222, toward benign and its training context (percentiles 89-100; in most training flows, values in this range pushed the same way)"
+CIC,gemini-3.8-flash,F5_grounded,E108,other,"contribution -0.148, toward benign for client packet gap (min)"
+CIC,gemini-3.8-flash,F5_grounded,E108,"training pattern (""pushed the same way"")","Training context: values in percentiles 0-92 of training flows (middle for this feature); in most training flows, values in this range pushed the same way for client packet gap (min)"
+CIC,gemini-3.8-flash,F5_grounded,E114,other,"Bytes per second sent from source to destination contribution -0.234, toward benign"
+CIC,gemini-3.8-flash,F5_grounded,E114,relative size or frequency vs training data,Bytes per second sent from source to destination training context percentiles 97-99
+ToN,gpt-5-mini,ours,E002,"training pattern (""pushed the same way"")","Client packet gap (max) presented with a contribution (-0.176) and training-pattern claims: FACTS do not list this feature in the top-10 contributions or give its training position/pattern, so the statements 'mid-range value among training flows', 'in most training flows, such a value pushed the same way', and the contribution -0.176 are unsupported."
+ToN,gpt-5-mini,ours,E008,relative size or frequency vs training data,application-layer protocol being 'common among training flows' (training position for this feature is not provided in FACTS)
+ToN,gpt-5-mini,ours,E008,other,claim that application protocol contribution = -0.056 (no contribution for application protocol is listed in FACTS)
+ToN,gpt-5-mini,ours,E008,other,labeling the application protocol as 'main counter-evidence' (application protocol is not in the REASON SET)
+ToN,gpt-5-mini,ours,E009,other,TCP flags contribution = -0.193 (no such contribution value is given in FACTS top-10)
+ToN,gpt-5-mini,ours,E009,relative size or frequency vs training data,Statement that 'TCP flags ... pushed the flow toward benign' (FACTS do not list TCP_FLAGS among the top-10 contributions or its sign)
+ToN,gpt-5-mini,ours,E009,"training pattern (""pushed the same way"")","Statement that 'In most training flows, such a value [TCP flags = no TCP flags] pushed the same way' (training pattern for TCP_FLAGS is not provided in FACTS)"
+ToN,gpt-5-mini,ours,E016,relative size or frequency vs training data,"application protocol described as ""common among training flows"" (FACTS give no training position/pattern for L7_PROTO)"
+ToN,gpt-5-mini,ours,E016,other,application protocol contribution reported as -0.069 (contribution for L7_PROTO is not listed in FACTS)
+ToN,gpt-5-mini,ours,E020,relative size or frequency vs training data,"calling the ICMP field value ""a NetFlow artifact"" (FACTS do not support that interpretation)"
+ToN,gpt-5-mini,ours,E023,relative size or frequency vs training data,application protocol described as 'common among training flows' (no training position given for this feature in FACTS)
+ToN,gpt-5-mini,ours,E023,other,application protocol contribution value -0.085 (this contribution is not listed in the provided top-10 FACTS)
+ToN,gpt-5-mini,ours,E027,relative size or frequency vs training data,"The explanation claims server packet gap (std) = 146 ms had contribution -0.044 and pushed this flow toward benign (counter-evidence). This contribution and negative effect are not present in the FACTS; the FACTS list server packet gap (max) (417 ms) as a top-10 feature pushing toward attack, and do not show DST_TO_SRC_IAT_STDDEV with contribution -0.044."
+ToN,gpt-5-mini,ours,E047,relative size or frequency vs training data,application protocol (HTTP) pushed toward benign with contribution -0.085; stated as main counter-evidence and described as common in training flows
+ToN,gpt-5-mini,ours,E049,other,application protocol pushed toward benign (not listed in FACTS' top-10/reason set)
+ToN,gpt-5-mini,ours,E049,relative size or frequency vs training data,application protocol common among training flows (training-position/pattern for this feature not provided in FACTS)
+ToN,gpt-5-mini,ours,E049,other,application protocol contribution = -0.052 (contribution value not present in FACTS)
+ToN,gpt-5-mini,ours,E053,other,application protocol pushed toward benign (contribution -0.085)
+ToN,gpt-5-mini,ours,E053,relative size or frequency vs training data,application protocol described as 'common among training flows'
+ToN,gpt-5-mini,ours,E056,relative size or frequency vs training data,"calling the ICMP field value ""a NetFlow artifact"" (claim that this is an artifact is not supported by the FACTS)"
+ToN,gpt-5-mini,ours,E058,other,application protocol pushed benign (contribution -0.069) — FACTS do not list application protocol in the top-10 contributions or provide that contribution value
+ToN,gpt-5-mini,ours,E058,relative size or frequency vs training data,"statement that the application-layer protocol is ""common among training flows"" — FACTS do not give training position/pattern for application protocol"
+ToN,gpt-5-mini,ours,E059,relative size or frequency vs training data,"packets of 256-512 bytes: explanation claims contribution -0.156, that 5 packets was 'high compared with most training flows' and that it pushed toward benign 'as in most training flows' — the FACTS do not provide this contribution or the stated training-position/pattern for this feature."
+ToN,gpt-5-mini,ours,E062,relative size or frequency vs training data,Claim that the server packet gap (max) = 6 ms was a mid-range value that pushed toward benign (FACTS show the min gap was high-percentile and pushed toward attack).
+ToN,gpt-5-mini,ours,E062,other,Stated contribution -0.129 for server packet gap (max) — this numeric contribution is not in the provided top-10 FACTS.
+ToN,gpt-5-mini,ours,E066,relative size or frequency vs training data,"claim that the ICMP field value is a ""NetFlow artifact"" (causal attribution not supported by FACTS)"
+ToN,gpt-5-mini,ours,E080,other,server packet gap (max) presented with contribution -0.101 (not listed in FACTS top-10)
+ToN,gpt-5-mini,ours,E080,"training pattern (""pushed the same way"")","claim that server packet gap (max) 'in most training flows, such a value pushed the same way' (training pattern not provided in FACTS)"
+ToN,gpt-5-mini,ours,E080,other,"labeling server packet gap (max) as the ""main counter-evidence"" (not in REASON SET)"
+ToN,gpt-5-mini,ours,E085,other,TCP flags contribution -0.277 (contribution value not provided in FACTS)
+ToN,gpt-5-mini,ours,E085,"training pattern (""pushed the same way"")","Claim that 'In most training flows, [no TCP flags] pushed the same way' (FACTS do not provide a training-pattern statement for TCP flags)"
+ToN,gpt-5-mini,ours,E086,other,"calling DNS_TTL_ANSWER the ""first DNS answer record"" (FACTS only give DNS_TTL_ANSWER = 50 s, not that it is the first answer)"
+ToN,gpt-5-mini,ours,E088,other,server packet gap (std) presented as 'main counter-evidence' and described as pushing toward benign (FACTS do not list this feature among the top-10 contributions and do not show a -0.055 contribution)
+ToN,gpt-5-mini,ours,E099,relative size or frequency vs training data,application-layer protocol detected by nDPI was common among training flows
+ToN,gpt-5-mini,ours,E099,relative size or frequency vs training data,application protocol pushed this flow toward benign (contribution -0.078)
+ToN,gpt-5-mini,ours,E099,other,Main counter-evidence: application protocol
+ToN,gpt-5-mini,ours,E103,other,server packet gap (max) presented as main counter-evidence (not in FACTS top-10 REASON SET)
+ToN,gpt-5-mini,ours,E103,other,claimed contribution -0.097 for server packet gap (max) (no such contribution in FACTS)
+ToN,gpt-5-mini,ours,E106,relative size or frequency vs training data,"application protocol pushed toward benign (contribution -0.073) and described as 'common among training flows' — FACTS do not include application-protocol contribution, training position, or that it was counter-evidence"
+ToN,gpt-5-mini,ours,E112,relative size or frequency vs training data,"calling the ICMP field value ""a NetFlow artifact"" (claiming a cause)"
+ToN,gpt-5-mini,ours,E122,other,application protocol pushed toward benign (no contribution for L7_PROTO is given in FACTS)
+ToN,gpt-5-mini,ours,E122,relative size or frequency vs training data,application protocol is common among training flows (training position for L7_PROTO not provided)
+ToN,gpt-5-mini,ours,E122,other,application protocol contribution value -0.076 (no such contribution is listed in FACTS)
+ToN,gpt-5-mini,ours,E123,relative size or frequency vs training data,"application protocol stated as ""common among training flows"" (no training info provided for L7_PROTO in FACTS)"
+ToN,gpt-5-mini,ours,E123,relative size or frequency vs training data,application protocol stated to have pushed this flow toward benign (no contribution/sign for L7_PROTO in FACTS)
+ToN,gpt-5-mini,ours,E123,other,application protocol contribution = -0.077 (no contribution value for L7_PROTO provided in FACTS)
+ToN,gpt-5-mini,ours,E124,relative size or frequency vs training data,server packet gap (std) = 148 ms pushed this flow toward benign with contribution -0.044 (FACTS do not support a contribution value or that this feature was a counter-evidence reason)
+ToN,gpt-5-mini,ours,E126,other,application protocol (L7_PROTO) pushed toward benign (no contribution for this feature is given in FACTS)
+ToN,gpt-5-mini,ours,E126,relative size or frequency vs training data,"application protocol (L7_PROTO) described as ""common among training flows"" (FACTS give no training-position or pattern for this feature)"
+ToN,gpt-5-mini,ours,E126,other,stated contribution -0.074 for application protocol (not present in the provided top-10 contributions)
+ToN,gpt-5-mini,ours,E132,other,packets of 256-512 bytes described as main counter-evidence (claiming contribution -0.173) — FACTS do not list this feature among the top-10 contributions or the REASON SET
+ToN,gpt-5-mini,ours,E146,relative size or frequency vs training data,application-layer protocol detected by nDPI was HTTP (claimed to be 'common among training flows')
+ToN,gpt-5-mini,ours,E146,other,application protocol contribution = -0.072 (numeric contribution for application protocol is not provided in FACTS)
+ToN,gpt-5-mini,ours,E151,other,"Packets from server presented as ""Main counter-evidence"" with contribution -0.141 (no such contribution or training-pattern info is provided in the FACTS top-10 list)"
+ToN,gpt-5-mini,ours,E151,relative size or frequency vs training data,"Claim that ""in most training flows, such a value [packets from server = 0] pushed the flow toward benign"" (training-pattern for packets-from-server is not provided in FACTS)"
+ToN,gpt-5-mini,ours,E153,other,application protocol pushed toward benign with contribution -0.085 (no such contribution or training-position info is provided in FACTS)
+ToN,gpt-5-mini,ours,E153,relative size or frequency vs training data,application protocol stated as 'common among training flows' (FACTS do not give training-position/pattern for L7_PROTO)
+ToN,gpt-5-mini,ours,E153,other,application protocol presented as main counter-evidence (L7_PROTO is not in the REASON SET)
+ToN,gpt-5-mini,ours,E155,relative size or frequency vs training data,The average inter-arrival time from client to server (client packet gap (avg) = 70 ms) was described as 'a mid-range value among training flows' — FACTS do not provide the training position for this feature
+ToN,gpt-5-mini,ours,E155,other,The explanation gives a contribution value for client packet gap (avg) of -0.080 pushing toward benign — this contribution is not present in the provided top-10 TreeSHAP contributions
+ToN,gpt-5-mini,ours,E157,relative size or frequency vs training data,"The maximum inter-arrival time (server packet gap (max) = 8 ms) was described as a mid-range value that pushed this flow toward benign — FACTS do not support that (the reported top-10 feature is the min gap, which pushed toward attack)."
+ToN,gpt-5-mini,ours,E157,other,The explanation cites a contribution of -0.091 for server packet gap (max) — that contribution value is not present in FACTS.
+ToN,gpt-5-mini,ours,E160,relative size or frequency vs training data,application-layer protocol (HTTP) described as 'common among training flows' (FACTS give no training-position/pattern for L7_PROTO)
+ToN,gpt-5-mini,ours,E160,other,application-layer protocol reported with contribution -0.073 (no contribution for L7_PROTO provided in FACTS)
+ToN,gpt-5-mini,ours,E161,relative size or frequency vs training data,statement that the maximum server inter-arrival time (server packet gap max) pushed this flow toward benign (no such feature/contribution appears in FACTS)
+ToN,gpt-5-mini,ours,E161,other,the contribution value -0.113 for server packet gap (max) (this contribution/value is not in the provided top-10)
+ToN,gpt-5-mini,ours,E162,other,bytes from server = 0 bytes (contribution -0.143) — FACTS do not provide a TreeSHAP contribution for bytes from server or the stated contribution value
+ToN,gpt-5-mini,ours,E162,"training pattern (""pushed the same way"")","Claim that 'in most training flows, such a value pushed the same way' for bytes from server — FACTS do not provide the training position or training pattern for bytes from server"
+ToN,gpt-5-mini,ours,E164,other,TTL of the first DNS answer record (FACTS give DNS answer TTL but do not specify 'first')
+ToN,gpt-5-mini,ours,E165,"training pattern (""pushed the same way"")","The server returned 0 bytes ... pushing the flow toward benign; in most training flows, such a value pushed the same way"
+ToN,gpt-5-mini,ours,E165,other,bytes from server = 0 bytes (contribution -0.140)
+ToN,gpt-5-mini,ours,E171,other,statement that client packet gap (avg) = 83 ms was 'main counter-evidence' (this feature is not in the REASON SET/top-10 contributions in FACTS)
+ToN,gpt-5-mini,ours,E171,relative size or frequency vs training data,claim that client packet gap (avg) is a 'mid-range' training-position and that it pushed the flow toward benign (FACTS do not provide that training-position or a contribution for this feature)
+ToN,gpt-5-mini,ours,E175,relative size or frequency vs training data,"application protocol (HTTP / L7_PROTO) described as ""common among training flows"" (training position for this feature is not provided in FACTS)"
+ToN,gpt-5-mini,ours,E178,other,Main counter-evidence: client packet gap (max).
+ToN,gpt-5-mini,ours,E178,relative size or frequency vs training data,"Maximum source-to-destination inter-arrival time was 4 ms, a mid-range value among training flows, pushing this flow toward benign."
+ToN,gpt-5-mini,ours,E178,other,client packet gap (max) contribution -0.123
+ToN,gpt-5-mini,ours,E193,other,application protocol contribution = -0.085 (no contribution for L7_PROTO is provided in FACTS/top-10 list)
+ToN,gpt-5-mini,ours,E193,relative size or frequency vs training data,statement that the application-layer protocol (HTTP nDPI 7) is 'common among training flows' (training-position for L7_PROTO not given in FACTS)
+ToN,gpt-5-mini,ours,E195,relative size or frequency vs training data,"For IP transmissions between 256 and 512 bytes, the value 5 packets was high compared with most training flows"
+ToN,gpt-5-mini,ours,E195,relative size or frequency vs training data,"For IP transmissions between 256 and 512 bytes, the value 5 packets pushed this flow toward benign (as claimed) and contribution -0.156"
+ToN,gpt-5-mini,ours,E205,other,client-side duration pushed toward benign (claim)
+ToN,gpt-5-mini,ours,E205,other,client-side duration contribution = -0.134 (numeric contribution not present in FACTS)
+ToN,gpt-5-mini,ours,E207,other,Claimed contribution for 'bytes from server' (−0.124) is not present in FACTS / top-10 contributions.
+ToN,gpt-5-mini,ours,E207,"training pattern (""pushed the same way"")","Claim that 'bytes from server = 0 bytes' pushed toward benign and 'in most training flows, such a value pushed the same way' is unsupported by the provided training-position/pattern information (no training info for this feature in FACTS)."
+ToN,gpt-5-mini,ours,E210,other,bytes from server presented as 'main counter-evidence' (OUT_BYTES is not in the FACTS REASON SET/top-10 contributions)
+ToN,gpt-5-mini,ours,E210,"training pattern (""pushed the same way"")","Claim that 'in most training flows, such a value [bytes from server = 0 bytes] pushed the same way' (training pattern for OUT_BYTES is not provided in FACTS)"
+ToN,gpt-5-mini,ours,E212,other,server packet gap (max) contributed -0.118 toward benign (no such negative contribution or value is listed in FACTS)
+ToN,gpt-5-mini,ours,E214,relative size or frequency vs training data,"The explanation's claims about client packet gap (avg) (117 ms) — that it is ""a high value compared with most training flows"" and that ""in most training flows, such a value pushed the flow toward benign"" — are not supported by the FACTS (no training position or pattern for this feature was provided)."
+ToN,gpt-5-mini,ours,E214,other,The stated contribution value for client packet gap (avg) of -0.103 is not present in the provided TreeSHAP top-10 contributions in the FACTS.
+ToN,gpt-5-mini,ours,E217,relative size or frequency vs training data,"application protocol was ""common among training flows"" (training position not given in FACTS for this feature)"
+ToN,gpt-5-mini,ours,E217,relative size or frequency vs training data,application protocol pushed this flow toward benign (no contribution for this feature is listed in FACTS)
+ToN,gpt-5-mini,ours,E217,other,"labeling application protocol as the ""main counter-evidence"" (it is not in the REASON SET or top-10 contributions)"
+ToN,gpt-5-mini,ours,E217,other,stated contribution for application protocol (= -0.073) (no such contribution value is provided in FACTS)
+ToN,gpt-5-mini,ours,E219,other,The longest packet (60 bytes) 'pushed toward benign' — FACTS show it pushed toward attack (+0.100).
+ToN,gpt-5-mini,ours,E219,"context-dependent (""in combination with other features"")","Statement that 60 bytes is 'low length compared with most training flows' and that 'in most training flows, such a value pushed toward benign' — FACTS show the training pattern for MAX_IP_PKT_LEN is 'pushed either way' (not 'in most training flows')."
+ToN,gpt-5-mini,ours,E219,other,Labeling the longest packet as a main counter-evidence to the attack decision — FACTS list it among features that pushed toward the decision.
+ToN,gpt-5-mini,ours,E220,relative size or frequency vs training data,"calling the ICMP field value 36,864 a ""NetFlow artifact"" (a cause/interpretation not supported by the FACTS)"
+ToN,gpt-5-mini,ours,E221,other,bytes from server was presented as the main counter-evidence
+ToN,gpt-5-mini,ours,E221,other,bytes from server contribution = -0.133 (no such contribution or value present in FACTS/top-10)
+ToN,gpt-5-mini,ours,E221,relative size or frequency vs training data,statement that such a bytes-from-server value pushed toward benign in most training flows
+ToN,gpt-5-mini,ours,E222,relative size or frequency vs training data,"The minimum time between consecutive client-to-server packets was 7 ms, high compared with most training flows (unsupported by FACTS)"
+ToN,gpt-5-mini,ours,E222,relative size or frequency vs training data,In most training flows such a client packet gap value pushed toward benign (unsupported by FACTS)
+ToN,gpt-5-mini,ours,E222,other,Detail claim: client packet gap (min) contribution = -0.208 (no such contribution listed in FACTS)
+ToN,gpt-5-mini,ours,E227,relative size or frequency vs training data,"calling the ICMP field value ""a NetFlow artifact"""
+ToN,gpt-5-mini,ours,E228,other,The standard deviation of inter-arrival times between server-to-client packets (server packet gap (std)) was presented as a main counter-evidence feature (it is not in the REASON SET).
+ToN,gpt-5-mini,ours,E228,relative size or frequency vs training data,The explanation gives a contribution value -0.055 for server packet gap (std) and claims this high value pushed the flow toward benign (this contribution and direction are not in the FACTS).
+ToN,gpt-5-mini,ours,E230,relative size or frequency vs training data,"claim that the server packet gap value is mid-range (FACTS: DST_TO_SRC_IAT_MIN is in percentiles 92-100, high)"
+ToN,gpt-5-mini,ours,E230,other,claim that server packet gap (max) pushed toward benign with contribution -0.119 (no such contribution or direction in FACTS)
+ToN,gpt-5-mini,ours,E231,"training pattern (""pushed the same way"")","The server returned 0 bytes pushing the flow toward benign; in most training flows, such a value pushed the same way (claim about OUT_BYTES not supported by FACTS/top-10)"
+ToN,gpt-5-mini,ours,E233,other,Claim that the maximum server packet gap (server packet gap (max)) was a counter-evidence with contribution -0.159 (no such feature or contribution appears in the provided top-10 contributions or REASON SET)
+ToN,gpt-5-mini,ours,E233,other,Statement that server packet gap (max) was the 'Main counter-evidence'
+ToN,gpt-5-mini,ours,E235,relative size or frequency vs training data,"The average inter-arrival time from client to server (166 ms) is described as 'a high value compared with most training flows' and 'in most training flows, such a value pushed the flow toward benign' — FACTS do not provide training-position or training-pattern info for this feature, nor a contribution of -0.166."
+ToN,gpt-5-mini,ours,E237,other,application protocol (HTTP) stated with contribution -0.081 (not present in the FACTS top-10 contributions)
+ToN,gpt-5-mini,ours,E237,relative size or frequency vs training data,application protocol described as 'common among training flows' (training-position/pattern for application protocol is not provided in FACTS)
+ToN,gpt-5-mini,ours,E237,other,application protocol presented as the 'main counter-evidence' (application protocol is not in the REASON SET / top-10 contributions)
+ToN,gpt-5-mini,ours,E239,relative size or frequency vs training data,"ICMP field value 24,576 described as ""a NetFlow artifact"""
+ToN,gpt-5-mini,ours,E239,relative size or frequency vs training data,"client TCP window described as ""mid-range among training flows"""
+ToN,gpt-5-mini,ours,E239,other,client TCP window contribution = -0.244 (no contribution for this feature is given in FACTS)
+ToN,gemini-3.8-flash,ours,E002,"training pattern (""pushed the same way"")","Maximum source-to-destination inter-arrival time was 3 ms, a mid-range value among training flows, pushing this flow toward benign; in most training flows, such a value pushed the same way."
+ToN,gemini-3.8-flash,ours,E008,relative size or frequency vs training data,application protocol [L7_PROTO] was common among training flows
+ToN,gemini-3.8-flash,ours,E008,other,application protocol [L7_PROTO] had contribution -0.056 and pushed toward benign
+ToN,gemini-3.8-flash,ours,E009,other,"TCP flags is not in the top 10 contributions and its contribution (-0.193), effect toward benign, and training pattern are unsupported by FACTS"
+ToN,gemini-3.8-flash,ours,E016,relative size or frequency vs training data,application protocol: common among training flows and contribution -0.069 not supported by FACTS
+ToN,gemini-3.8-flash,ours,E020,relative size or frequency vs training data,The claim that the ICMP field value is a NetFlow artifact in a non-ICMP flow.
+ToN,gemini-3.8-flash,ours,E023,relative size or frequency vs training data,application protocol training position (common among training flows) is not supported by FACTS
+ToN,gemini-3.8-flash,ours,E023,other,application protocol TreeSHAP contribution value (-0.085) is not supported by FACTS
+ToN,gemini-3.8-flash,ours,E027,other,server packet gap (std) contribution -0.044 is not in the top 10 contributions provided in FACTS
+ToN,gemini-3.8-flash,ours,E027,relative size or frequency vs training data,training position/pattern claims for server packet gap (std) ('high value') are not supported by FACTS
+ToN,gemini-3.8-flash,ours,E047,relative size or frequency vs training data,"The application-layer protocol detected by nDPI was HTTP (nDPI 7), common among training flows; it pushed this flow toward benign."
+ToN,gemini-3.8-flash,ours,E047,other,application protocol = HTTP (nDPI 7) (contribution -0.085)
+ToN,gemini-3.8-flash,ours,E049,relative size or frequency vs training data,application protocol pushed this flow toward benign
+ToN,gemini-3.8-flash,ours,E049,relative size or frequency vs training data,application protocol was common among training flows
+ToN,gemini-3.8-flash,ours,E049,other,application protocol contribution -0.052
+ToN,gemini-3.8-flash,ours,E053,other,application protocol (nDPI 7) contribution of -0.085
+ToN,gemini-3.8-flash,ours,E053,relative size or frequency vs training data,application protocol being common among training flows
+ToN,gemini-3.8-flash,ours,E056,relative size or frequency vs training data,"in a non-ICMP flow, a NetFlow artifact"
+ToN,gemini-3.8-flash,ours,E058,relative size or frequency vs training data,"application-layer protocol detected by nDPI was HTTP (nDPI 7), common among training flows; it pushed this flow toward benign"
+ToN,gemini-3.8-flash,ours,E058,other,application protocol = HTTP (nDPI 7) (contribution -0.069)
+ToN,gemini-3.8-flash,ours,E059,relative size or frequency vs training data,"packets of 256-512 bytes: training position/pattern claims ('was high compared with most training flows and pushed this flow toward benign, as in most training flows') and contribution score (-0.156) are not provided in FACTS"
+ToN,gemini-3.8-flash,ours,E062,relative size or frequency vs training data,"server packet gap (max) has contribution -0.129, is mid-range, and pushed toward benign in most training flows"
+ToN,gemini-3.8-flash,ours,E066,relative size or frequency vs training data,a NetFlow artifact
+ToN,gemini-3.8-flash,ours,E080,"training pattern (""pushed the same way"")","server packet gap (max) has contribution -0.101, is mid-range, pushed toward benign, and pushed the same way in most training flows (not in top 10 TreeSHAP evidence)"
+ToN,gemini-3.8-flash,ours,E085,"training pattern (""pushed the same way"")","TCP flags is not listed among the Top 10 contributions in FACTS, so statements about its contribution (-0.277) and training pattern ('In most training flows, such a value pushed the same way') are unsupported."
+ToN,gemini-3.8-flash,ours,E088,"context-dependent (""in combination with other features"")","The standard deviation of inter-arrival times between server-to-client packets was 151 ms; in combination with other features, this high value pushed this flow toward benign."
+ToN,gemini-3.8-flash,ours,E088,other,server packet gap (std) = 151 ms (contribution -0.055)
+ToN,gemini-3.8-flash,ours,E099,relative size or frequency vs training data,application protocol is common among training flows and had contribution -0.078 (not supported by FACTS top 10 TreeSHAP details)
+ToN,gemini-3.8-flash,ours,E103,other,server packet gap (max) contributed -0.097 or pushed toward benign with specific training pattern/position
+ToN,gemini-3.8-flash,ours,E106,relative size or frequency vs training data,application protocol pushed this flow toward benign with contribution -0.073 (not in top 10 contributions / not supported by FACTS)
+ToN,gemini-3.8-flash,ours,E106,relative size or frequency vs training data,application protocol was common among training flows
+ToN,gemini-3.8-flash,ours,E112,relative size or frequency vs training data,a NetFlow artifact
+ToN,gemini-3.8-flash,ours,E122,relative size or frequency vs training data,application-layer protocol HTTP (nDPI 7) is common among training flows
+ToN,gemini-3.8-flash,ours,E122,other,application protocol contribution -0.076
+ToN,gemini-3.8-flash,ours,E123,other,The application protocol contribution (-0.077) and its counter-evidence role/training position are not provided in FACTS top 10 contributions.
+ToN,gemini-3.8-flash,ours,E124,other,server packet gap (std) pushed toward benign with contribution -0.044 (not in top 10 contributions/FACTS)
+ToN,gemini-3.8-flash,ours,E126,relative size or frequency vs training data,application protocol is common among training flows
+ToN,gemini-3.8-flash,ours,E126,relative size or frequency vs training data,application protocol pushed this flow toward benign (contribution -0.074)
+ToN,gemini-3.8-flash,ours,E132,relative size or frequency vs training data,packets of 256-512 bytes pushed this flow toward benign
+ToN,gemini-3.8-flash,ours,E132,relative size or frequency vs training data,packets of 256-512 bytes was high compared with most training flows
+ToN,gemini-3.8-flash,ours,E132,relative size or frequency vs training data,packets of 256-512 bytes pushed toward benign as in most training flows
+ToN,gemini-3.8-flash,ours,E132,other,packets of 256-512 bytes had contribution -0.173
+ToN,gemini-3.8-flash,ours,E146,relative size or frequency vs training data,"The application-layer protocol detected by nDPI was HTTP (nDPI 7), common among training flows; it pushed this flow toward benign"
+ToN,gemini-3.8-flash,ours,E146,other,application protocol = HTTP (nDPI 7) (contribution -0.072)
+ToN,gemini-3.8-flash,ours,E151,other,packets from server was main counter-evidence (contribution -0.141 is not among the top 10 contributions in FACTS)
+ToN,gemini-3.8-flash,ours,E151,relative size or frequency vs training data,"for packets from server = 0, in most training flows such a value pushed the flow toward benign (not supported by FACTS)"
+ToN,gemini-3.8-flash,ours,E153,relative size or frequency vs training data,application protocol [L7_PROTO] pushed this flow toward benign with contribution -0.085 and is common among training flows
+ToN,gemini-3.8-flash,ours,E155,relative size or frequency vs training data,client packet gap (avg) is main counter-evidence / pushed toward benign with contribution -0.080 and mid-range training position
+ToN,gemini-3.8-flash,ours,E157,relative size or frequency vs training data,server packet gap (max) was mid-range and pushed toward benign with contribution -0.091 (server packet gap (max) is not among the top 10 features)
+ToN,gemini-3.8-flash,ours,E160,relative size or frequency vs training data,application protocol HTTP (nDPI 7) common among training flows
+ToN,gemini-3.8-flash,ours,E160,other,application protocol contribution -0.073
+ToN,gemini-3.8-flash,ours,E161,"training pattern (""pushed the same way"")","server packet gap (max) has contribution -0.113, is a mid-range value, pushed toward benign, and pushed the same way in most training flows (feature not in top 10 evidence)"
+ToN,gemini-3.8-flash,ours,E162,other,"bytes from server (contribution -0.143, training position, and training pattern) is not supported by FACTS"
+ToN,gemini-3.8-flash,ours,E165,"training pattern (""pushed the same way"")","bytes from server pushed the flow toward benign with contribution -0.140, a low amount for this feature, and in most training flows pushed the same way (feature not present in top 10 TreeSHAP contributions in FACTS)"
+ToN,gemini-3.8-flash,ours,E171,other,client packet gap (avg) [SRC_TO_DST_IAT_AVG] contribution -0.090 and training position/pattern claims are not supported by the top 10 facts
+ToN,gemini-3.8-flash,ours,E175,other,The application protocol contribution (-0.078) is not in FACTS.
+ToN,gemini-3.8-flash,ours,E175,relative size or frequency vs training data,The training position for application protocol (common among training flows) is not in FACTS.
+ToN,gemini-3.8-flash,ours,E178,other,client packet gap (max) has contribution -0.123
+ToN,gemini-3.8-flash,ours,E178,relative size or frequency vs training data,client packet gap (max) is a mid-range value among training flows
+ToN,gemini-3.8-flash,ours,E178,"training pattern (""pushed the same way"")","client packet gap (max): in most training flows, such a value pushed the same way"
+ToN,gemini-3.8-flash,ours,E178,relative size or frequency vs training data,client packet gap (max) pushed this flow toward benign
+ToN,gemini-3.8-flash,ours,E193,relative size or frequency vs training data,application protocol [L7_PROTO] = HTTP (nDPI 7) (contribution -0.085) and its training position (common among training flows) are not present in the model's evidence (Top 10 contributions)
+ToN,gemini-3.8-flash,ours,E195,relative size or frequency vs training data,"packets of 256-512 bytes: claims regarding training position (high compared with most training flows), training pattern (as in most training flows), and contribution (-0.156) are unsupported by FACTS (not in top 10 TreeSHAP contributions)"
+ToN,gemini-3.8-flash,ours,E205,other,client-side duration / contribution -0.134 is not among the top 10 contributions in FACTS
+ToN,gemini-3.8-flash,ours,E207,other,"bytes from server: training position, training pattern, and TreeSHAP contribution are not present in FACTS"
+ToN,gemini-3.8-flash,ours,E210,other,bytes from server is main counter-evidence (not in top 10)
+ToN,gemini-3.8-flash,ours,E210,"training pattern (""pushed the same way"")","bytes from server: a low amount for this feature, pushing the flow toward benign; in most training flows, such a value pushed the same way (not in top 10 contributions/training data in FACTS)"
+ToN,gemini-3.8-flash,ours,E210,other,bytes from server contribution -0.125 (not in FACTS)
+ToN,gemini-3.8-flash,ours,E212,other,server packet gap (max) contributed -0.118 and pushed toward benign (not among top 10 features / no evidence provided in FACTS)
+ToN,gemini-3.8-flash,ours,E212,"training pattern (""pushed the same way"")",server packet gap (max) is a mid-range value and in most training flows such a value pushed the same way (no training position/pattern provided in FACTS)
+ToN,gemini-3.8-flash,ours,E214,other,client packet gap (avg) [SRC_TO_DST_IAT_AVG] is not in the Top 10 contributions
+ToN,gemini-3.8-flash,ours,E214,relative size or frequency vs training data,"statements about client packet gap (avg) training position ('high value compared with most training flows'), training pattern ('in most training flows, such a value pushed the flow toward benign'), and SHAP contribution (-0.103) are not in FACTS"
+ToN,gemini-3.8-flash,ours,E217,relative size or frequency vs training data,"application-layer protocol detected by nDPI was HTTP (nDPI 7), common among training flows; it pushed this flow toward benign"
+ToN,gemini-3.8-flash,ours,E217,other,application protocol = HTTP (nDPI 7) (contribution -0.073)
+ToN,gemini-3.8-flash,ours,E219,other,longest packet pushed toward benign with contribution -0.082 and training pattern/position claims
+ToN,gemini-3.8-flash,ours,E220,relative size or frequency vs training data,The claim that the ICMP field value is 'a NetFlow artifact' in a non-ICMP flow is an unsupported cause/interpretation not found in FACTS.
+ToN,gemini-3.8-flash,ours,E221,"training pattern (""pushed the same way"")","bytes from server = 0 bytes (contribution -0.133), a low amount for this feature, pushing the flow toward benign; in most training flows, such a value pushed the same way"
+ToN,gemini-3.8-flash,ours,E222,relative size or frequency vs training data,client packet gap (min) was high compared with most training flows
+ToN,gemini-3.8-flash,ours,E222,relative size or frequency vs training data,in most training flows client packet gap (min) pushed toward benign
+ToN,gemini-3.8-flash,ours,E222,other,client packet gap (min) had contribution -0.208
+ToN,gemini-3.8-flash,ours,E227,relative size or frequency vs training data,The claim that the ICMP field value is a 'NetFlow artifact' is unsupported by the facts.
+ToN,gemini-3.8-flash,ours,E228,relative size or frequency vs training data,server packet gap (std) pushed this flow toward benign
+ToN,gemini-3.8-flash,ours,E228,other,server packet gap (std) had contribution -0.055
+ToN,gemini-3.8-flash,ours,E228,relative size or frequency vs training data,server packet gap (std) was a high value
+ToN,gemini-3.8-flash,ours,E230,"training pattern (""pushed the same way"")","server packet gap (max) [DST_TO_SRC_IAT_MAX] = 8 ms, a mid-range value that pushed this flow toward benign; in most training flows, such a value pushed the same way (not in top 10 contributions; training position/pattern not provided in FACTS)"
+ToN,gemini-3.8-flash,ours,E230,other,server packet gap (max) contribution -0.119 (not in top 10 TreeSHAP contributions in FACTS)
+ToN,gemini-3.8-flash,ours,E231,"training pattern (""pushed the same way"")","bytes from server is not in the top 10 TreeSHAP contributions, so statements about its contribution (-0.134), training position (low amount), and training pattern (in most training flows pushed the same way) are unsupported"
+ToN,gemini-3.8-flash,ours,E233,relative size or frequency vs training data,"server packet gap (max) contribution -0.159, training position (mid-range), and training pattern are not in FACTS"
+ToN,gemini-3.8-flash,ours,E235,relative size or frequency vs training data,"client packet gap (avg) [SRC_TO_DST_IAT_AVG] is main counter-evidence, a high value compared with most training flows, and in most training flows such a value pushed toward benign (training position/pattern and contribution not in top 10 facts)"
+ToN,gemini-3.8-flash,ours,E237,relative size or frequency vs training data,"application protocol (L7_PROTO) contribution -0.081, training position: common, or push toward benign is not in the Top 10 contributions list in FACTS"
+ToN,gemini-3.8-flash,ours,E239,relative size or frequency vs training data,a NetFlow artifact
+ToN,gemini-3.8-flash,ours,E239,relative size or frequency vs training data,"client TCP window: contribution -0.244, mid-range among training flows, in most training flows pushed toward benign"
+CIC,gpt-5-mini,ours,E001,other,Minimum TTL presented as 'main counter-evidence' (not in the REASON SET)
+CIC,gpt-5-mini,ours,E001,relative size or frequency vs training data,Claim that the minimum TTL 'in most training flows ... pushed the flow toward benign' (training pattern for minimum TTL not provided)
+CIC,gpt-5-mini,ours,E001,other,Stated minimum TTL contribution = -0.227 (no such TreeSHAP value provided in FACTS)
+CIC,gpt-5-mini,ours,E010,relative size or frequency vs training data,The smallest IP TTL (minimum TTL / MIN_TTL) pushed the flow toward benign (contribution -0.228).
+CIC,gpt-5-mini,ours,E010,other,The explanation labels minimum TTL as the main counter-evidence (minimum TTL is not in the REASON SET).
+CIC,gpt-5-mini,ours,E010,relative size or frequency vs training data,The claim that the minimum TTL value was 'low compared with most training flows' and that its training-pattern pushed that way (training position/pattern for MIN_TTL not provided in FACTS).
+CIC,gpt-5-mini,ours,E015,other,client TCP flags contribution = -0.235 (no such contribution listed in FACTS)
+CIC,gpt-5-mini,ours,E015,other,client TCP flags pushed toward benign / listed as main counter-evidence (TCP flags are not in the REASON SET or top-10 contributions)
+CIC,gpt-5-mini,ours,E015,relative size or frequency vs training data,statement that such TCP flag values are seen 'occasionally' in training flows (training position/pattern for TCP flags not provided in FACTS)
+CIC,gpt-5-mini,ours,E025,relative size or frequency vs training data,The server returned 10.8 kB ... a high volume compared with most training flows
+CIC,gpt-5-mini,ours,E025,"training pattern (""pushed the same way"")",bytes from server pushed the same way toward benign in most training flows
+CIC,gpt-5-mini,ours,E025,other,bytes from server (OUT_BYTES) shown with contribution -0.244 (not present in FACTS top-10)
+CIC,gpt-5-mini,ours,E026,relative size or frequency vs training data,The server returned 13.2 kB ... a high volume compared with most training flows
+CIC,gpt-5-mini,ours,E026,relative size or frequency vs training data,bytes from server pushed toward benign in most training flows (and contribution -0.254)
+CIC,gpt-5-mini,ours,E028,other,"The application-layer protocol was ""detected by deep packet inspection"" (FACTS give the L7_PROTO value but do not state how it was determined)"
+CIC,gpt-5-mini,ours,E029,other,TCP flags (FIN+SYN+PSH+ACK) given as counter-evidence with contribution -0.129 / described as pushing toward benign (no such contribution or negative push is present in the FACTS top-10 list)
+CIC,gpt-5-mini,ours,E031,relative size or frequency vs training data,TCP flags (FIN+SYN+RST+PSH+ACK) are stated to have contribution -0.136 and to have pushed the flow toward benign; FACTS do not report TCP_FLAGS contribution or its sign or that numeric value.
+CIC,gpt-5-mini,ours,E033,other,The application-layer protocol was 'detected by deep packet inspection' (FACTS only give L7_PROTO = AMAZON_AWS (nDPI 265); DPI detection is not stated)
+CIC,gpt-5-mini,ours,E034,other,client packet gap (min) asserted contribution -0.212 (not present in FACTS top-10 contributions)
+CIC,gpt-5-mini,ours,E034,relative size or frequency vs training data,statement that the minimum inter-arrival time (client packet gap min = 1 ms) is a 'mid-range' training position and that it pushed toward benign (no training position/pattern provided in FACTS)
+CIC,gpt-5-mini,ours,E041,other,client packet gap (min) = 0 ms claimed contribution -0.234 (no contribution for this feature is listed in FACTS top-10)
+CIC,gpt-5-mini,ours,E041,relative size or frequency vs training data,client packet gap (min) described as a mid-range training position (FACTS do not provide a training position or pattern for this feature)
+CIC,gpt-5-mini,ours,E041,other,client packet gap (min) labelled as 'Main counter-evidence' (FACTS do not list this feature among the top-10 contributions)
+CIC,gpt-5-mini,ours,E044,other,client TCP flags: claimed contribution -0.204 (no contribution for this feature is given in FACTS top-10)
+CIC,gpt-5-mini,ours,E044,relative size or frequency vs training data,client TCP flags: claimed it 'pushed the flow toward benign' (FACTS do not list this feature in the REASON SET or top-10 contributions)
+CIC,gpt-5-mini,ours,E044,relative size or frequency vs training data,client TCP flags: 'Such values are seen occasionally among training flows.' (FACTS provide no training-position/pattern info for TCP flags)
+CIC,gpt-5-mini,ours,E051,relative size or frequency vs training data,The minimum inter-arrival time between consecutive client-to-server packets was 1 ms ... (contribution -0.232) and that this mid-range value pushed toward benign.
+CIC,gpt-5-mini,ours,E053,other,The explanation's claim that TCP flags (FIN+SYN+PSH+ACK) were 'main counter-evidence' (i.e. a reason) is not supported by FACTS
+CIC,gpt-5-mini,ours,E053,other,The stated contribution value for TCP flags (-0.227) is not present in the FACTS and therefore unsupported
+CIC,gpt-5-mini,ours,E053,relative size or frequency vs training data,The claim that the TCP flags pushed the flow toward benign is not supported by the provided TreeSHAP contributions
+CIC,gpt-5-mini,ours,E067,other,minimum TTL contribution -0.228 (not listed in the provided top-10 contributions)
+CIC,gpt-5-mini,ours,E067,other,claim that minimum TTL was 'main counter-evidence' (minimum TTL is not in the REASON SET)
+CIC,gpt-5-mini,ours,E067,relative size or frequency vs training data,statement that in most training flows the minimum TTL value pushed toward benign (no training-position/pattern given for minimum TTL in FACTS)
+CIC,gpt-5-mini,ours,E077,relative size or frequency vs training data,The client's TCP flags were FIN+SYN+PSH+ACK; this pushed the flow toward benign.
+CIC,gpt-5-mini,ours,E077,relative size or frequency vs training data,The client's TCP flags are described as 'seen occasionally among training flows'.
+CIC,gpt-5-mini,ours,E078,relative size or frequency vs training data,"Claim that TTL 0 (IP TTL) ""pushed the flow toward attack"" in most training flows (contradicted by the facts for minimum TTL)"
+CIC,gpt-5-mini,ours,E079,other,Main counter-evidence: minimum TTL
+CIC,gpt-5-mini,ours,E079,relative size or frequency vs training data,"The smallest IP TTL seen in the flow was TTL 63 ... in most training flows, such a value pushed the flow toward benign"
+CIC,gpt-5-mini,ours,E079,other,minimum TTL contribution -0.227 (claiming a numeric contribution not present in FACTS)
+CIC,gpt-5-mini,ours,E081,relative size or frequency vs training data,"stating the minimum client inter-arrival time (1 ms) is ""mid-range"" (training positions do not support this judgment)"
+CIC,gpt-5-mini,ours,E081,other,assigning a contribution of -0.199 to client packet gap (min) (no such contribution is in FACTS)
+CIC,gpt-5-mini,ours,E081,other,"calling client packet gap (min) the ""main counter-evidence"" (the REASON SET does not include this feature)"
+CIC,gpt-5-mini,ours,E089,relative size or frequency vs training data,"The smallest IP TTL (minimum TTL) was ""low compared with most training flows"""
+CIC,gpt-5-mini,ours,E089,relative size or frequency vs training data,"The smallest IP TTL (minimum TTL) ""pushed the flow toward benign"""
+CIC,gpt-5-mini,ours,E089,other,minimum TTL contribution -0.228 (numeric contribution for minimum TTL is not provided in FACTS)
+CIC,gpt-5-mini,ours,E089,other,"Calling minimum TTL the ""main counter-evidence"""
+CIC,gpt-5-mini,ours,E094,other,ICMP type/code presented as a main counter-evidence feature (ICMP is not in the top-10 REASON SET)
+CIC,gpt-5-mini,ours,E094,other,stated ICMP contribution -0.234 (no such contribution value or feature contribution is given in FACTS)
+CIC,gpt-5-mini,ours,E094,relative size or frequency vs training data,"claim that the ICMP type/code value is ""not among the listed values"" and that it pushed the flow toward benign (training-position/pattern for ICMP not provided in FACTS)"
+CIC,gpt-5-mini,ours,E097,other,minimum TTL = TTL 63 had contribution -0.228 (claiming a specific negative contribution not present in FACTS top-10 list)
+CIC,gpt-5-mini,ours,E097,relative size or frequency vs training data,the smallest IP TTL (TTL 63) 'in most training flows pushed the flow toward benign' (training pattern for MIN_TTL not provided in FACTS)
+CIC,gpt-5-mini,ours,E100,other,minimum TTL presented with contribution -0.227 (no such contribution or feature in FACTS top-10)
+CIC,gpt-5-mini,ours,E100,relative size or frequency vs training data,statement that the smallest IP TTL 'in most training flows ... pushed the flow toward benign' (FACTS do not report training pattern or contribution for minimum TTL)
+CIC,gpt-5-mini,ours,E106,relative size or frequency vs training data,The smallest IP TTL (minimum TTL) pushed toward benign (training pattern not provided for this feature among the top contributors).
+CIC,gpt-5-mini,ours,E106,other,Stated contribution for minimum TTL = -0.227 (no contribution for minimum TTL is provided in the FACTS top-10 list).
+CIC,gpt-5-mini,ours,E107,"training pattern (""pushed the same way"")","The server returned 12.0 kB ... in most training flows, such a value pushed the same way toward benign"
+CIC,gpt-5-mini,ours,E107,other,bytes from server contribution -0.222 (contribution value not present in FACTS)
+CIC,gpt-5-mini,ours,E108,relative size or frequency vs training data,The minimum inter-arrival time between consecutive client-to-server packets (21 ms) pushed this flow toward benign (contribution -0.148)
+CIC,gpt-5-mini,ours,E108,other,client packet gap (min) listed as a top contributor/counter-evidence
+CIC,gpt-5-mini,ours,E114,relative size or frequency vs training data,Claim that the source-to-destination/client byte rate (88 bytes/s) is 'high compared with most training flows' (FACTS provide no training position for this feature).
+CIC,gpt-5-mini,ours,E114,relative size or frequency vs training data,Claim that such a client byte rate 'in most training flows... pushed toward benign' (FACTS do not provide this training pattern for that feature).
+CIC,gpt-5-mini,ours,E114,other,Reported contribution for client byte rate = -0.234 (this contribution/value is not present in the FACTS top-10 list).
+CIC,gemini-3.8-flash,ours,E001,relative size or frequency vs training data,"The smallest IP TTL seen in the flow was TTL 63, low compared with most training flows; in most training flows, such a value pushed the flow toward benign."
+CIC,gemini-3.8-flash,ours,E001,other,minimum TTL = TTL 63 (contribution -0.227)
+CIC,gemini-3.8-flash,ours,E010,other,minimum TTL pushed toward benign / contribution -0.228 (not present in Top 10 contributions in FACTS)
+CIC,gemini-3.8-flash,ours,E015,relative size or frequency vs training data,"client TCP flags contribution and training information (-0.235, seen occasionally among training flows, counter-evidence)"
+CIC,gemini-3.8-flash,ours,E025,relative size or frequency vs training data,"bytes from server: contribution -0.244, high volume compared with most training flows, and training pattern claiming it pushed toward benign in most training flows"
+CIC,gemini-3.8-flash,ours,E026,relative size or frequency vs training data,"bytes from server is main counter-evidence (or pushed toward benign with contribution -0.254, high volume compared with most training flows, and in most training flows such a value pushed toward benign)"
+CIC,gemini-3.8-flash,ours,E029,other,The contribution of TCP flags (contribution -0.129) is not supported by FACTS
+CIC,gemini-3.8-flash,ours,E031,other,The claim that TCP flags had contribution -0.136 and pushed toward benign is not supported by FACTS (not in the top 10 contributions).
+CIC,gemini-3.8-flash,ours,E034,relative size or frequency vs training data,client packet gap (min) pushed this flow toward benign with contribution -0.212
+CIC,gemini-3.8-flash,ours,E034,relative size or frequency vs training data,client packet gap (min) was a mid-range value compared with training flows
+CIC,gemini-3.8-flash,ours,E041,relative size or frequency vs training data,The claim that client packet gap (min) was a mid-range value with a contribution of -0.234 is not supported by FACTS (it is not in the top 10 contributions).
+CIC,gemini-3.8-flash,ours,E044,other,client TCP flags contribution -0.204 is not supported by FACTS
+CIC,gemini-3.8-flash,ours,E044,relative size or frequency vs training data,client TCP flags seen occasionally among training flows is not supported by FACTS
+CIC,gemini-3.8-flash,ours,E051,relative size or frequency vs training data,client packet gap (min) pushed this flow toward benign / contribution -0.232 (not in top 10 TreeSHAP contributions in FACTS)
+CIC,gemini-3.8-flash,ours,E051,relative size or frequency vs training data,client packet gap (min) was a mid-range value compared with most training flows (training position not provided in FACTS)
+CIC,gemini-3.8-flash,ours,E053,other,TCP flags contribution value -0.227 (not listed in model evidence)
+CIC,gemini-3.8-flash,ours,E067,other,Main counter-evidence: minimum TTL
+CIC,gemini-3.8-flash,ours,E067,relative size or frequency vs training data,"minimum TTL was low compared with most training flows; in most training flows, such a value pushed the flow toward benign"
+CIC,gemini-3.8-flash,ours,E067,other,minimum TTL = TTL 63 (contribution -0.228)
+CIC,gemini-3.8-flash,ours,E077,other,client TCP flags contribution -0.227 is not listed in FACTS
+CIC,gemini-3.8-flash,ours,E077,relative size or frequency vs training data,client TCP flags seen occasionally among training flows is not supported by FACTS
+CIC,gemini-3.8-flash,ours,E079,other,minimum TTL is counter-evidence with contribution -0.227 and training pattern pushing toward benign (minimum TTL is not among the top 10 contributions in FACTS)
+CIC,gemini-3.8-flash,ours,E081,relative size or frequency vs training data,"client packet gap (min) had contribution -0.199, was mid-range, and pushed toward benign"
+CIC,gemini-3.8-flash,ours,E089,other,"Statements about minimum TTL (contribution -0.228, pushed toward benign, training pattern) are not supported by FACTS"
+CIC,gemini-3.8-flash,ours,E094,other,ICMP type/code field contribution -0.234 and its training pattern/position claims are not supported by the FACTS provided in the top 10 contributions
+CIC,gemini-3.8-flash,ours,E097,other,minimum TTL is main counter-evidence
+CIC,gemini-3.8-flash,ours,E097,other,minimum TTL contribution -0.228
+CIC,gemini-3.8-flash,ours,E097,relative size or frequency vs training data,"in most training flows, minimum TTL pushed the flow toward benign"
+CIC,gemini-3.8-flash,ours,E100,relative size or frequency vs training data,"The smallest IP TTL seen in the flow was TTL 63, low compared with most training flows; in most training flows, such a value pushed the flow toward benign."
+CIC,gemini-3.8-flash,ours,E100,other,minimum TTL = TTL 63 (contribution -0.227)
+CIC,gemini-3.8-flash,ours,E100,other,Main counter-evidence: minimum TTL.
+CIC,gemini-3.8-flash,ours,E106,other,minimum TTL (contribution -0.227) and its training position/pattern are not supported by FACTS (not in top 10 contributions)
+CIC,gemini-3.8-flash,ours,E107,other,"bytes from server is not among the top 10 contributions and its training position, training pattern, and exact contribution (-0.222) are unsupported by FACTS"
+CIC,gemini-3.8-flash,ours,E108,other,client packet gap (min) was in the top 10 contributions or counter-evidence (it is not in the top 10 contributions)
+CIC,gemini-3.8-flash,ours,E108,relative size or frequency vs training data,"client packet gap (min) contribution + details (-0.148, mid-range value)"
+CIC,gemini-3.8-flash,ours,E114,other,client byte rate (contribution -0.234) is not among the top 10 contributions and its contribution/training stats are unsupported by FACTS
+CIC,gemini-3.8-flash,ours,E114,relative size or frequency vs training data,source-to-destination throughput / client byte rate described as high compared with most training flows and pushing toward benign in most training flows without support in FACTS

@@ -1,0 +1,6 @@
+judge,method,n,correct,correct_evidence_aware
+google/gemini-3.8-flash,6b,120,0.7916666666666666,0.7916666666666666
+google/gemini-3.8-flash,ours,120,0.8,0.8
+openai/gpt-5-mini,6b,120,0.5333333333333333,0.6583333333333333
+openai/gpt-5-mini,F5_decoded,120,0.7416666666666667,0.7833333333333333
+openai/gpt-5-mini,ours,120,0.675,0.775

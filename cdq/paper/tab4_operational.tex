@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Operational cost per alert. Deterministic methods: on-device latency (batch 1, one CPU thread, prediction + TreeSHAP + text). LLM methods: end-to-end API time. Identical: share of alerts whose explanation is the same in two runs. Ours: payload 145 B.}
+\label{tab:operational}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Latency p50 & Latency p95 & USD / 1k alerts & Identical (\%) & Words \\
+\midrule
+TreeSHAP only (no text) & 4.13 ms & -- & 0.00 & -- & -- \\
+Ours (compiled bank) & 4.35 ms & -- & 0.00 & 100 & 151 \\
+Templates, decoded & 4.29 ms & -- & 0.00 & 100 & 80 \\
+Templates, raw & 4.28 ms & -- & 0.00 & 100 & 44 \\
+Runtime narrator (6b) & 44.9 s & 90.0 s & 27.06 & 0 & 121 \\
+Runtime narrator, no reasoning & 3.1 s & 4.3 s & 1.92 & 0 & 108 \\
+Explingo narrator & 2.0 s & 3.0 s & 0.73 & 0 & 74 \\
+eX-NIDS, basic & 7.4 s & 11.3 s & 4.58 & 0 & 485 \\
+eX-NIDS, augmented & 8.0 s & 11.6 s & 7.48 & 0 & 546 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,1 @@
+{"method": "6b", "eval_id": "E106", "verdict": {"decision_correct": true, "value_errors": [], "direction_errors": [], "unsupported_reasons": ["minimum TTL (MIN_TTL)"], "unsupported_claims": ["The smallest IP time-to-live (MIN_TTL) pushed toward benign"], "accuracy": 4, "completeness": 4, "fluency": 4}, "judge_missing": false, "tries": 1, "cost": 0.002319, "provider": "OpenAI"}

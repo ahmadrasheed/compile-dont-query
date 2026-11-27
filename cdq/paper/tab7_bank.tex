@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Offline phrase-bank compilation (generator: DeepSeek V4 Pro; auditor: another model family).}
+\label{tab:bank}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Property & NF-ToN-IoT-v3 & NF-CSE-CIC-IDS2018-v3 \\
+\midrule
+Keys (feature, interval, direction) & 721 & 725 \\
+Pass at round 1 (deterministic checks) & 65.7\% & 60.0\% \\
+Pass after rewrites (full re-check, v3.3) & 721 / 721 & 725 / 725 \\
+Critical issues after semantic audit & 0 & 0 \\
+Exact model thresholds in LLM inputs & 0 & 0 \\
+Device bank size (JSON / gzip) & 192 KB / 9.3 KB & 198 KB / 9.7 KB \\
+Build + audit cost (one-time) & $\approx$\$2.2 & \$2.26 \\
+Payload per alert & $\approx$145 B & $\approx$144 B \\
+\bottomrule
+\end{tabular}
+\end{table}

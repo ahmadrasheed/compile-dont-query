@@ -1,0 +1,113 @@
+{
+ "created_utc": "20261114T203518Z",
+ "family": 6,
+ "model": "deepseek/deepseek-v4-pro-0813",
+ "temperature": 0.0,
+ "max_tokens": 16000,
+ "repetitions": 2,
+ "workers": 4,
+ "provider_pinned": "DigitalOcean",
+ "providers_served": {
+  "DigitalOcean": 400
+ },
+ "reasoning_disabled_probe": {
+  "reasoning_tokens": 0,
+  "completion_tokens": 6
+ },
+ "variants": {
+  "6a": "Explingo-faithful: authors' NARRATOR prompt (Base Prompt 1, zero-shot) assembled from https://github.com/sibyl-dev/Explingo.git@dd41e3462a3176c8f0fd1ff90e18339b8ce5d942 (narrator.py, parsed with ast); context \"The ML model predicts whether a network flow is an attack\"; format \"(feature_name, feature_value, SHAP feature contribution)\"; deviation: evidence = our 4 items (3 supporting + 1 opposing) instead of top-N by |SHAP|, sorted by |SHAP| as in Explingo",
+  "6b": "matched-input narrator: same per-key information and grounding rules as our bank, called per alert at runtime, one call, no verification or regeneration (decisive comparison for the non-inferiority hypothesis)",
+  "6a_fast / 6b_fast": "same as 6a / 6b with reasoning disabled (OpenRouter reasoning.enabled = false): best-latency direction of the baseline"
+ },
+ "checks_note": "regex checks are a screening tool, not the evaluation metric; fixed version ignores feature-name superlatives (largest/smallest/longest/shortest/maximum/minimum) and the noun indicator(s); official quality scoring = humans + calibrated judge",
+ "latency_note": "end-to-end API wall time per call; 4 parallel workers; first 168 calls of 6a/6b reused from the first run (same provider)",
+ "summary": [
+  {
+   "variant": "6a",
+   "p50_s": 3.09362,
+   "p95_s": 4.84418,
+   "max_s": 12.49471,
+   "prompt_tokens": 283.0,
+   "completion_tokens": 330.0,
+   "reasoning_tokens": 235.5,
+   "cost_per_call": 0.00162,
+   "parse_ok": 1.0,
+   "cost_per_1000_alerts_usd": 1.61908,
+   "x_slower_than_ours_p50": 714.82414,
+   "identical_across_reps": 0.0,
+   "token_jaccard_mean": 0.51251,
+   "causal_or_evaluative": 0.32,
+   "attack_type_named": 0.0,
+   "size_word_contradicts_position": NaN,
+   "direction_word_wrong": NaN,
+   "any_violation": 0.32
+  },
+  {
+   "variant": "6b",
+   "p50_s": 37.36784,
+   "p95_s": 61.00733,
+   "max_s": 83.87876,
+   "prompt_tokens": 1029.0,
+   "completion_tokens": 6657.5,
+   "reasoning_tokens": 6305.5,
+   "cost_per_call": 0.02823,
+   "parse_ok": 1.0,
+   "cost_per_1000_alerts_usd": 28.23446,
+   "x_slower_than_ours_p50": 8634.37266,
+   "identical_across_reps": 0.0,
+   "token_jaccard_mean": 0.68775,
+   "causal_or_evaluative": 0.0,
+   "attack_type_named": 0.0,
+   "size_word_contradicts_position": 0.01,
+   "direction_word_wrong": 0.0,
+   "any_violation": 0.01
+  },
+  {
+   "variant": "6a_fast",
+   "p50_s": 1.93985,
+   "p95_s": 2.75307,
+   "max_s": 4.97654,
+   "prompt_tokens": 204.0,
+   "completion_tokens": 96.0,
+   "reasoning_tokens": 0.0,
+   "cost_per_call": 0.00072,
+   "parse_ok": 1.0,
+   "cost_per_1000_alerts_usd": 0.71787,
+   "x_slower_than_ours_p50": 448.22982,
+   "identical_across_reps": 0.0,
+   "token_jaccard_mean": 0.44513,
+   "causal_or_evaluative": 0.3,
+   "attack_type_named": 0.01,
+   "size_word_contradicts_position": NaN,
+   "direction_word_wrong": NaN,
+   "any_violation": 0.31
+  },
+  {
+   "variant": "6b_fast",
+   "p50_s": 3.10151,
+   "p95_s": 3.79231,
+   "max_s": 23.28732,
+   "prompt_tokens": 950.0,
+   "completion_tokens": 354.5,
+   "reasoning_tokens": 0.0,
+   "cost_per_call": 0.00189,
+   "parse_ok": 1.0,
+   "cost_per_1000_alerts_usd": 1.8872,
+   "x_slower_than_ours_p50": 716.64924,
+   "identical_across_reps": 0.0,
+   "token_jaccard_mean": 0.62676,
+   "causal_or_evaluative": 0.15,
+   "attack_type_named": 0.0,
+   "size_word_contradicts_position": 0.16,
+   "direction_word_wrong": 0.29,
+   "any_violation": 0.45
+  }
+ ],
+ "files": {
+  "system_prompt_6b.txt": "f5c798e2035582bb4ca5a9bd1cf7549b6a4b96a1c0844f8ff2bceede04a13614",
+  "pilot50_family6a.jsonl": "37396a471519e3e7af5a682bab165ccca7450f48367469ca50497ac404961542",
+  "pilot50_family6b.jsonl": "f3d52e711124b3908f8062e7e0174a3b0ea59345ca07956494a955b0e656ad89",
+  "pilot50_family6a_fast.jsonl": "2affe5baa76ad90983103e256660615efcddd75477506195068a6750a85d2bf2",
+  "pilot50_family6b_fast.jsonl": "4833dcf1ff7102ad6a94475564f604faff501a85448f7866f97048b50f896d31"
+ }
+}

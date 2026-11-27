@@ -1,0 +1,24 @@
+{
+ "timestamp_utc": "2026-11-14T12:03:18.303862+00:00",
+ "python": "3.13.16",
+ "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+ "logical_cores": 12,
+ "colab": true,
+ "physical_cores": 6,
+ "ram_GB": 56.9,
+ "cpu_freq_MHz": 2200.0,
+ "cgroup_cpu_limit": "max 100000",
+ "gpu": "NVIDIA L4",
+ "packages": {
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "xgboost": "3.4.1",
+  "sklearn": "1.6.1",
+  "scipy": "1.16.3",
+  "pyarrow": "23.0.1",
+  "requests": "2.32.4",
+  "psutil": "5.9.5"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "created_utc": "2026-11-15T09:27:33Z",
+ "prereg_v2_sha256": "9a20f89163c3602d3902b9bc5d209cf10fc2d6edb289761e295449f902e3ba5f",
+ "archived": "prereg/archive_draft_v1",
+ "partial_judge_files_archived": 594,
+ "files": {
+  "calibration_mini.xlsx": "2d0b3aedf7f2a54b236ed7341b488039f8a44a4a20af82ded7ca53f0a9f3246c",
+  "calibration_mini_key.csv": "864f77622f7aceb5cd37128f357112218c64ccd9f8f6fe5dd92d90fe2939ddb3"
+ }
+}
